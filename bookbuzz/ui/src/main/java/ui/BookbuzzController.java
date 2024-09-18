@@ -1,11 +1,9 @@
 package ui;
 
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ResourceBundle;
+import java.io.IOException;
 
 import core.Book;
-import core.BookManager;
+import core.ReviewedBooks;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -13,6 +11,8 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 public class BookbuzzController {
+
+    private ReviewedBooks revBooks;
 
     @FXML
     private TextField titleField;
@@ -32,9 +32,8 @@ public class BookbuzzController {
     @FXML
     private Label saveLabel;
 
-
     public void initialize() {
-    
+
     }
 
     public void saveBook() {
@@ -42,7 +41,7 @@ public class BookbuzzController {
         String author = authorField.getText();
         String comment = commentArea.getText();
         String ratingText = ratingField.getText();
-        int rating; 
+        int rating;
 
         if (title.isEmpty()) {
             saveLabel.setText("Please set title!");
@@ -71,10 +70,17 @@ public class BookbuzzController {
 
         try {
             Book book = new Book(title, author, rating, comment);
-            BookManager bookM = new BookManager(); 
-            
-        } catch (Exception e) {
-            // TODO: handle exception
+
+            if (this.revBooks.getBooks().contains(book)) {
+                saveLabel.setText("The book is already reviewed!");
+                return;
+
+            }
+            revBooks.addBook(book);
+            saveLabel.setText("Book is reviewed :)");
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
     }

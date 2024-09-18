@@ -15,7 +15,7 @@ public class BookManager {
     private List<Book> loadedBooks = new ArrayList<>();
     private Path path = Paths.get("bookbuzz/core/src/main/java/resources/BookReviewed.txt");
 
-    public void saveBook(Book book, Path path) throws IOException {
+    public void saveBook(Book book) throws IOException {
         if (!Files.exists(path)) {
             Files.createFile(path);
             System.out.println("File is created!");
@@ -69,6 +69,6 @@ public class BookManager {
                 }
             }
         }
-        return this.loadedBooks;
+        return new ArrayList<>(this.loadedBooks);
     }
 }
