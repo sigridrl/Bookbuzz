@@ -2,7 +2,7 @@ module bookbuzz.ui {
     exports ui;
 
     requires javafx.fxml;
-    requires javafx.graphics;
+    requires transitive javafx.graphics;
     requires javafx.controls;
     requires bookbuzz.core;
 
