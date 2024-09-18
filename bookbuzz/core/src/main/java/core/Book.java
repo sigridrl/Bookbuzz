@@ -12,6 +12,13 @@ public class Book {
         this.author = author;
     }
 
+    public Book(String title, String author, int rating, String comment) {
+        this.title = title;
+        this.author = author;
+        this.rating = rating;
+        this.comment = comment;
+    }
+
     public String getTitle() {
         return this.title;
     }
