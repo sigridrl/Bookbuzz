@@ -3,9 +3,37 @@ package core;
 public class Book {
 
     private String title;
+    private String author;
+    private int rating;
+    private String comment;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+    }
 
     public String getTitle() {
-        return title;
+        return this.title;
+    }
+
+    public String getAuthor() {
+        return this.author;
+    }
+
+    public int getRating() {
+        return this.rating;
+    }
+
+    public String getComment() {
+        return this.comment;
+    }
+
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
 }
