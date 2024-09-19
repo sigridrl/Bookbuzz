@@ -1,22 +1,28 @@
 package core;
 
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ReviewedBooks {
-    
+
     private List<Book> reviewedBooks;
+    private BookManager bookManager;
 
     public ReviewedBooks() {
         this.reviewedBooks = new ArrayList<>();
+        this.bookManager = new BookManager();
     }
 
-    public void addBook(Book book) {
+    public void addBook(Book book) throws IOException, URISyntaxException {
         reviewedBooks.add(book);
+        bookManager.saveBook(book);
     }
 
     public Book getBook(int n) {
-        if (n >= reviewedBooks.size() || n < 0) return null;
+        if (n >= reviewedBooks.size() || n < 0)
+            return null;
         return reviewedBooks.get(n);
     }
 
@@ -29,9 +35,8 @@ public class ReviewedBooks {
         return null;
     }
 
-    public void reviewBook(String title, int rating, String string) {
-        Book book = getBook(title);
-        book.setRating(rating);
-        book.setComment(string);
+    public List<Book> getBooks() throws IOException, URISyntaxException {
+        return this.bookManager.loadBooks();
     }
+
 }
