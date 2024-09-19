@@ -20,10 +20,21 @@ public class BookManager {
     // System.out.println(url);
 
     public BookManager() {
-        this.path = Paths.get(url.substring(0, url.indexOf("ui")) + "core/src/main/resources/core/BookReviewed.txt");
+
+        if (url.indexOf("ui") == -1) {
+            this.path = Paths
+                    .get(url + "/src/main/resources/core/BookReviewed.txt");
+        } else {
+            this.path = Paths
+                    .get(url.substring(0, url.indexOf("ui")) + "core/src/main/resources/core/BookReviewed.txt");
+        }
+
+        // System.out.println(path.toString());
     }
 
     public void saveBook(Book book) throws IOException, URISyntaxException {
+
+        // System.out.println(path.toString());
 
         if (!Files.exists(path)) {
             Files.createFile(path);
