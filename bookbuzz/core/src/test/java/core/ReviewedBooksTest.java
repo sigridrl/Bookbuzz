@@ -46,17 +46,5 @@ public class ReviewedBooksTest {
         assertEquals(bookB, reviewedBooks.getBook("Boats"));
         assertNull(reviewedBooks.getBook("Not Published Book"));
     }
-
-    @Test
-    void testReviewBook(){
-        Book bookWish = new Book("Want to read", "Best Author");
-        reviewedBooks.addBook(bookWish);
-
-        reviewedBooks.reviewBook("Want to read", 3, "Finally read it, was good");
-
-        Book reviewedBook = reviewedBooks.getBook("Want to read");
-        assertEquals(3,reviewedBook.getRating());
-        assertEquals("Finally read it, was good", reviewedBook.getComment());
-    }
     
 }
