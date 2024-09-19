@@ -54,11 +54,19 @@
                         <skipTests>${skipTests}</skipTests>
                     </configuration>
                 </plugin>
-                <!--Sourced from StackOverflow-->
+
+                <!--Partly sourced from https://www.baeldung.com/jacoco-->
                 <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>0.8.7</version>
+                    <configuration>
+                        <excludes>
+                            <exclude>sun/text/**</exclude>
+                            <exclude>sun/util/**</exclude>
+                            <exclude>jdk/internal/**</exclude>
+                        </excludes>
+                    </configuration>
                     <executions>
                         <execution>
                             <goals>
@@ -75,6 +83,8 @@
                         </execution>
                     </executions>
                 </plugin>
+                <!--End of code partly sourced from https://www.baeldung.com/jacoco-->
+                
             </plugins>
         </pluginManagement>
     </build>

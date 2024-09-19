@@ -11,10 +11,15 @@ import javafx.stage.Stage;
 public class BookbuzzApp extends Application {
 
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("Bookbuzz.fxml"));
+        System.out.println(getClass().getResource("/ui/Bookbuzz.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/ui/Bookbuzz.fxml"));
         Parent parent = fxmlLoader.load();
         stage.setScene(new Scene(parent));
         stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(BookbuzzApp.class, args);
     }
 
 }

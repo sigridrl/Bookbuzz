@@ -1,6 +1,7 @@
 package ui;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 import core.Book;
 import core.ReviewedBooks;
@@ -33,10 +34,10 @@ public class BookbuzzController {
     private Label saveLabel;
 
     public void initialize() {
-
+        this.revBooks = new ReviewedBooks();
     }
 
-    public void saveBook() {
+    public void saveBook() throws URISyntaxException {
         String title = titleField.getText();
         String author = authorField.getText();
         String comment = commentArea.getText();

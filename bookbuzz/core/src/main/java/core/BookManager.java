@@ -3,6 +3,7 @@ package core;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -13,15 +14,35 @@ import java.util.List;
 public class BookManager {
 
     private List<Book> loadedBooks = new ArrayList<>();
-    private Path path = Paths.get("bookbuzz/core/src/main/java/resources/BookReviewed.txt");
+    private String url = System.getProperty("user.dir");
+    private Path path;
 
-    public void saveBook(Book book) throws IOException {
+    // System.out.println(url);
+
+    public BookManager() {
+
+        if (url.indexOf("ui") == -1) {
+            this.path = Paths
+                    .get(url + "/src/main/resources/core/BookReviewed.txt");
+        } else {
+            this.path = Paths
+                    .get(url.substring(0, url.indexOf("ui")) + "core/src/main/resources/core/BookReviewed.txt");
+        }
+
+        // System.out.println(path.toString());
+    }
+
+    public void saveBook(Book book) throws IOException, URISyntaxException {
+
+        // System.out.println(path.toString());
+
         if (!Files.exists(path)) {
             Files.createFile(path);
             System.out.println("File is created!");
         }
 
-        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardOpenOption.APPEND)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(path,
+                StandardOpenOption.APPEND)) {
 
             writer.write("Title: " + book.getTitle());
             writer.newLine();
@@ -37,9 +58,10 @@ public class BookManager {
 
     }
 
-    public List<Book> loadBooks() throws IOException {
+    public List<Book> loadBooks() throws IOException, URISyntaxException {
         this.loadedBooks = new ArrayList<>();
-        try (BufferedReader reader = Files.newBufferedReader(this.path)) {
+
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
             String title = null;
             String author = null;
             String comment = null;
