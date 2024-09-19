@@ -26,11 +26,12 @@ public class ReviewedBooks {
 
     }
 
-    // public Book getBook(int n) {
-    // if (n >= reviewedBooks.size() || n < 0)
-    // return null;
-    // return reviewedBooks.get(n);
-    // }
+    public Book getBook(int n) {
+    if (n >= reviewedBooks.size() || n < 0){
+        return null;
+    }
+    return reviewedBooks.get(n);
+    }
 
     public Book getBook(String title) {
         for (Book book : reviewedBooks) {
