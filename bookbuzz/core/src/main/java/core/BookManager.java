@@ -13,7 +13,7 @@ import java.util.List;
 public class BookManager {
 
     private List<Book> loadedBooks = new ArrayList<>();
-    private Path path = Paths.get("bookbuzz/core/src/main/java/resources/BookReviewed.txt");
+    private Path path = Paths.get("bookbuzz/core/src/main/java/resources/core/BookReviewed.txt");
 
     public void saveBook(Book book) throws IOException {
         if (!Files.exists(path)) {
