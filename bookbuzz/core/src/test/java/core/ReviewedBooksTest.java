@@ -33,9 +33,9 @@ public class ReviewedBooksTest {
         reviewedBooks.addBook(book1);
         reviewedBooks.addBook(book2);
 
-        // assertEquals(book1, reviewedBooks.getBook(0));
-        // assertEquals(book2, reviewedBooks.getBook(1));
-        // assertNull(reviewedBooks.getBook(2));
+        assertEquals(book1, reviewedBooks.getBook(0));
+        assertEquals(book2, reviewedBooks.getBook(1));
+        assertNull(reviewedBooks.getBook(2));
     }
 
     @Test
