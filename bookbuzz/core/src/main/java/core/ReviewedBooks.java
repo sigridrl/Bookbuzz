@@ -16,15 +16,21 @@ public class ReviewedBooks {
     }
 
     public void addBook(Book book) throws IOException, URISyntaxException {
-        reviewedBooks.add(book);
-        bookManager.saveBook(book);
+        System.out.println("Hei");
+        try {
+            reviewedBooks.add(book);
+            bookManager.saveBook(book);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
-    public Book getBook(int n) {
-        if (n >= reviewedBooks.size() || n < 0)
-            return null;
-        return reviewedBooks.get(n);
-    }
+    // public Book getBook(int n) {
+    // if (n >= reviewedBooks.size() || n < 0)
+    // return null;
+    // return reviewedBooks.get(n);
+    // }
 
     public Book getBook(String title) {
         for (Book book : reviewedBooks) {
