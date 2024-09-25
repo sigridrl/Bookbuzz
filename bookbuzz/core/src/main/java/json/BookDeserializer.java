@@ -23,7 +23,7 @@ public class BookDeserializer extends JsonDeserializer<Book> {
         return deserialize((JsonNode) treeNode);
     }
 
-    private Book deserialize(JsonNode jsonNode) {
+    Book deserialize(JsonNode jsonNode) {
         if (jsonNode instanceof ObjectNode) {
             Book book = null;
             String title = null;
