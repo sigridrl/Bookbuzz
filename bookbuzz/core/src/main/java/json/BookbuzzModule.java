@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.util.VersionUtil;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
 import core.Book;
+import core.BookBuzz;
 import core.BookList;
 
 public class BookbuzzModule extends SimpleModule{
@@ -18,6 +19,9 @@ public class BookbuzzModule extends SimpleModule{
 
         addSerializer(BookList.class, new BookListSerializer());
         addDeserializer(BookList.class, new BookListDeserializer());
+
+        addSerializer(BookBuzz.class, new BookbuzzSerializer());
+        addDeserializer(BookBuzz.class, new BookbuzzDeserializer());
     }
     
 }
