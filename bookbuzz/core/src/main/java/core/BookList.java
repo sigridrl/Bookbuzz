@@ -7,6 +7,10 @@ public abstract class BookList {
 
     protected List<Book> bookList;
 
+    public BookList() {
+        this.bookList = new ArrayList<>();
+    }
+
     public void addBook(Book book) {
         bookList.add(book);
     }
