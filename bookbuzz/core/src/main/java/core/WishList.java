@@ -23,7 +23,7 @@ public class WishList extends BookList {
     }
 
     @Override
-    public List<Book> getBooks() throws IOException, URISyntaxException {
+    public List<Book> getBooks() {
         return super.getBooks();
     }
 

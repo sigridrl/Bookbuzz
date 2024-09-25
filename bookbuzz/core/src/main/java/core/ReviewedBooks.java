@@ -1,7 +1,5 @@
 package core;
 
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.util.List;
 
 public class ReviewedBooks extends BookList {
@@ -17,7 +15,7 @@ public class ReviewedBooks extends BookList {
     }
 
     @Override
-    public List<Book> getBooks() throws IOException, URISyntaxException {
+    public List<Book> getBooks() {
         return super.getBooks();
     }
 
