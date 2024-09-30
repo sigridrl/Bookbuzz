@@ -1,0 +1,56 @@
+package json;
+
+import java.io.IOException;
+
+import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.TreeNode;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.IntNode;
+import com.fasterxml.jackson.databind.node.NullNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+
+import core.Book;
+
+public class BookDeserializer extends JsonDeserializer<Book> {
+
+    @Override
+    public Book deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
+        TreeNode treeNode = parser.getCodec().readTree(parser);
+        return deserialize((JsonNode) treeNode);
+    }
+
+    Book deserialize(JsonNode jsonNode) {
+        if (jsonNode instanceof ObjectNode) {
+            Book book = null;
+            String title = null;
+            String author = null;
+            JsonNode titleNode = jsonNode.get("title");
+            if (titleNode instanceof TextNode) {
+                title = titleNode.asText();
+            }
+            JsonNode authorNode = jsonNode.get("author");
+            if (authorNode instanceof TextNode) {
+                author = authorNode.asText();
+            }
+            if (author != null && title != null) {
+                book = new Book(title, author);
+            }
+            JsonNode commentNode = jsonNode.get("comment");
+            JsonNode ratingNode = jsonNode.get("rating");
+            if (commentNode instanceof NullNode) {
+                return book;
+            }
+            else if (commentNode instanceof TextNode && ratingNode instanceof IntNode) {
+                book.setComment(commentNode.asText());
+                book.setRating(ratingNode.asInt());
+            }
+            return book;
+        }
+        return null;
+    }
+
+}

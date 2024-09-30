@@ -1,6 +1,5 @@
 package ui;
 
-import java.io.IOException;
 import java.net.URISyntaxException;
 
 import core.Book;
@@ -69,20 +68,15 @@ public class BookbuzzController {
             return;
         }
 
-        try {
-            Book book = new Book(title, author, rating, comment);
+        Book book = new Book(title, author, rating, comment);
 
-            if (this.revBooks.getBooks().contains(book)) {
-                saveLabel.setText("The book is already reviewed!");
-                return;
+        if (this.revBooks.getBooks().contains(book)) {
+            saveLabel.setText("The book is already reviewed!");
+            return;
 
-            }
-            revBooks.addBook(book);
-            saveLabel.setText("Book is reviewed :)");
-
-        } catch (IOException e) {
-            e.printStackTrace();
         }
+        revBooks.addBook(book);
+        saveLabel.setText("Book is reviewed :)");
 
     }
 
