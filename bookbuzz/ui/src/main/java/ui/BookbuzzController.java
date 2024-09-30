@@ -3,7 +3,7 @@ package ui;
 import java.net.URISyntaxException;
 
 import core.Book;
-import core.ReviewedBooks;
+import core.BookBuzz;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,7 +12,7 @@ import javafx.scene.control.TextField;
 
 public class BookbuzzController {
 
-    private ReviewedBooks revBooks;
+    private BookBuzz bookbuzz;
 
     @FXML
     private TextField titleField;
@@ -33,7 +33,7 @@ public class BookbuzzController {
     private Label saveLabel;
 
     public void initialize() {
-        this.revBooks = new ReviewedBooks();
+        this.bookbuzz = new BookBuzz();
     }
 
     public void saveBook() throws URISyntaxException {
@@ -51,6 +51,19 @@ public class BookbuzzController {
             saveLabel.setText("Please set author!");
             return;
         }
+        if (comment.isEmpty() && ratingText.isEmpty()) {
+            Book book = new Book(title, author);
+            if (bookbuzz.getWishList().getBooks().contains(book)) {
+                saveLabel.setText("The book is already in the wish list!");
+                return;
+            } else if (bookbuzz.getReviewedBooks().getBooks().contains(book)) {
+                saveLabel.setText("The book has already been reviewed!");
+                return;
+            }
+            bookbuzz.addUnreadBook(book);
+            return;
+        }
+
         if (comment.length() > 100) {
             saveLabel.setText("Comment must be 100 characters og less!");
             return;
@@ -70,14 +83,16 @@ public class BookbuzzController {
 
         Book book = new Book(title, author, rating, comment);
 
-        if (this.revBooks.getBooks().contains(book)) {
+        if (this.bookbuzz.getReviewedBooks().getBooks().contains(book)) {
             saveLabel.setText("The book is already reviewed!");
             return;
-
+        } else if (bookbuzz.getWishList().getBooks().contains(book)) {
+            bookbuzz.reviewBook(book);
+            saveLabel.setText("Book is reviewed :)");
+            return;
         }
-        revBooks.addBook(book);
+        bookbuzz.addReviewedBook(book);
         saveLabel.setText("Book is reviewed :)");
-
     }
 
 }

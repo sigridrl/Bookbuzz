@@ -14,9 +14,9 @@ public class BookbuzzSerializer extends JsonSerializer<BookBuzz> {
     public void serialize(BookBuzz bookbuzz, JsonGenerator jsonGen, SerializerProvider serializerProv) throws IOException {
         jsonGen.writeStartObject();
         if (bookbuzz.getReviewedBooks().getBooks().isEmpty()) jsonGen.writeNullField("reviewedBooks");
-        else jsonGen.writeObject(bookbuzz.getReviewedBooks());
+        else jsonGen.writeObjectField("reviewedBooks", bookbuzz.getReviewedBooks());
         if (bookbuzz.getWishList().getBooks().isEmpty()) jsonGen.writeNullField("wishList");
-        else jsonGen.writeObject(bookbuzz.getWishList());
+        else jsonGen.writeObjectField("wishList", bookbuzz.getWishList());
         jsonGen.writeEndObject();
     }
     

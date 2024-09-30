@@ -21,7 +21,7 @@ public class BookListSerializer extends JsonSerializer<BookList> {
         jsonGen.writeArrayFieldStart("reviewedBooks");
        } else if (list instanceof WishList) {
         jsonGen.writeStringField("name", "wishList");
-        jsonGen.writeStartArray("wishList");
+        jsonGen.writeArrayFieldStart("wishList");
        }
        for (Book book : list.getBooks()) {
         jsonGen.writeObject(book);
