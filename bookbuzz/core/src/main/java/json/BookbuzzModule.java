@@ -1,13 +1,13 @@
 package json;
 
-import com.fasterxml.jackson.core.util.VersionUtil;
+// import com.fasterxml.jackson.core.util.VersionUtil;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
 import core.Book;
 import core.BookBuzz;
 import core.BookList;
 
-public class BookbuzzModule extends SimpleModule{
+public class BookbuzzModule extends SimpleModule {
 
     // private static final String NAME = "BookbuzzModule";
     // private static final VersionUtil VERSION_UTIL = new VersionUtil() {};
