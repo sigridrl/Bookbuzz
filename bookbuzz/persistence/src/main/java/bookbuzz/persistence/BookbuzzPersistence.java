@@ -21,10 +21,11 @@ public class BookbuzzPersistence {
     public BookbuzzPersistence() {
         this.mapper = new ObjectMapper();
         mapper.registerModule(new BookbuzzModule());
+        System.out.println("BookbuzzModule is registered!");
 
         String projectDir = System.getProperty("user.dir"); 
         projectDir = projectDir.substring(0, projectDir.length()-3);
-        this.path = Paths.get(projectDir, "persistence", "target", "classes", "bookbuzz", "persistence", "Bookbuzz.json");
+        this.path = Paths.get(projectDir, "persistence", "src", "main", "resources", "bookbuzz", "persistence", "Bookbuzz.json");
         System.out.println(path);
     }
 

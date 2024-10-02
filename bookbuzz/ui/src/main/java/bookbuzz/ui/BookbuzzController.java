@@ -43,13 +43,13 @@ public class BookbuzzController {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
             if (savedBookbuzz != null) {
                 this.bookbuzz = savedBookbuzz;
-                System.out.println("Bookbuzz is null");
                 return;
             }
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
-
+        
+        System.out.println("Bookbuzz is null");
         this.bookbuzz = new BookBuzz();
     }
 

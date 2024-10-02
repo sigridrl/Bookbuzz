@@ -29,20 +29,26 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
     BookBuzz deserialize(JsonNode jsonNode) {
         if (jsonNode instanceof ObjectNode) {
             JsonNode reviewedNode = jsonNode.get("reviewedBooks");
+            JsonNode reviewedNodeList = reviewedNode.get("reviewedBooks");
             JsonNode wishNode = jsonNode.get("wishList");
+            JsonNode wishNodeList = wishNode.get("wishList");
             ReviewedBooks reviewedBooks = null;
             WishList wishList = null;
-            if (reviewedNode instanceof ArrayNode) {
-                reviewedBooks = (ReviewedBooks) bookListDeserializer.deserialize(reviewedNode);
-            } else if (reviewedNode instanceof NullNode) {
+            if (reviewedNode instanceof NullNode) {
                 reviewedBooks = new ReviewedBooks();
+            } else if (reviewedNodeList instanceof ArrayNode) {
+                reviewedBooks = (ReviewedBooks) bookListDeserializer.deserialize(reviewedNode);
             }
-            if (wishNode instanceof ArrayNode) {
-                wishList = (WishList) bookListDeserializer.deserialize(wishNode);
-            } else if (wishNode instanceof NullNode) {
+            if (wishNode instanceof NullNode) {
                 wishList = new WishList();
+            } else if (wishNodeList instanceof ArrayNode) {
+                wishList = (WishList) bookListDeserializer.deserialize(wishNode);
             }
-            if (reviewedBooks != null && wishList != null) return new BookBuzz(wishList, reviewedBooks);
+            if (reviewedBooks != null || wishList != null) {
+                if (reviewedBooks == null) reviewedBooks = new ReviewedBooks();
+                if (wishList == null) wishList = new WishList();
+                return new BookBuzz(wishList, reviewedBooks);
+            }
         } 
         return null;
     }
