@@ -1,0 +1,51 @@
+package bookbuzz.persistence;
+
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import bookbuzz.core.BookBuzz;
+
+public class BookbuzzPersistence {
+
+    private ObjectMapper mapper;
+    private Path path;
+
+    public BookbuzzPersistence() {
+        this.mapper = new ObjectMapper();
+        mapper.registerModule(new BookbuzzModule());
+
+        String projectDir = System.getProperty("user.dir"); 
+        projectDir = projectDir.substring(0, projectDir.length()-3);
+        this.path = Paths.get(projectDir, "persistence", "target", "classes", "bookbuzz", "persistence", "Bookbuzz.json");
+        System.out.println(path);
+    }
+
+    public BookBuzz readBookbuzz(Reader reader) throws IOException {
+        return mapper.readValue(reader, BookBuzz.class);
+    }
+
+    public void writeBookbuzz(BookBuzz bookbuzz, Writer writer) throws IOException {
+        mapper.writerWithDefaultPrettyPrinter().writeValue(writer, bookbuzz);
+    }
+
+    public BookBuzz loadBookbuzz() throws IOException {
+        try (Reader reader = new FileReader(path.toFile(), StandardCharsets.UTF_8)) {
+            return readBookbuzz(reader);
+        }
+    }
+    
+    public void saveBookbuzz(BookBuzz bookbuzz) throws IOException {
+        try (Writer writer = new FileWriter(path.toFile(), StandardCharsets.UTF_8)) {
+            writeBookbuzz(bookbuzz, writer);
+        }
+    }
+
+}

@@ -16,6 +16,11 @@
             <artifactId>bookbuzz-core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
+        <dependency>
+            <groupId>it1901</groupId>
+            <artifactId>bookbuzz-persistence</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
 
         <!-- javafx -->
         <dependency>
@@ -76,7 +81,7 @@
         		<artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
-                    --add-opens bookbuzz.ui/ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                    --add-opens bookbuzz.ui/bookbuzz.ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
                 </configuration>
 	        </plugin>
@@ -97,7 +102,7 @@
                 <!-- Usage: mvn javafx:run -->
                 <configuration>
                     <!-- syntax: module-name/full-app-class-name -->
-                    <mainClass>bookbuzz.ui/ui.BookbuzzApp</mainClass>
+                    <mainClass>bookbuzz.ui/bookbuzz.ui.BookbuzzApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>
