@@ -10,7 +10,7 @@
         },
         {
             "name": "bookbuzz testing",
-            "vmArgs": ["--add-opens", "bookbuzz.ui/ui=ALL-UNNAMED", "--add-exports", "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"]
+            "vmArgs": ["--add-opens", "bookbuzz.ui/bookbuzz.ui=ALL-UNNAMED", "--add-exports", "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"]
         }
     ],
     "java.test.defaultConfig": "bookbuzz testing",
