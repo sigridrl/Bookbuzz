@@ -1,4 +1,4 @@
-package ui;
+package bookbuzz.ui;
 
 public class BookbuzzAppTest {
     
