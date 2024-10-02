@@ -1,4 +1,4 @@
-package ui;
+package bookbuzz.ui;
 
 import java.io.IOException;
 
@@ -11,8 +11,8 @@ import javafx.stage.Stage;
 public class BookbuzzApp extends Application {
 
     public void start(Stage stage) throws IOException {
-        System.out.println(getClass().getResource("/ui/Bookbuzz.fxml"));
-        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/ui/Bookbuzz.fxml"));
+        System.out.println(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
         Parent parent = fxmlLoader.load();
         stage.setScene(new Scene(parent));
         stage.show();

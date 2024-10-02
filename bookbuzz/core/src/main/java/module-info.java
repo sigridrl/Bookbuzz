@@ -1,3 +1,4 @@
 module bookbuzz.core {
-    exports core;
+        
+    exports bookbuzz.core;
 }

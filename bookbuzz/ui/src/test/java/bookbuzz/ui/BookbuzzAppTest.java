@@ -1,4 +1,4 @@
-package ui;
+package bookbuzz.ui;
 
 import org.junit.jupiter.api.BeforeAll;
 
