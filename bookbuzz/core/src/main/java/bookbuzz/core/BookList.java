@@ -3,7 +3,7 @@ package bookbuzz.core;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class BookList {
+public class BookList {
 
     protected List<Book> bookList;
 
