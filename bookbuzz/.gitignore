@@ -1,3 +1,4 @@
 /ui/target*
 /core/target*
+/persistence/target*
 /target

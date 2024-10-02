@@ -7,7 +7,7 @@ import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.core.BookList;
 
-public class BookbuzzModule extends SimpleModule{
+public class BookbuzzModule extends SimpleModule {
 
     // private static final String NAME = "BookbuzzModule";
     // private static final VersionUtil VERSION_UTIL = new VersionUtil() {};
