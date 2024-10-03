@@ -26,12 +26,28 @@ public class BookTest {
         Book book4 = new Book("Age of Innocence", "Edith Warton", 5, "Amazing");
         Assertions.assertEquals(book1, book3);
         Assertions.assertEquals(book2, book4);
-        Assertions.assertFalse(book1.equals(book2));
+        Assertions.assertEquals(book1.hashCode(), book3.hashCode());
 
-        Book book5 = new Book(null, null);
-        Book book6 = null;
-        Assertions.assertFalse(book5.equals(book1));
-        Assertions.assertEquals(null, book6);
+    }
+
+    @Test
+    public void testBookEquals() {
+
+        Book book1 = new Book(null, null);
+        Book book2 = new Book("Ethan Frome", "Edith Warton");
+        Book book3 = new Book("Ethan Frome", null);
+        Book book4 = null;
+
+        BookList list = new BookList();
+
+        Assertions.assertFalse(book2.equals(book1));
+        Assertions.assertFalse(book3.equals(book2));
+        Assertions.assertEquals(null, book4);
+        Assertions.assertFalse(book2.equals(list));
+
+        Book book5 = new Book("Ethan Frome", "Edith Warton", 5, "Loved it");
+        Assertions.assertEquals(book2.hashCode(), book5.hashCode());
+        
     }
     
 }
