@@ -10,6 +10,9 @@ To build, run `mvn clean install` from the root project (bookbuzz directory), wh
 
 To start the app, run `mvn javafx: run` in /bookbuzz/ui. 
 
+We used JaCoCo for checking how much of our code our tests cover.
+To find the JaCoCo report, run `mvn clean install` and then open {module}/target/site/jacoco/index.html.
+
 
 ## Use of Artificial Intelligence
 The use of AI in this project is restricted to simple assistment in regards to managing error codes and potentialt Git issues that we are not able to understand on our own. 
