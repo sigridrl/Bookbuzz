@@ -8,6 +8,7 @@ import org.testfx.framework.junit5.ApplicationTest;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 public class BookbuzzAppTest extends ApplicationTest {
@@ -29,6 +30,17 @@ public class BookbuzzAppTest extends ApplicationTest {
         assertNotNull(root, "Root should not be null.");
         assertNotNull(loader.getController(), "Controller should not be null");
 
+    }
+
+    @Test
+    public void testSaveButton() throws Exception {
+        // Test that saveButton exists and can be interacted with
+        Button saveButton = (Button) root.lookup("#saveButton");
+        System.out.println("The button is found");
+        assertNotNull(saveButton, "Save button should not be null.");
+
+        // Test that save button can be clicked
+        clickOn(saveButton);
     }
 
 }

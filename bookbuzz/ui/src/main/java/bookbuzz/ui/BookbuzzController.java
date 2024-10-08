@@ -12,7 +12,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-
 public class BookbuzzController {
 
     private BookBuzz bookbuzz;
@@ -37,7 +36,7 @@ public class BookbuzzController {
     private Label saveLabel;
 
     public void initialize() {
-        this.persistence = new BookbuzzPersistence();
+        setPersistence(new BookbuzzPersistence());
 
         try {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
@@ -48,7 +47,7 @@ public class BookbuzzController {
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
-        
+
         System.out.println("Bookbuzz is null");
         this.bookbuzz = new BookBuzz();
     }
@@ -59,6 +58,11 @@ public class BookbuzzController {
         String comment = commentArea.getText();
         String ratingText = ratingField.getText();
         int rating;
+
+        System.out.println("Title: " + title);
+        System.out.println("Author: " + author);
+        System.out.println("Comment: " + comment);
+        System.out.println("Rating: " + ratingText);
 
         if (title.isEmpty()) {
             saveLabel.setText("Please set title!");
@@ -135,4 +139,37 @@ public class BookbuzzController {
         }
     }
 
+    public TextField getTitleField() {
+        return titleField;
+    }
+
+    public TextField getAuthorField() {
+        return authorField;
+    }
+
+    public TextArea getCommentArea() {
+        return commentArea;
+    }
+
+    public TextField getRatingField() {
+        return ratingField;
+    }
+
+    public Label getSaveLabel() {
+        return saveLabel;
+    }
+
+    public Button getSaveButton() {
+        return saveButton; 
+    }
+
+    public BookbuzzPersistence getPersistence() {
+        return this.persistence;
+    }
+
+    public void setPersistence(BookbuzzPersistence persistence) {
+        this.persistence = persistence;
+    }
+    
+    
 }
