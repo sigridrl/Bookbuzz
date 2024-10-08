@@ -20,17 +20,17 @@ import bookbuzz.core.Book;
 @ExtendWith(MockitoExtension.class)
 public class BookSerializerTest {
     @Mock
-    private JsonGenerator jsonGenerator;  // Mock the JsonGenerator
+    private JsonGenerator jsonGenerator;  
 
     @Mock
-    private SerializerProvider serializerProvider;  // Mock the SerializerProvider (although it won't be used here)
+    private SerializerProvider serializerProvider; 
 
     @InjectMocks
-    private BookSerializer bookSerializer = new BookSerializer();  // Inject the BookSerializer instance
+    private BookSerializer bookSerializer = new BookSerializer();  
 
     @BeforeEach
     public void setUp() {
-        MockitoAnnotations.openMocks(this);  // Initialize the mocks
+        MockitoAnnotations.openMocks(this); 
     }
 
     @Test
@@ -39,7 +39,6 @@ public class BookSerializerTest {
 
         bookSerializer.serialize(book, jsonGenerator, serializerProvider);
 
-        // Assert: Verify that JsonGenerator methods were called with the correct arguments
         verify(jsonGenerator).writeStartObject();
         verify(jsonGenerator).writeStringField("title", "Test Title");
         verify(jsonGenerator).writeStringField("author", "Test Author");
@@ -52,15 +51,13 @@ public class BookSerializerTest {
     public void testSerializeWithNullComment() throws IOException {
         Book book = new Book("Test Title2", "Test Author2", 2, null);
 
-        // Act: Call the serialize method
         bookSerializer.serialize(book, jsonGenerator, serializerProvider);
 
-        // Assert: Verify that JsonGenerator methods were called, and comment field is null
         verify(jsonGenerator).writeStartObject();
         verify(jsonGenerator).writeStringField("title", "Test Title2");
         verify(jsonGenerator).writeStringField("author", "Test Author2");
         verify(jsonGenerator).writeNumberField("rating", 2);
-        verify(jsonGenerator).writeNullField("comment");  // Null comment
+        verify(jsonGenerator).writeNullField("comment");  
         verify(jsonGenerator).writeEndObject();
     }
 }
