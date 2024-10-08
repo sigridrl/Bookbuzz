@@ -42,6 +42,7 @@ public class BookbuzzControllerTest extends ApplicationTest {
 
     @Override
     public void start(Stage stage) throws Exception {
+
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
         System.out.println("File found");
         this.root = fxmlLoader.load();
@@ -95,58 +96,62 @@ public class BookbuzzControllerTest extends ApplicationTest {
 
         // Verify persistence interaction
         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
+
+        assertEquals("Book is reviewed :)", controller.getSaveLabel().getText());
+
+
+
+        String title = "Karyas Life";
+        String author = "Maia";
+        String rating = "4";
+        String comment = "Great book!";
+
+        interact(() -> {
+            controller.getTitleField().setText(title);
+            controller.getAuthorField().setText(author);
+            controller.getRatingField().setText(rating);
+            controller.getCommentArea().setText(comment);
+        });
+
+        interact(() -> {
+            try {
+                controller.saveBook();
+            } catch (URISyntaxException e) {
+                e.printStackTrace();
+            }
+        });
+
+        // Verify that the persistence method was called once with a BookBuzz object
+        verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
+
+        assertEquals("The book is already reviewed!", controller.getSaveLabel().getText());
     }
+
+    @Test
+    public void testSaveWithoutTitle() throws Exception {
+        interact(() -> {
+            try {
+                controller.getAuthorField().setText("Maia");
+                controller.getRatingField().setText("4");
+                controller.getCommentArea().setText("Great book!");
+            } catch (Exception e) {
+                e.getMessage();
+            }
+        });
+
+        // FxAssert.verifyThat(controller.getSaveLabel(),
+        // LabeledMatchers.hasText("Please set title!"));
+
+    }
+
+    @Test
+    public void testSaveARevievewBook() throws Exception {
+
+    }
+
+    @Test
+    public void testWishlistToReviewed() throws Exception {
+
+    }
+
 }
-
-// String title = "Karyas Life";
-// String author = "Maia";
-// String rating = "4";
-// String comment = "Great book!";
-
-// interact(() -> {
-// controller.getTitleField().setText(title);
-// controller.getAuthorField().setText(author);
-// controller.getRatingField().setText(rating);
-// controller.getCommentArea().setText(comment);
-// });
-
-// interact(() -> {
-// try {
-// controller.saveBook();
-// } catch (URISyntaxException e) {
-// e.printStackTrace();
-// }
-// });
-
-// // Verify that the persistence method was called once with a BookBuzz object
-// verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-
-// assertEquals("Book is reviewed :)", controller.getSaveLabel().getText());
-// }
-
-// @Test
-// public void testSaveWithoutTitle() throws Exception {
-// interact(() -> {
-// try {
-// controller.getAuthorField().setText("Maia");
-// controller.getRatingField().setText("4");
-// controller.getCommentArea().setText("Great book!");
-// } catch (Exception e) {
-// e.getMessage();
-// }
-// });
-
-// FxAssert.verifyThat(controller.getSaveLabel(),
-// LabeledMatchers.hasText("Please set title!"));
-
-// }
-
-// @Test
-// public void testSaveARevievewBook() throws Exception {
-
-// }
-
-// @Test
-// public void testWishlistToReviewed() throws Exception {
-
-// }
