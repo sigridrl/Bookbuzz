@@ -14,6 +14,7 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.SerializerProvider;
 
 import bookbuzz.core.Book;
+import bookbuzz.core.BookList;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 
@@ -67,6 +68,17 @@ public class BookListSerializerTest {
         verify(jsonGenerator).writeObject(book3);
         verify(jsonGenerator).writeObject(book4);
         verify(jsonGenerator).writeEndArray();
+        verify(jsonGenerator).writeEndObject();
+
+    }
+
+    @Test
+    public void testSerializeEmptyBookList() throws IOException{
+        BookList emptyList = new BookList() {  
+        };
+        serializer.serialize(emptyList, jsonGenerator, serializerProvider);
+
+        verify(jsonGenerator).writeStartObject();
         verify(jsonGenerator).writeEndObject();
 
     }
