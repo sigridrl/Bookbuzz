@@ -1,4 +1,4 @@
- # Review app - BookBuzz
+# Review app - BookBuzz
 
 We have taken inspiration from the app Letterboxd, but instead chosen to focus on reviews of books instead of movies.
 The purpose of the app is to give you an overview of the books you have read and the ones you want to read.
@@ -6,9 +6,9 @@ This allows you to keep track of books you want to recommend to others and find 
 The main focus is to add your own review of the book you have read; add a book with TITLE, AUTHOR, and COMMENT. You should also be able to rate the book from 1 to 5 stars.
 The app will have a separate function that allows you to add books you want to read in a dedicated list, where you can add AUTHOR and TITLE, along with optional comments on the book.
 The user should be able to search for books within each list.
-The app should be able to remember and store the user’s data. 
+The app should be able to remember and store the user’s data.
 
- ## Visualization of the completed app:
+## Visualization of the completed app
 
 ### MyBooks page
 
@@ -18,12 +18,11 @@ The app should be able to remember and store the user’s data.
 
 ![alt text](endProduct2.png)
 
-
 # Userhistory
 
 ## Overview of read books (us-1)
 
-As an older person who enjoys reading, I want to have an overview of the books I have read and what I thought of them. 
+As an older person who enjoys reading, I want to have an overview of the books I have read and what I thought of them.
 With this app I can easily recommend books to others.
 
 The user needs to be able to have an overview of which books they have read, in addition to what they thought about the book. When reviewing a book, it is useful to be able to add a comment and place the book in a rating system.
@@ -50,4 +49,4 @@ As a book reviewer, I need a system for the books I have reviewed so I can share
 ### Important to be able to do
 
 - Find previously reviewed books
-- Add books that you wish to read 
+- Add books that you wish to read
