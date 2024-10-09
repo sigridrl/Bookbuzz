@@ -1,11 +1,14 @@
 package bookbuzz.persistence;
 
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
+// import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -64,8 +67,11 @@ public class BookbuzzPersistence {
      * @throws IOException
      */
     public BookBuzz loadBookbuzz() throws IOException {
-        try (Reader reader = new FileReader(path.toFile(), StandardCharsets.UTF_8)) {
-            return readBookbuzz(reader);
+        // try (Reader reader = new FileReader(path.toFile(), StandardCharsets.UTF_8)) {
+        //     return readBookbuzz(reader);
+        // }
+        try (Reader reader = new InputStreamReader(new FileInputStream(path.toFile()), StandardCharsets.UTF_8)) {
+            return mapper.readValue(reader, BookBuzz.class);
         }
     }
     
@@ -75,9 +81,14 @@ public class BookbuzzPersistence {
      * @throws IOException
      */
     public void saveBookbuzz(BookBuzz bookbuzz) throws IOException {
-        try (Writer writer = new FileWriter(path.toFile(), StandardCharsets.UTF_8)) {
-            writeBookbuzz(bookbuzz, writer);
+        // try (Writer writer = new FileWriter(path.toFile(), StandardCharsets.UTF_8)) {
+        //     writeBookbuzz(bookbuzz, writer);
+        // }
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(path.toFile()), StandardCharsets.UTF_8)) {
+            mapper.writeValue(writer, bookbuzz);
         }
     }
+
+
 
 }

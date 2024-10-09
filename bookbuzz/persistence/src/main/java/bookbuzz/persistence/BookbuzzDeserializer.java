@@ -8,8 +8,6 @@ import com.fasterxml.jackson.core.TreeNode;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.NullNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import bookbuzz.core.BookBuzz;
@@ -43,30 +41,30 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
      * @return null if the jsonNode is not a valid BookBuzz object, otherwise a BookBuzz object.
      */
     BookBuzz deserialize(JsonNode jsonNode) {
-        if (jsonNode instanceof ObjectNode) {
-            JsonNode reviewedNode = jsonNode.get("reviewedBooks");
-            JsonNode reviewedNodeList = reviewedNode.get("reviewedBooks");
-            JsonNode wishNode = jsonNode.get("wishList");
-            JsonNode wishNodeList = wishNode.get("wishList");
-            ReviewedBooks reviewedBooks = null;
-            WishList wishList = null;
-            if (reviewedNode instanceof NullNode) {
-                reviewedBooks = new ReviewedBooks();
-            } else if (reviewedNodeList instanceof ArrayNode) {
-                reviewedBooks = (ReviewedBooks) bookListDeserializer.deserialize(reviewedNode);
-            }
-            if (wishNode instanceof NullNode) {
-                wishList = new WishList();
-            } else if (wishNodeList instanceof ArrayNode) {
-                wishList = (WishList) bookListDeserializer.deserialize(wishNode);
-            }
-            if (reviewedBooks != null || wishList != null) {
-                if (reviewedBooks == null) reviewedBooks = new ReviewedBooks();
-                if (wishList == null) wishList = new WishList();
-                return new BookBuzz(wishList, reviewedBooks);
-            }
-        } 
-        return null;
-    }
+        if (jsonNode == null || !(jsonNode instanceof ObjectNode)) {
+            return null;
+        }
 
+        ReviewedBooks reviewedBooks = null;
+        WishList wishList = null;
+
+        JsonNode reviewedNode = jsonNode.get("reviewedBooks");
+        JsonNode wishNode = jsonNode.get("wishList");
+
+        if (reviewedNode != null && reviewedNode.has("reviewedBooks")) {
+            JsonNode reviewedBooksArray = reviewedNode.get("reviewedBooks");
+            reviewedBooks = (ReviewedBooks) bookListDeserializer.deserialize(reviewedBooksArray);
+        }
+
+        if (wishNode != null && wishNode.has("wishList")) {
+            JsonNode wishListArray = wishNode.get("wishList");
+            wishList = (WishList) bookListDeserializer.deserialize(wishListArray);
+        }
+
+        // Handle case where either reviewedBooks or wishList could be null
+        return new BookBuzz(wishList != null ? wishList : new WishList(),
+                reviewedBooks != null ? reviewedBooks : new ReviewedBooks());
+    }
 }
+
+
