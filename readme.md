@@ -23,7 +23,7 @@ The use of AI in this project is restricted to simple assistment in regards to m
 
 ## Dependencies
 * **JUnit 5.10.0**: Used to test the code in the project.
-* **JavaFX 21.0.1**: Used for the UI of the app.
+* **JavaFX 17.0.1**: Used for the UI of the app.
 * **TestFX 4.0.16**: Used to test the UI of the app.
 * **JaCoCo 0.8.8**: Used for generating code coverage reports.
 

@@ -34,7 +34,7 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
                 if (nameNode.asText().equals("reviewedBooks")) {
                     JsonNode booksNode = jsonNode.get("reviewedBooks");
                     ReviewedBooks reviewedBooks = new ReviewedBooks();
-                    if (booksNode instanceof ArrayNode && booksNode != null) {
+                    if (booksNode instanceof ArrayNode) {
                         for (JsonNode bookNode : ((ArrayNode) booksNode)) {
                             Book book = bookDeserializer.deserialize(bookNode);
                             if (book != null)
@@ -48,7 +48,7 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
                     JsonNode booksNode = jsonNode.get("wishList");
                     WishList wishList = new WishList();
 
-                    if (booksNode instanceof ArrayNode && booksNode != null) {
+                    if (booksNode instanceof ArrayNode) {
                         for (JsonNode bookNode : ((ArrayNode) booksNode)) {
                             Book book = bookDeserializer.deserialize(bookNode);
                             if (book != null)
