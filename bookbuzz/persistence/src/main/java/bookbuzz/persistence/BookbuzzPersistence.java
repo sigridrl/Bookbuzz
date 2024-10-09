@@ -89,6 +89,20 @@ public class BookbuzzPersistence {
         }
     }
 
+    public ObjectMapper getMapper() {
+        return mapper;
+    }
 
+    public void setMapper(ObjectMapper mapper) {
+        this.mapper = mapper;
+    }
+
+    public Path getPath() {
+        return path;
+    }
+
+    public void setPath(Path path) {
+        this.path = path;
+    }
 
 }
