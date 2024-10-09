@@ -30,6 +30,22 @@ Spotbugs is used for spotting bugs we migth overlook. Simple things like a field
 #### CheckStyle
 Checkstyle is used to evalutate the code itself. We use the google-standard, with a few minor costumizations. This helps us keep the code tidy, and more easliy readble.
 
+## New classes
+### Core
+* `BookBuzz` 
+* `WishList`
+
+### Persistence
+* `BookBuzzPersistence`
+* `BookBuzzModule`
+* `BookSerializer`  
+* `BookDeserializer`
+* `BookBuzzSerializer`
+* `BookBuzzDeserializer` 
+* `BookListSerializer`
+* `BookListDeserializer`
+
+
 ## Release 2: project structure
 Here is a diagram of our project structure:
 ![alt text](diagrams/bookbuzz.png)
@@ -37,5 +53,5 @@ Here is a diagram of our project structure:
 
 ## Release 2: user interface
 Here is our user interface for release 2, no changes made from release 1:
-![alt text](image.png)
+![alt text](uiRelease2.png)
 

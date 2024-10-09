@@ -12,3 +12,7 @@ In release 1, our primary focus was creating the initial user interface as well 
 * `BookbuzzApp`
 * `BookbuzzController`
 
+## Release 1: user interface
+Here is our user interface for release 1:
+
+![alt text](uiRelease1.png)
