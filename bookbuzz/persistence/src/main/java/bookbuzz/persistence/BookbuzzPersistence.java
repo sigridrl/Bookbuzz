@@ -16,11 +16,20 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import bookbuzz.core.BookBuzz;
 
+/**
+ * A class to read and write BookBuzz objects to and from JSON.
+ * The BookBuzz object is stored in a file called Bookbuzz.json.
+ */
 public class BookbuzzPersistence {
 
     private ObjectMapper mapper;
     private Path path;
 
+    /**
+     * Constructs a new BookbuzzPersistence object.
+     * The BookbuzzModule is registered with the ObjectMapper.
+     * The path to the Bookbuzz.json file is set.
+     */
     public BookbuzzPersistence() {
         this.mapper = new ObjectMapper();
         mapper.registerModule(new BookbuzzModule());
@@ -32,23 +41,31 @@ public class BookbuzzPersistence {
         System.out.println(path);
     }
 
-    //lagt inn
-    public void setMapper(ObjectMapper mapper) {
-        this.mapper = mapper;
-    }
-    //lagt inn 
-    public void setPath(Path path) {
-        this.path = path;
-    }
-
+    /**
+     * Reads a BookBuzz object from a Reader.
+     * @param reader
+     * @return BookBuzz object, that has been deserialized from the JSOn content read from the Reader.
+     * @throws IOException
+     */
     public BookBuzz readBookbuzz(Reader reader) throws IOException {
         return mapper.readValue(reader, BookBuzz.class);
     }
 
+    /**
+     * Writes a BookBuzz object to a Writer.
+     * @param bookbuzz
+     * @param writer
+     * @throws IOException
+     */
     public void writeBookbuzz(BookBuzz bookbuzz, Writer writer) throws IOException {
         mapper.writerWithDefaultPrettyPrinter().writeValue(writer, bookbuzz);
     }
 
+    /**
+     * Loads a BookBuzz object from the Bookbuzz.json file.
+     * @return BookBuzz object, that has been loaded from the file.
+     * @throws IOException
+     */
     public BookBuzz loadBookbuzz() throws IOException {
         // try (Reader reader = new FileReader(path.toFile(), StandardCharsets.UTF_8)) {
         //     return readBookbuzz(reader);
@@ -58,6 +75,11 @@ public class BookbuzzPersistence {
         }
     }
     
+    /**
+     * Saves a BookBuzz object to the Bookbuzz.json file.
+     * @param bookbuzz, the BookBuzz object to save.
+     * @throws IOException
+     */
     public void saveBookbuzz(BookBuzz bookbuzz) throws IOException {
         // try (Writer writer = new FileWriter(path.toFile(), StandardCharsets.UTF_8)) {
         //     writeBookbuzz(bookbuzz, writer);

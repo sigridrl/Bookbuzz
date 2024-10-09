@@ -15,14 +15,30 @@ import com.fasterxml.jackson.databind.node.TextNode;
 
 import bookbuzz.core.Book;
 
+/**
+ * Deserializer for Book objects.
+ */
 public class BookDeserializer extends JsonDeserializer<Book> {
 
+    /**
+     * Deserialize a Book object from a JsonParser.
+     * @param parser the JsonParser to deserialize
+     * @param ctxt the DeserializationContext
+     * @return the Book object
+     * @throws IOException
+     * @throws JacksonException
+     */
     @Override
     public Book deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
         TreeNode treeNode = parser.getCodec().readTree(parser);
         return deserialize((JsonNode) treeNode);
     }
 
+    /**
+     * Deserialize a Book object from a JsonNode.
+     * @param jsonNode the JsonNode to deserialize
+     * @return null if the jsonNode is not a valid Book object, otherwise a Book object.
+     */
     Book deserialize(JsonNode jsonNode) {
         if (jsonNode instanceof ObjectNode) {
             Book book = null;

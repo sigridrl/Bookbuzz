@@ -12,32 +12,56 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-
+/**
+ * The controller class for the Bookbuzz application.
+ * This class is responsible for handling user input and updating the model.
+ */
 public class BookbuzzController {
 
     private BookBuzz bookbuzz;
     private BookbuzzPersistence persistence;
 
+    /**
+     * The field where the user can write the title of the book.
+     */
     @FXML
     private TextField titleField;
 
+    /**
+     * The field where the user can write the author of the book.
+     */
     @FXML
     private TextField authorField;
 
+    /**
+     * The field where the user can write a comment about the book.
+     */
     @FXML
     private TextArea commentArea;
 
+    /**
+     * The field where the user can set the rating of the book.
+     */
     @FXML
     private TextField ratingField;
 
+    /**
+     * The button that saves the book.
+     */
     @FXML
     private Button saveButton;
 
+    /**
+     * The label that shows the user if the book is saved or not.
+     */
     @FXML
     private Label saveLabel;
 
+    /**
+     * Initializes the controller.
+     */
     public void initialize() {
-        this.persistence = new BookbuzzPersistence();
+        setPersistence(new BookbuzzPersistence());
 
         try {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
@@ -48,11 +72,17 @@ public class BookbuzzController {
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
-        
+
         System.out.println("Bookbuzz is null");
         this.bookbuzz = new BookBuzz();
     }
 
+    /**
+     * Saves a book to the wish list or reviews a book.
+     * All fields must be filled out correctly to review a book. And a book must have a title and an author to be added to the wish list.
+     * Message is given to the user if the book is already in the wish list, already reviewed, or if the fields are not filled out correctly.
+     * @throws URISyntaxException
+     */
     public void saveBook() throws URISyntaxException {
         String title = titleField.getText();
         String author = authorField.getText();
@@ -60,21 +90,30 @@ public class BookbuzzController {
         String ratingText = ratingField.getText();
         int rating;
 
-        if (title.isEmpty()) {
+        System.out.println("Title: " + title);
+        System.out.println("Author: " + author);
+        System.out.println("Comment: " + comment);
+        System.out.println("Rating: " + ratingText);
+
+        if (title.isEmpty() || title.equals("")) {
             saveLabel.setText("Please set title!");
+            clearFields();
             return;
         }
-        if (author.isEmpty()) {
+        if (author.isEmpty() || author.equals("")) {
             saveLabel.setText("Please set author!");
+            clearFields();
             return;
         }
-        if (comment.isEmpty() && ratingText.isEmpty()) {
+        if ((comment.isEmpty() || comment.equals("")) && (ratingText.isEmpty() || ratingText.equals(""))) {
             Book book = new Book(title, author);
             if (bookbuzz.getWishList().getBooks().contains(book)) {
                 saveLabel.setText("The book is already in the wish list!");
+                clearFields();
                 return;
             } else if (bookbuzz.getReviewedBooks().getBooks().contains(book)) {
                 saveLabel.setText("The book has already been reviewed!");
+                clearFields();
                 return;
             }
             // Tries to add an unreviewed book
@@ -82,6 +121,7 @@ public class BookbuzzController {
                 bookbuzz.addUnreadBook(book);
                 persistence.saveBookbuzz(bookbuzz);
                 saveLabel.setText("Book is added to wish-list :)");
+                clearFields();
                 return;
             } catch (IOException ex) {
                 saveLabel.setText("Noe gikk galt :(");
@@ -90,19 +130,28 @@ public class BookbuzzController {
         }
 
         if (comment.length() > 100) {
-            saveLabel.setText("Comment must be 100 characters og less!");
+            saveLabel.setText("Comment must be 100 characters or less!");
+            clearFields();
             return;
         }
 
-        if (comment.isEmpty()) {
+        if (comment.isEmpty() || comment.equals("")) {
             saveLabel.setText("Please write a comment!");
+            clearFields();
             return;
         }
 
         if (ratingText.length() == 1 && Character.isDigit(ratingText.charAt(0))) {
-            rating = Integer.parseInt(ratingText);
+            if (Integer.parseInt(ratingText) <= 5 && Integer.parseInt(ratingText) >= 1) {
+                rating = Integer.parseInt(ratingText);
+            } else {
+                saveLabel.setText("Please rate from 1 to 5!");
+                clearFields();
+                return;
+            }
         } else {
-            saveLabel.setText("Please rate from 0 to 5!");
+            saveLabel.setText("Please rate from 1 to 5!");
+            clearFields();
             return;
         }
 
@@ -110,6 +159,7 @@ public class BookbuzzController {
 
         if (this.bookbuzz.getReviewedBooks().getBooks().contains(book)) {
             saveLabel.setText("The book is already reviewed!");
+            clearFields();
             return;
         } else if (bookbuzz.getWishList().getBooks().contains(book)) {
             // tries to review a book in wish list
@@ -117,6 +167,7 @@ public class BookbuzzController {
                 bookbuzz.reviewBook(book);
                 persistence.saveBookbuzz(bookbuzz);
                 saveLabel.setText("Book is reviewed :)");
+                clearFields();
                 return;
             } catch (IOException ex) {
                 saveLabel.setText("Noe gikk galt :(");
@@ -128,11 +179,29 @@ public class BookbuzzController {
             bookbuzz.addReviewedBook(book);
             persistence.saveBookbuzz(bookbuzz);
             saveLabel.setText("Book is reviewed :)");
+            clearFields();
             return;
         } catch (IOException ex) {
             saveLabel.setText("Noe gikk galt :(");
             System.out.println(ex.getMessage());
         }
+
+        
+    }
+
+    public Label getSaveLabel() {
+        return saveLabel;
+    }
+
+    public void setPersistence(BookbuzzPersistence persistence) {
+        this.persistence = persistence;
+    }
+
+    public void clearFields() {
+        titleField.clear();
+        authorField.clear();
+        ratingField.clear();
+        commentArea.clear();
     }
 
 }
