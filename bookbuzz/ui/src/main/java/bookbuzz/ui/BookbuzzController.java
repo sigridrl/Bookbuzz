@@ -12,30 +12,54 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-
+/**
+ * The controller class for the Bookbuzz application.
+ * This class is responsible for handling user input and updating the model.
+ */
 public class BookbuzzController {
 
     private BookBuzz bookbuzz;
     private BookbuzzPersistence persistence;
 
+    /**
+     * The field where the user can write the title of the book.
+     */
     @FXML
     private TextField titleField;
 
+    /**
+     * The field where the user can write the author of the book.
+     */
     @FXML
     private TextField authorField;
 
+    /**
+     * The field where the user can write a comment about the book.
+     */
     @FXML
     private TextArea commentArea;
 
+    /**
+     * The field where the user can set the rating of the book.
+     */
     @FXML
     private TextField ratingField;
 
+    /**
+     * The button that saves the book.
+     */
     @FXML
     private Button saveButton;
 
+    /**
+     * The label that shows the user if the book is saved or not.
+     */
     @FXML
     private Label saveLabel;
 
+    /**
+     * Initializes the controller.
+     */
     public void initialize() {
         this.persistence = new BookbuzzPersistence();
 
@@ -53,6 +77,12 @@ public class BookbuzzController {
         this.bookbuzz = new BookBuzz();
     }
 
+    /**
+     * Saves a book to the wish list or reviews a book.
+     * All fields must be filled out correctly to review a book. And a book must have a title and an author to be added to the wish list.
+     * Message is given to the user if the book is already in the wish list, already reviewed, or if the fields are not filled out correctly.
+     * @throws URISyntaxException
+     */
     public void saveBook() throws URISyntaxException {
         String title = titleField.getText();
         String author = authorField.getText();
