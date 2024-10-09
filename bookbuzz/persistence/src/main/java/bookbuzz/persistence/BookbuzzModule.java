@@ -7,11 +7,18 @@ import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.core.BookList;
 
+/**
+ * Module for serializing and deserializing Bookbuzz objects.
+ */
 public class BookbuzzModule extends SimpleModule {
 
     // private static final String NAME = "BookbuzzModule";
     // private static final VersionUtil VERSION_UTIL = new VersionUtil() {};
 
+    /**
+     * Create a new BookbuzzModule.
+     * Register serializers and deserializers for Book, BookList, and BookBuzz objects.
+     */
     public BookbuzzModule() {
         // super(NAME, VERSION_UTIL.version());
         addSerializer(Book.class, new BookSerializer());

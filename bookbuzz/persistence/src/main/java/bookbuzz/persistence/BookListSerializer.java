@@ -11,8 +11,24 @@ import bookbuzz.core.BookList;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 
+/**
+ * Serializes a BookList object to JSON.
+ * In the format:
+ * {
+ * name: ...
+ * reviewedBooks: ...
+ * wishList: ...
+ * }
+ */
 public class BookListSerializer extends JsonSerializer<BookList> {
 
+    /**
+     * Serializes a BookList object to JSON.
+     * @param list the BookList to serialize
+     * @param jsonGen the JsonGenerator to write to
+     * @param serializerProv the SerializerProvider
+     * @throws IOException
+     */
     @Override
     public void serialize(BookList list, JsonGenerator jsonGen, SerializerProvider serializerProv) throws IOException {
         jsonGen.writeStartObject();
