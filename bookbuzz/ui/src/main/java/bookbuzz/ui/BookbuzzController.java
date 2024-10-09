@@ -64,15 +64,15 @@ public class BookbuzzController {
         System.out.println("Comment: " + comment);
         System.out.println("Rating: " + ratingText);
 
-        if (title.isEmpty()) {
+        if (title.isEmpty() || title.equals("") || title == null) {
             saveLabel.setText("Please set title!");
             return;
         }
-        if (author.isEmpty()) {
+        if (author.isEmpty() || author.equals("") || author == null) {
             saveLabel.setText("Please set author!");
             return;
         }
-        if (comment.isEmpty() && ratingText.isEmpty()) {
+        if ((comment.isEmpty() || comment.equals("") || comment == null) && (ratingText.isEmpty() || ratingText.equals("") || ratingText == null)) {
             Book book = new Book(title, author);
             if (bookbuzz.getWishList().getBooks().contains(book)) {
                 saveLabel.setText("The book is already in the wish list!");
@@ -98,15 +98,20 @@ public class BookbuzzController {
             return;
         }
 
-        if (comment.isEmpty()) {
+        if (comment.isEmpty() || comment.equals("") || comment == null) {
             saveLabel.setText("Please write a comment!");
             return;
         }
 
         if (ratingText.length() == 1 && Character.isDigit(ratingText.charAt(0))) {
-            rating = Integer.parseInt(ratingText);
+            if (Integer.parseInt(ratingText) <= 5 && Integer.parseInt(ratingText) >= 1) {
+                rating = Integer.parseInt(ratingText);
+            } else {
+                saveLabel.setText("Please rate from 1 to 5!");
+                return;
+            }
         } else {
-            saveLabel.setText("Please rate from 0 to 5!");
+            saveLabel.setText("Please rate from 1 to 5!");
             return;
         }
 
@@ -160,7 +165,7 @@ public class BookbuzzController {
     }
 
     public Button getSaveButton() {
-        return saveButton; 
+        return saveButton;
     }
 
     public BookbuzzPersistence getPersistence() {
@@ -170,6 +175,5 @@ public class BookbuzzController {
     public void setPersistence(BookbuzzPersistence persistence) {
         this.persistence = persistence;
     }
-    
-    
+
 }
