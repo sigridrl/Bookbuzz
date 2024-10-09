@@ -8,8 +8,18 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 
 import bookbuzz.core.BookBuzz;
 
+/**
+ * Serializes a BookBuzz object to JSON.
+ */
 public class BookbuzzSerializer extends JsonSerializer<BookBuzz> {
 
+    /**
+     * Serializes a BookBuzz object to JSON.
+     * @param bookbuzz the BookBuzz to serialize
+     * @param jsonGen the JsonGenerator to write to
+     * @param serializerProv the SerializerProvider
+     * @throws IOException
+     */
     @Override
     public void serialize(BookBuzz bookbuzz, JsonGenerator jsonGen, SerializerProvider serializerProv) throws IOException {
         jsonGen.writeStartObject();

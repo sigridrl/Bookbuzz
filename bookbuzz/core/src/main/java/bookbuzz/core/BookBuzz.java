@@ -1,37 +1,72 @@
 package bookbuzz.core;
 
+
+/**
+ * The BookBuzz class represents a collection of books, with a wish list and a list of reviewed books.
+ * It is used to keep track of books that the user wants to read, and books that the user has read and reviewed.
+ * It also provides methods for adding books to the wish list, reviewing books and adding books to the list of reviewed books.
+ */
 public class BookBuzz {
 
     private WishList wishList;
     private ReviewedBooks reviewedBooks;
     
+    /**
+     * Constructor for BookBuzz.
+     * @param wishList
+     * @param reviewedBooks
+     */
     public BookBuzz(WishList wishList, ReviewedBooks reviewedBooks) {
         this.wishList = wishList;
         this.reviewedBooks = reviewedBooks;
     }
 
+    /**
+     * Constructor for BookBuzz.
+     * Initializes an empty wish list and an empty list of reviewed books.
+     */
     public BookBuzz() {
         this.wishList = new WishList();
         this.reviewedBooks = new ReviewedBooks();
     }
 
+    /**
+     * Get the list of reviewed books.
+     * @return reviewedBooks
+     */
     public ReviewedBooks getReviewedBooks() {
         return reviewedBooks;
     }
 
+    /**
+     * Get the readers wish list.
+     * @return wishList
+     */
     public WishList getWishList() {
         return wishList;
     }
 
+    /**
+     * Add a book to the wish list.
+     * @param book the Book object to be added
+     */
     public void addUnreadBook(Book book) {
         wishList.addBook(book);
     }
 
+    /**
+     * Add a book to the list of reviewed books.
+     * @param book the Book object to be added
+     */
     public void addReviewedBook(Book book) {
         reviewedBooks.addBook(book);
     }
 
-    // Må implementeres når vi legger til mulighet for å se begge listene, ubrukelig før det
+    /**
+     * Moves a book from the wish list to the list of reviewed books if reader wants to comment on book that exist in wishlist. 
+     * If book is already in reviewed books, throws an exception because the book has already been reviewed.
+     * @param book
+     */
     public void reviewBook(Book book) {
         if (reviewedBooks.getBooks().contains(book)) {
             throw new IllegalArgumentException("The book has already been reviewed");

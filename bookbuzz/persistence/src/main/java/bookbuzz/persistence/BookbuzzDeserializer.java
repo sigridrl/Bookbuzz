@@ -16,16 +16,32 @@ import bookbuzz.core.BookBuzz;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 
+/**
+ * Deserializer for BookBuzz objects.
+ */
 public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
 
     private BookListDeserializer bookListDeserializer = new BookListDeserializer();
 
+    /**
+     * Deserialize a BookBuzz object from a JsonParser.
+     * @param parser the JsonParser to deserialize
+     * @param ctxt the DeserializationContext
+     * @return the BookBuzz object
+     * @throws IOException
+     * @throws JacksonException
+     */
     @Override
     public BookBuzz deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
         TreeNode treeNode = parser.getCodec().readTree(parser);
         return deserialize((JsonNode) treeNode);
     }
 
+    /**
+     * Deserialize a BookBuzz object from a JsonNode.
+     * @param jsonNode the JsonNode to deserialize
+     * @return null if the jsonNode is not a valid BookBuzz object, otherwise a BookBuzz object.
+     */
     BookBuzz deserialize(JsonNode jsonNode) {
         if (jsonNode instanceof ObjectNode) {
             JsonNode reviewedNode = jsonNode.get("reviewedBooks");

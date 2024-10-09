@@ -12,11 +12,11 @@ The app should be able to remember and store the user’s data.
 
 ### MyBooks page
 
-![alt text](image-1.png)
+![alt text](endProduct1.png)
 
 ### ReadList page
 
-![alt text](image-2.png)
+![alt text](endProduct2.png)
 
 
 # Userhistory
