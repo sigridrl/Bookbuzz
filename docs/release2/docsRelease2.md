@@ -37,5 +37,5 @@ Here is a diagram of our project structure:
 
 ## Release 2: user interface
 Here is our user interface for release 2, no changes made from release 1:
-![alt text](image.png)
+![alt text](uiRelease2.png)
 
