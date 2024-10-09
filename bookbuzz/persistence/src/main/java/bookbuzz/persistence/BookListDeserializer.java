@@ -19,7 +19,7 @@ import bookbuzz.core.WishList;
 
 public class BookListDeserializer extends JsonDeserializer<BookList> {
 
-    private BookDeserializer bookDeserializer = new BookDeserializer(); 
+    private BookDeserializer bookDeserializer = new BookDeserializer();
 
     @Override
     public BookList deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
@@ -34,28 +34,32 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
                 if (nameNode.asText().equals("reviewedBooks")) {
                     JsonNode booksNode = jsonNode.get("reviewedBooks");
                     ReviewedBooks reviewedBooks = new ReviewedBooks();
-                    if (booksNode instanceof ArrayNode) {
+                    if (booksNode instanceof ArrayNode && booksNode != null) {
                         for (JsonNode bookNode : ((ArrayNode) booksNode)) {
                             Book book = bookDeserializer.deserialize(bookNode);
-                            if (book != null) reviewedBooks.addBook(book);
+                            if (book != null)
+                                reviewedBooks.addBook(book);
                         }
                     }
                     return reviewedBooks;
                 }
+
                 if (nameNode.asText().equals("wishList")) {
                     JsonNode booksNode = jsonNode.get("wishList");
                     WishList wishList = new WishList();
-                    if (booksNode instanceof ArrayNode) {
+
+                    if (booksNode instanceof ArrayNode && booksNode != null) {
                         for (JsonNode bookNode : ((ArrayNode) booksNode)) {
                             Book book = bookDeserializer.deserialize(bookNode);
-                            if (book != null) wishList.addBook(book);
+                            if (book != null)
+                                wishList.addBook(book);
                         }
                     }
                     return wishList;
                 }
             }
-        } 
+        }
         return null;
     }
-    
+
 }

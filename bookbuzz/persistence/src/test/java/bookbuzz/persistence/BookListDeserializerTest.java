@@ -17,7 +17,7 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import bookbuzz.core.ReviewedBooks;
-// import bookbuzz.core.WishList;
+import bookbuzz.core.WishList;
 
 public class BookListDeserializerTest {
 
@@ -57,33 +57,33 @@ public class BookListDeserializerTest {
 
     }
 
-    // @Test
-    // public void testDeserializeWishList() throws JacksonException, IOException {
-    //     JsonNodeFactory jsonNodeFactory = JsonNodeFactory.instance;
-    //     ObjectNode wishListJson = jsonNodeFactory.objectNode();
-    //     ObjectNode bookJson = jsonNodeFactory.objectNode();
+    @Test
+    public void testDeserializeWishList() throws JacksonException, IOException {
+        JsonNodeFactory jsonNodeFactory = JsonNodeFactory.instance;
+        ObjectNode wishListJson = jsonNodeFactory.objectNode();
+        ObjectNode bookJson = jsonNodeFactory.objectNode();
 
-    //     bookJson.put("title", "Wish book");
-    //     bookJson.put("author", "Wish author");
-    //     bookJson.put("rating", 0); //disse to har jeg bare lagt inn for å sjekke om det hjalp med testen skal egentlig ikke trenge de?
-    //     bookJson.set("comment", null); // -||-
+        bookJson.put("title", "Wish book");
+        bookJson.put("author", "Wish author");
+        bookJson.put("rating", "0"); // disse to har jeg bare lagt inn for å sjekke om det hjalp med testen skal
+                                     // egentlig ikke trenge de?
+        bookJson.set("comment", null); // -||-
 
-    //     wishListJson.put("name", "wishlist");
-    //     wishListJson.set("wishList", jsonNodeFactory.arrayNode().add(bookJson));
+        wishListJson.put("name", "wishList");
+        wishListJson.set("wishList", jsonNodeFactory.arrayNode().add(bookJson));
 
-    //     JsonParser parser = objectMapper.treeAsTokens(wishListJson);
+        JsonParser parser = objectMapper.treeAsTokens(wishListJson);
 
-    //     WishList wishList = (WishList) bookListDeserializer.deserialize(parser, null);
+        WishList wishList = (WishList) bookListDeserializer.deserialize(parser, null);
 
-    //     System.out.println("Deserialized WishList: " + wishList); 
-        
-    //     assertNotNull(wishList, "Wishlist should not be null");
-    //     assertFalse(wishList.getBooks().isEmpty(), "Wishlist should not be empty");
-    //     assertEquals("Wish book", wishList.getBooks().get(0).getTitle());
-    //     assertEquals("Wish author", wishList.getBooks().get(0).getAuthor());
-    //     assertEquals(0, wishList.getBooks().get(0).getRating()); // default rating 0
-    //     assertNull(wishList.getBooks().get(0).getComment()); // default comment null
+        System.out.println("Deserialized WishList: " + wishList);
 
-    // }
+        assertNotNull(wishList, "Wishlist should not be null");
+        assertFalse(wishList.getBooks().isEmpty(), "Wishlist should not be empty");
+        assertEquals("Wish book", wishList.getBooks().get(0).getTitle());
+        assertEquals("Wish author", wishList.getBooks().get(0).getAuthor());
+        assertEquals(0, wishList.getBooks().get(0).getRating()); 
+
+    }
 
 }
