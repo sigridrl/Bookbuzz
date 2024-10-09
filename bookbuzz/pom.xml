@@ -122,16 +122,16 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>3.3.0</version>
+                    <version>3.5.0</version>
                     <dependencies>
                         <dependency>
                             <groupId>com.puppycrawl.tools</groupId>
                             <artifactId>checkstyle</artifactId>
-                            <version>10.3.4</version>
+                            <version>10.18.0</version>
                         </dependency>
                     </dependencies>
                     <configuration>
-                        <configLocation>google_checks.xml</configLocation>
+                        <configLocation>config/checkstyle/checkstyle.xml</configLocation>
                         <outputFile>target/checkstyle-results.txt</outputFile>
                         <consoleOutput>true</consoleOutput>
                         <failsOnError>true</failsOnError>
@@ -154,8 +154,8 @@
 
     <modules>
         <module>core</module>
-        <module>ui</module>
         <module>persistence</module>
+        <module>ui</module>
     </modules>
 </project>
 
