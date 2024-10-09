@@ -8,8 +8,16 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * The main class of the Bookbuzz application.
+ */
 public class BookbuzzApp extends Application {
 
+    /**
+     * Starts the application.
+     * @param stage the primary stage for this application, onto which the application scene can be set.
+     * @throws IOException
+     */
     public void start(Stage stage) throws IOException {
         System.out.println(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
         FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
