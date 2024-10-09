@@ -3,18 +3,35 @@ package bookbuzz.core;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The BookList class represents a list of books.
+ * It is the superclass of ReviewedBooks and WishList.
+ */
 public class BookList {
 
     protected List<Book> bookList;
 
+    /**
+    * Constructor for BookList.
+    * Initializes an empty list of books.
+    */
     public BookList() {
         this.bookList = new ArrayList<>();
     }
 
+    /**
+     * addBook method adds a book to the list of books.
+     * @param book the Book object to be added
+     */
     public void addBook(Book book) {
         bookList.add(book);
     }
 
+    /**
+     * getBook method gets a book from the list of books.
+     * @param n the index of the book in the list
+     * @return null if the index is out of bounds, the book at the index otherwise
+     */
     public Book getBook(int n) {
         if (n >= bookList.size() || n < 0) {
             return null;
@@ -22,6 +39,11 @@ public class BookList {
         return bookList.get(n);
     }
 
+    /**
+     * getBook method gets a book from its title, from the list of books.
+     * @param title
+     * @return null if the booktitle is not in the list, the book otherwise
+     */
     public Book getBook(String title) {
         for (Book book : bookList) {
             if (book.getTitle().equals(title)) {
@@ -31,6 +53,10 @@ public class BookList {
         return null;
     }
 
+    /**
+     * getBooks method gets the list of books.
+     * @return bookList, the list of books
+     */
     public List<Book> getBooks() {
         return new ArrayList<>(bookList);
     }
