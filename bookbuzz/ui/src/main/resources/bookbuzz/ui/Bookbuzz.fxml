@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bookbuzz.ui.BookbuzzController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bookbuzz.ui.BookbuzzController">
    <center>
       <AnchorPane prefHeight="300.0" prefWidth="300.0" BorderPane.alignment="CENTER">
          <children>
@@ -34,14 +34,14 @@
                   <Font name="Franklin Gothic Medium" size="16.0" />
                </font>
             </Label>
-            <TextField fx:id="ratingField" layoutX="66.0" layoutY="258.0" promptText="0 to 5" />
+            <TextField fx:id="ratingField" layoutX="66.0" layoutY="258.0" promptText="1 to 5" />
             <Label layoutX="288.0" layoutY="105.0" text="Comment">
                <font>
                   <Font name="Franklin Gothic Medium" size="16.0" />
                </font>
             </Label>
             <TextArea fx:id="commentArea" layoutX="288.0" layoutY="130.0" prefHeight="153.0" prefWidth="246.0" />
-            <Button fx:id="saveBotton" layoutX="482.0" layoutY="312.0" mnemonicParsing="false" onAction="#saveBook" text="Save " />
+            <Button fx:id="saveButton" layoutX="482.0" layoutY="312.0" mnemonicParsing="false" onAction="#saveBook" text="Save " />
             <Label fx:id="saveLabel" layoutX="69.0" layoutY="316.0" text="Hei!" textFill="#5eb757">
                <font>
                   <Font name="Franklin Gothic Demi" size="14.0" />
