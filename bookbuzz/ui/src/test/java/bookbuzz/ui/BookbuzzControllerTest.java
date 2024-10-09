@@ -39,17 +39,17 @@ public class BookbuzzControllerTest extends ApplicationTest {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
-        System.out.println("File found");
+        // System.out.println("File found");
         this.root = fxmlLoader.load();
 
         this.controller = fxmlLoader.getController();
         this.controller.setPersistence(persistence);
-        System.out.println("Persistance is set!");
+        // System.out.println("Persistance is set!");
 
         stage.setScene(new Scene(root));
         stage.show();
 
-        System.out.println("App has started :)");
+        // System.out.println("App has started :)");
 
     }
 
@@ -76,62 +76,115 @@ public class BookbuzzControllerTest extends ApplicationTest {
 
     @Test
     public void testReviewNewBook() throws Exception {
-        enterBook("Karyas Life", "Maia", "Great book!", "4");
 
+        enterBook("Karyas Life", "Maia", "Great book!", "4");
         clickOn(getSaveBotton());
 
         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-
         assertEquals("Book is reviewed :)", controller.getSaveLabel().getText());
 
+        enterBook("Karyas Life", "Maia", "Great book!", "4");
         clickOn(getSaveBotton());
 
         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-
         assertEquals("The book is already reviewed!", controller.getSaveLabel().getText());
+
+        enterBook("Karyas Life", "Maia", "", "");
+        clickOn(getSaveBotton());
+
+        verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
+        assertEquals("The book has already been reviewed!", controller.getSaveLabel().getText());
+
     }
 
     @Test
     public void testSaveWithoutTitle() throws Exception {
 
         enterBook("", "Maia", "Great book!", "4");
-
         clickOn(getSaveBotton());
 
         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-
         assertEquals("Please set title!", controller.getSaveLabel().getText());
 
     }
 
     @Test
-    public void testSaveToWishlist() throws Exception {
-        enterBook("Karya's Life", "Maia", "", "");
+    public void testSaveWithoutAuthor() throws Exception {
 
+        enterBook("Karya's Life", "", "Amazing book!", "5");
+        clickOn(getSaveBotton());
+
+        verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
+        assertEquals("Please set author!", controller.getSaveLabel().getText());
+
+    }
+
+    @Test
+    public void testSaveToWishlist() throws Exception {
+
+        enterBook("Karya's Life", "Maia", "", "");
         clickOn(getSaveBotton());
 
         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
         assertEquals("Book is added to wish-list :)", controller.getSaveLabel().getText());
+        
+        enterBook("Karya's Life", "Maia", "", "");
+        clickOn(getSaveBotton());
+        
+        verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
+        assertEquals("The book is already in the wish list!", controller.getSaveLabel().getText());
+
+        enterBook("Karya's Life", "Maia", "A touching story!", "5");
+        clickOn(getSaveBotton());
+        
+        verify(persistence, times(2)).saveBookbuzz(any(BookBuzz.class));
+        assertEquals("Book is reviewed :)", controller.getSaveLabel().getText());
+        
     }
 
     @Test
     public void testUnvalidRating() throws Exception {
+
         enterBook("Karya's Life", "Maia", "Not so bad!", "8");
 
         clickOn(getSaveBotton());
 
         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
         assertEquals("Please rate from 1 to 5!", controller.getSaveLabel().getText());
+
+    }
+
+    @Test
+    public void testUnvalidRating2() throws Exception {
+
+        enterBook("Karya's Life", "Maia", "Not so bad!", "88");
+        clickOn(getSaveBotton());
+
+        verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
+        assertEquals("Please rate from 1 to 5!", controller.getSaveLabel().getText());
+
+    }
+
+    @Test
+    public void testTooLongComment() throws Exception {
+
+        enterBook("Karya's Life", "Maia", "Karya's Life is a poignant journey through resilience and self-discovery. The characters are deeply relatable, and the storytelling beautifully captures the complexities of life and relationships. A must-read!", "4");
+        clickOn(getSaveBotton());
+
+        verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
+        assertEquals("Comment must be 100 characters or less!", controller.getSaveLabel().getText());
+
     }
 
     @Test
     public void testWOComment() throws Exception {
-        enterBook("Karya's Life", "Maia", "", "3");
 
+        enterBook("Karya's Life", "Maia", "", "3");
         clickOn(getSaveBotton());
 
         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
         assertEquals("Please write a comment!", controller.getSaveLabel().getText());
+
     }
 
 }

@@ -18,15 +18,18 @@ public class BookbuzzAppTest extends ApplicationTest {
 
     @Override
     public void start(final Stage stage) throws Exception {
+
         loader = new FXMLLoader(getClass().getResource("Bookbuzz.fxml"));
         root = loader.load();
 
         stage.setScene(new Scene(root));
         stage.show();
+        
     }
 
     @Test
     public void testStart() throws Exception {
+
         assertNotNull(root, "Root should not be null.");
         assertNotNull(loader.getController(), "Controller should not be null");
 
@@ -34,13 +37,15 @@ public class BookbuzzAppTest extends ApplicationTest {
 
     @Test
     public void testSaveButton() throws Exception {
+
         // Test that saveButton exists and can be interacted with
         Button saveButton = (Button) root.lookup("#saveButton");
-        System.out.println("The button is found");
+        // System.out.println("The button is found");
         assertNotNull(saveButton, "Save button should not be null.");
 
         // Test that save button can be clicked
         clickOn(saveButton);
+
     }
 
 }
