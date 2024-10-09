@@ -93,10 +93,9 @@
         		<artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
-                    --add-opens javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                    --add-opens bookbuzz.ui/bookbuzz.ui=ALL-UNNAMED
+                    --add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
-                    --add opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED
-                    --add-exports javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED
                     </argLine>
                 </configuration>
 	        </plugin>
@@ -124,6 +123,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
+             
             </plugin>
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
