@@ -8,10 +8,10 @@ build:
   stage: build
   script:
     - echo "Check if the project builds properly"
-    - "mvn clean install -DskipUiTests=true;"
+    - "cd bookbuzz; mvn clean install -DskipUiTests=true;"
 
 test:
   stage: test
   script:
     - echo "Run tests"
-    - "mvn test -DskipUiTests=true;"
+    - "cd bookbuzz; mvn test -DskipUiTests=true;"
