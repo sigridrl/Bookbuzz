@@ -1,0 +1,17 @@
+image: maven:3.8.3-openjdk-17
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - echo "Check if the project builds properly"
+    - "mvn clean install -DskipUiTests=true;"
+
+test:
+  stage: test
+  script:
+    - echo "Run tests"
+    - "mvn test -DskipUiTests=true;"
