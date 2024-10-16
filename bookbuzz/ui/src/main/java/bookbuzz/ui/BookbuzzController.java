@@ -186,9 +186,9 @@ public class BookbuzzController {
             System.out.println(ex.getMessage());
         }
 
-        
     }
-
+    
+  
     public Label getSaveLabel() {
         return saveLabel;
     }
