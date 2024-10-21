@@ -103,7 +103,7 @@ public class BookbuzzController {
 
     public boolean validateCommentField(String comment) {
         if (comment.isEmpty() || comment.equals("") || (comment.length() > 100)) {
-            saveLabel.setText("Please write a comment, must be less than 100 characters!");
+            saveLabel.setText("Please write a comment,\nmust be less than 100 characters!");
             return false;
         }
 

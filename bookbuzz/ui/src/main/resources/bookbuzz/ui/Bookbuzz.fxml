@@ -57,7 +57,7 @@
                                  </font>
                               </Label>
                               <TextArea fx:id="commentArea" layoutX="250.0" layoutY="297.0" prefHeight="135.0" prefWidth="220.0" promptText="1 -100 characters" />
-                              <Button fx:id="reviewedButton" layoutX="372.0" layoutY="454.0" mnemonicParsing="false" style="-fx-background-color: #8584b4;" text="Review book" textFill="#f8f7f7">
+                              <Button fx:id="reviewedButton" layoutX="372.0" layoutY="454.0" mnemonicParsing="false" onMouseClicked="#reviewBookAction" style="-fx-background-color: #8584b4;" text="Review book" textFill="#f8f7f7">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -67,7 +67,7 @@
                                     <Font name="Carlito" size="15.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="saveLabel" layoutX="312.0" layoutY="460.0">
+                              <Label fx:id="saveLabel" layoutX="38.0" layoutY="454.0" prefHeight="49.0" prefWidth="313.0">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
