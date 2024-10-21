@@ -5,10 +5,12 @@ import java.net.URISyntaxException;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
+import bookbuzz.core.ReviewedBooks;
 import bookbuzz.persistence.BookbuzzPersistence;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -25,13 +27,13 @@ public class BookbuzzController {
      * The field where the user can write the title of the book.
      */
     @FXML
-    private TextField titleField;
+    private TextField titleFieldR;
 
     /**
      * The field where the user can write the author of the book.
      */
     @FXML
-    private TextField authorField;
+    private TextField authorFieldR;
 
     /**
      * The field where the user can write a comment about the book.
@@ -43,19 +45,22 @@ public class BookbuzzController {
      * The field where the user can set the rating of the book.
      */
     @FXML
-    private TextField ratingField;
+    private TextField ratingFieldR;
 
     /**
      * The button that saves the book.
      */
     @FXML
-    private Button saveButton;
+    private Button reviewedButton;
 
     /**
      * The label that shows the user if the book is saved or not.
      */
     @FXML
     private Label saveLabel;
+
+    @FXML
+    private TableView<ReviewedBooks> reviewBooksView;
 
     /**
      * Initializes the controller.
@@ -79,8 +84,11 @@ public class BookbuzzController {
 
     /**
      * Saves a book to the wish list or reviews a book.
-     * All fields must be filled out correctly to review a book. And a book must have a title and an author to be added to the wish list.
-     * Message is given to the user if the book is already in the wish list, already reviewed, or if the fields are not filled out correctly.
+     * All fields must be filled out correctly to review a book. And a book must
+     * have a title and an author to be added to the wish list.
+     * Message is given to the user if the book is already in the wish list, already
+     * reviewed, or if the fields are not filled out correctly.
+     * 
      * @throws URISyntaxException
      */
     public void saveBook() throws URISyntaxException {
@@ -187,8 +195,7 @@ public class BookbuzzController {
         }
 
     }
-    
-  
+
     public Label getSaveLabel() {
         return saveLabel;
     }
