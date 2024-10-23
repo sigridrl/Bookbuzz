@@ -25,14 +25,6 @@
                      <children>
                         <AnchorPane prefHeight="519.0" prefWidth="500.0" style="-fx-background-color: #ccd1db; -fx-region-border: 000000;">
                            <children>
-                              <TableView fx:id="reviewBooksView" layoutX="28.0" layoutY="50.0" prefHeight="200.0" prefWidth="445.0">
-                                <columns>
-                                  <TableColumn prefWidth="75.0" text="Title " />
-                                  <TableColumn prefWidth="75.0" text="Author" />
-                                    <TableColumn prefWidth="76.0" text="Star Rating" />
-                                    <TableColumn prefWidth="218.0" text="Comment " />
-                                </columns>
-                              </TableView>
                               <TextField fx:id="titleFieldR" layoutX="38.0" layoutY="297.0" promptText="Title " />
                               <Label layoutX="35.0" layoutY="277.0" text="Title ">
                                  <font>
@@ -72,6 +64,7 @@
                                     <Font size="14.0" />
                                  </font>
                               </Label>
+                              <ListView fx:id="reviewBooksView" layoutX="35.0" layoutY="58.0" prefHeight="200.0" prefWidth="436.0" />
                            </children>
                         </AnchorPane>
                      </children>

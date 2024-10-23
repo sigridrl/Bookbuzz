@@ -1,16 +1,15 @@
 package bookbuzz.ui;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
+import java.util.List;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
-import bookbuzz.core.ReviewedBooks;
 import bookbuzz.persistence.BookbuzzPersistence;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -60,7 +59,7 @@ public class BookbuzzController {
     private Label saveLabel;
 
     @FXML
-    private TableView<ReviewedBooks> reviewBooksView;
+    private ListView<String> reviewBooksView;
 
     /**
      * Initializes the controller.
@@ -72,6 +71,9 @@ public class BookbuzzController {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
             if (savedBookbuzz != null) {
                 this.bookbuzz = savedBookbuzz;
+                if (bookbuzz.getReviewedBooks().getBooks().isEmpty() || bookbuzz.getReviewedBooks().getBooks() == null)
+                    System.out.println("Books is null :/");
+                viewReviewedBooks();
                 return;
             }
         } catch (IOException ex) {
@@ -157,6 +159,7 @@ public class BookbuzzController {
             bookbuzz.addReviewedBook(book);
             persistence.saveBookbuzz(bookbuzz);
             saveLabel.setText("Book is reviewed :)");
+            viewReviewedBooks();
             clearFieldsR();
             return;
         } catch (IOException ex) {
@@ -171,6 +174,23 @@ public class BookbuzzController {
         authorFieldR.clear();
         ratingFieldR.clear();
         commentArea.clear();
+    }
+
+    public void viewReviewedBooks() {
+        reviewBooksView.getItems().clear();
+        List<Book> rBooks = this.bookbuzz.getReviewedBooks().getBooks();
+
+        if (rBooks.isEmpty() || rBooks == null) {
+            reviewBooksView.getItems().add("No books is reviewed!");
+        } else {
+            for (Book b : rBooks) {
+                String bookLabel = "Title: " + b.getTitle() + ", Author: " + b.getAuthor() + ", Rating: "
+                        + b.getRating() + ", Comment: " + b.getComment();
+                reviewBooksView.getItems().addAll(bookLabel);
+            }
+
+        }
+
     }
 
     public Label getSaveLabel() {
