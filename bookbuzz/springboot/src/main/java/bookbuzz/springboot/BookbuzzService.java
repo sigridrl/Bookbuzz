@@ -1,44 +1,114 @@
-public class BookbuzzService {
+package bookbuzz.springboot;
 
-    private BookBuzz bookBuzz;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import bookbuzz.core.Book;
+import bookbuzz.core.BookBuzz;
+import bookbuzz.persistence.BookbuzzPersistence;
+
+@Service
+public class BookbuzzService {
+    
+    private List<String> greetings;
+    private BookBuzz bookBuzz = new BookBuzz();
     private BookbuzzPersistence persistence;
-    private Path filePath = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
+    private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
     /**
      * Initializes the BookBuzz service with a standard file path, 
      * a new persistence and an empty BookBuzz if nothing is saved.
+     * If there is a saved BookBuzz, this will load, and be the BookBuzz-field.
+     * @throws IOException 
      */
-    public BookbuzzService(BookBuzz bookBuzz) {
 
+    //TODO: handle exception
+    public BookbuzzService() {
+        
         this.persistence = new BookbuzzPersistence();
-
-        if (Files.exists(this.filePath)) {
-            persistence.setPath(this.filePath);
+        
+        if (Files.exists(FILE_PATH)) {
+            persistence.setPath(FILE_PATH);
         } else {
-            Files.createDirectory(this.filePath);
-            persistence.setPath(this.filePath);
+            try {
+                Files.createFile(FILE_PATH);
+                persistence.setPath(FILE_PATH);
+                System.out.println(persistence.getPath());
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+        
+        try {
+            BookBuzz buzz = persistence.loadBookbuzz();
+            
+            if (buzz == null) {
+                this.bookBuzz = new BookBuzz();
+                System.out.println("Bookbuzz made!");
+            } else {
+                this.bookBuzz = buzz;
+                System.out.println("Bookbuzz made!");
+            }
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
         }
 
-        if (persistence.loadBookbuzz() == null) {
-            this.bookBuzz = new BookBuzz();
-        } else {
-            this.bookBuzz = persistence.loadBookbuzz();
-        }
+        // addBook(new Book("Karya's Life", "Maia"));
 
+    }
+
+    /* Tests
+    public String greet(String name) {
+        return "Hello " + name;
+    }
+
+    public void addGreeting(String greeting) {
+        greetings.add(greeting);
+        System.out.println(greetings);
+    }
+    */
+
+    public void addBook(Book book) {
+        bookBuzz.addUnreadBook(book);
+        try {
+            persistence.saveBookbuzz(bookBuzz);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
+    /**
+     * Getter for the BookBuzz-field
+     * @return the saved BookBuzz
+     */
+    public BookBuzz getBookbuzz() {
+        return this.bookBuzz;
     }
 
     /**
      * Saves the current state of the BookBuzz to the save file
+     * @throws IOException 
      */
-    public void saveBookbuzz() {
-        persistence.saveBookbuzz();
+
+    //TODO: handle exception
+    public void saveBookbuzz() throws IOException {
+        persistence.saveBookbuzz(this.bookBuzz);
     }
 
     /**
      * Gets the saved BookBuzz from the save file
+     * @throws IOException 
      */
-    public BookBuzz loadBookbuzz() {
+
+    //TODO: handle exception
+    public BookBuzz loadBookbuzz() throws IOException {
         return this.persistence.loadBookbuzz();
     }
-    
+
 }
