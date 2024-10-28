@@ -114,6 +114,7 @@ public class BookbuzzController {
     public boolean validateTitleField(String title) {
         if (title.isEmpty() || title.equals("")) {
             saveLabelR.setText("Please set title!");
+            saveLabelW.setText("Please set title!");
             return false;
         }
 
@@ -123,6 +124,7 @@ public class BookbuzzController {
     public boolean validateAuthorField(String author) {
         if (author.isEmpty() || author.equals("")) {
             saveLabelR.setText("Please set author!");
+            saveLabelW.setText("Please set author!");
             return false;
         }
 
@@ -158,8 +160,10 @@ public class BookbuzzController {
         String comment = commentArea.getText();
 
         if (!validateTitleField(title) || !validateAuthorField(author) || !validateCommentField(comment)
-                || !validateRating(ratingText))
+                || !validateRating(ratingText)) {
             clearFieldsR();
+            return;
+        }
 
         int rating = Integer.parseInt(ratingText);
         Book book = new Book(title, author, rating, comment);
@@ -168,7 +172,7 @@ public class BookbuzzController {
             saveLabelR.setText("The book is already reviewed!");
             clearFieldsR();
             return;
-        } else if (bookbuzz.getWishList().getBooks().contains(book)) {
+        } else if (this.bookbuzz.getWishList().getBooks().contains(book)) {
             // tries to review a book in wish list
             try {
                 bookbuzz.reviewBook(book);
@@ -181,16 +185,37 @@ public class BookbuzzController {
                 System.out.println(ex.getMessage());
             }
         }
+    }
+
+    public void wishlistAction() {
+        String title = titleFieldW.getText();
+        String author = authorFieldW.getText();
+
+        if (!validateTitleField(title) || !validateAuthorField(author)) {
+            clearFieldsW();
+            return;
+        }
+
+        Book book = new Book(title, author);
+
+        if (this.bookbuzz.getWishList().getBooks().contains(book)) {
+            saveLabelW.setText("The book is already in the wish list!");
+            clearFieldsW();
+            return;
+        } else if (this.bookbuzz.getReviewedBooks().getBooks().contains(book)) {
+            saveLabelW.setText("The book has already been reviewed!");
+            clearFieldsW();
+            return;
+        }
 
         try {
-            bookbuzz.addReviewedBook(book);
+            bookbuzz.addUnreadBook(book);
             persistence.saveBookbuzz(bookbuzz);
-            saveLabelR.setText("Book is reviewed :)");
-            viewReviewedBooks();
-            clearFieldsR();
+            saveLabelW.setText("Book is added to wish-list :)");
+            clearFieldsW();
             return;
         } catch (IOException ex) {
-            saveLabelR.setText("Something went wrong :(");
+            saveLabelW.setText("Something went wrong :(");
             System.out.println(ex.getMessage());
         }
 
@@ -201,6 +226,11 @@ public class BookbuzzController {
         authorFieldR.clear();
         ratingFieldR.clear();
         commentArea.clear();
+    }
+
+    public void clearFieldsW() {
+        titleFieldW.clear();
+        authorFieldW.clear();
     }
 
     public void viewReviewedBooks() {
@@ -220,127 +250,8 @@ public class BookbuzzController {
 
     }
 
-    public Label getSaveLabel() {
-        return saveLabel;
-    }
-
     public void setPersistence(BookbuzzPersistence persistence) {
         this.persistence = persistence;
     }
 
 }
-
-/**
- * Saves a book to the wish list or reviews a book.
- * All fields must be filled out correctly to review a book. And a book must
- * have a title and an author to be added to the wish list.
- * Message is given to the user if the book is already in the wish list, already
- * reviewed, or if the fields are not filled out correctly.
- * 
- * @throws URISyntaxException
- */
-// public void saveBook() throws URISyntaxException {
-// String title = titleField.getText();
-// String author = authorField.getText();
-// String comment = commentArea.getText();
-// String ratingText = ratingField.getText();
-// int rating;
-
-// System.out.println("Title: " + title);
-// System.out.println("Author: " + author);
-// System.out.println("Comment: " + comment);
-// System.out.println("Rating: " + ratingText);
-
-// if (title.isEmpty() || title.equals("")) {
-// saveLabel.setText("Please set title!");
-// clearFields();
-// return;
-// }
-// if (author.isEmpty() || author.equals("")) {
-// saveLabel.setText("Please set author!");
-// clearFields();
-// return;
-// }
-// if ((comment.isEmpty() || comment.equals("")) && (ratingText.isEmpty() ||
-// ratingText.equals(""))) {
-// Book book = new Book(title, author);
-// if (bookbuzz.getWishList().getBooks().contains(book)) {
-// saveLabel.setText("The book is already in the wish list!");
-// clearFields();
-// return;
-// } else if (bookbuzz.getReviewedBooks().getBooks().contains(book)) {
-// saveLabel.setText("The book has already been reviewed!");
-// clearFields();
-// return;
-// }
-// // Tries to add an unreviewed book
-// try {
-// bookbuzz.addUnreadBook(book);
-// persistence.saveBookbuzz(bookbuzz);
-// saveLabel.setText("Book is added to wish-list :)");
-// clearFields();
-// return;
-// } catch (IOException ex) {
-// saveLabel.setText("Noe gikk galt :(");
-// System.out.println(ex.getMessage());
-// }
-// }
-
-// if (comment.length() > 100) {
-// saveLabel.setText("Comment must be 100 characters or less!");
-// clearFields();
-// return;
-// }
-
-// if (comment.isEmpty() || comment.equals("")) {
-// saveLabel.setText("Please write a comment!");
-// clearFields();
-// return;
-// }
-
-// if (ratingText.length() == 1 && Character.isDigit(ratingText.charAt(0))) {
-// if (Integer.parseInt(ratingText) <= 5 && Integer.parseInt(ratingText) >= 1) {
-// rating = Integer.parseInt(ratingText);
-// } else {
-// saveLabel.setText("Please rate from 1 to 5!");
-// clearFields();
-// return;
-// }
-// } else {
-// saveLabel.setText("Please rate from 1 to 5!");
-// clearFields();
-// return;
-// }
-
-// Book book = new Book(title, author, rating, comment);
-
-// if (this.bookbuzz.getReviewedBooks().getBooks().contains(book)) {
-// saveLabel.setText("The book is already reviewed!");
-// clearFields();
-// return;
-// } else if (bookbuzz.getWishList().getBooks().contains(book)) {
-// // tries to review a book in wish list
-// try {
-// bookbuzz.reviewBook(book);
-// persistence.saveBookbuzz(bookbuzz);
-// saveLabel.setText("Book is reviewed :)");
-// clearFields();
-// return;
-// } catch (IOException ex) {
-// saveLabel.setText("Noe gikk galt :(");
-// System.out.println(ex.getMessage());
-// }
-// }
-// // tries to add a new reviewed book
-// try {
-// bookbuzz.addReviewedBook(book);
-// persistence.saveBookbuzz(bookbuzz);
-// saveLabel.setText("Book is reviewed :)");
-// clearFields();
-// return;
-// } catch (IOException ex) {
-// saveLabel.setText("Noe gikk galt :(");
-// System.out.println(ex.getMessage());
-// }
-
-// }
