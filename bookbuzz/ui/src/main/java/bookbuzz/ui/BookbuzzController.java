@@ -101,6 +101,7 @@ public class BookbuzzController {
                 if (bookbuzz.getReviewedBooks().getBooks().isEmpty() || bookbuzz.getReviewedBooks().getBooks() == null)
                     System.out.println("Books is null :/");
                 viewReviewedBooks();
+                viewWishList();
                 return;
             }
         } catch (IOException ex) {
@@ -212,7 +213,7 @@ public class BookbuzzController {
             bookbuzz.addUnreadBook(book);
             persistence.saveBookbuzz(bookbuzz);
             saveLabelW.setText("Book is added to wish-list :)");
-            clearFieldsW();
+            viewWishList();
             return;
         } catch (IOException ex) {
             saveLabelW.setText("Something went wrong :(");
@@ -248,6 +249,21 @@ public class BookbuzzController {
 
         }
 
+    }
+
+    public void viewWishList(){
+        wishlistView.getItems().clear();
+        List<Book> wBooks = this.bookbuzz.getWishList().getBooks();
+
+        if (wBooks.isEmpty() || wBooks == null) {
+            wishlistView.getItems().add("No books in wish list!");
+        } else {
+            for (Book b : wBooks) {
+                String bookLabel = "Title: " + b.getTitle() + ", Author: " + b.getAuthor();
+                wishlistView.getItems().addAll(bookLabel);
+            }
+
+        }
     }
 
     public void setPersistence(BookbuzzPersistence persistence) {
