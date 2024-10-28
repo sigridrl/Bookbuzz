@@ -162,7 +162,6 @@ public class BookbuzzController {
 
         if (!validateTitleField(title) || !validateAuthorField(author) || !validateCommentField(comment)
                 || !validateRating(ratingText)) {
-            clearFieldsR();
             return;
         }
 
@@ -179,12 +178,26 @@ public class BookbuzzController {
                 bookbuzz.reviewBook(book);
                 persistence.saveBookbuzz(bookbuzz);
                 saveLabelR.setText("Book is reviewed :)");
+                viewReviewedBooks();
+                viewWishList();
                 clearFieldsR();
                 return;
             } catch (IOException ex) {
                 saveLabelR.setText("Noe gikk galt :(");
                 System.out.println(ex.getMessage());
             }
+        }
+
+        try {
+            bookbuzz.addReviewedBook(book);
+            persistence.saveBookbuzz(bookbuzz);
+            saveLabelR.setText("Book is reviewed!");
+            viewReviewedBooks();
+            clearFieldsR();
+            return;
+        } catch (IOException ex) {
+            saveLabelR.setText("Noe gikk galt :(");
+            System.out.println(ex.getMessage());
         }
     }
 
@@ -251,7 +264,7 @@ public class BookbuzzController {
 
     }
 
-    public void viewWishList(){
+    public void viewWishList() {
         wishlistView.getItems().clear();
         List<Book> wBooks = this.bookbuzz.getWishList().getBooks();
 
