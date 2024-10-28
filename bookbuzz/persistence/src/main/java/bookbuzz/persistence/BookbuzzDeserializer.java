@@ -52,13 +52,11 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
         JsonNode wishNode = jsonNode.get("wishList");
 
         if (reviewedNode != null && reviewedNode.has("reviewedBooks")) {
-            JsonNode reviewedBooksArray = reviewedNode.get("reviewedBooks");
-            reviewedBooks = (ReviewedBooks) bookListDeserializer.deserialize(reviewedBooksArray);
+            reviewedBooks = (ReviewedBooks) bookListDeserializer.deserialize(reviewedNode);
         }
 
         if (wishNode != null && wishNode.has("wishList")) {
-            JsonNode wishListArray = wishNode.get("wishList");
-            wishList = (WishList) bookListDeserializer.deserialize(wishListArray);
+            wishList = (WishList) bookListDeserializer.deserialize(wishNode);
         }
 
         // Handle case where either reviewedBooks or wishList could be null
