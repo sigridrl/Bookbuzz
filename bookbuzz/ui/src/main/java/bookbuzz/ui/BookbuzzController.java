@@ -56,10 +56,37 @@ public class BookbuzzController {
      * The label that shows the user if the book is saved or not.
      */
     @FXML
-    private Label saveLabel;
+    private Label saveLabelR;
 
     @FXML
     private ListView<String> reviewBooksView;
+
+    /**
+     * The field where the user can write the title of the book.
+     */
+    @FXML
+    private TextField titleFieldW;
+
+    /**
+     * The field where the user can write the author of the book.
+     */
+    @FXML
+    private TextField authorFieldW;
+
+    /**
+     * The button that saves the book.
+     */
+    @FXML
+    private Button wishlistButton;
+
+    /**
+     * The label that shows the user if the book is saved or not.
+     */
+    @FXML
+    private Label saveLabelW;
+
+    @FXML
+    private ListView<String> wishlistView;
 
     /**
      * Initializes the controller.
@@ -86,7 +113,7 @@ public class BookbuzzController {
 
     public boolean validateTitleField(String title) {
         if (title.isEmpty() || title.equals("")) {
-            saveLabel.setText("Please set title!");
+            saveLabelR.setText("Please set title!");
             return false;
         }
 
@@ -95,7 +122,7 @@ public class BookbuzzController {
 
     public boolean validateAuthorField(String author) {
         if (author.isEmpty() || author.equals("")) {
-            saveLabel.setText("Please set author!");
+            saveLabelR.setText("Please set author!");
             return false;
         }
 
@@ -105,7 +132,7 @@ public class BookbuzzController {
 
     public boolean validateCommentField(String comment) {
         if (comment.isEmpty() || comment.equals("") || (comment.length() > 100)) {
-            saveLabel.setText("Please write a comment,\nmust be less than 100 characters!");
+            saveLabelR.setText("Please write a comment,\nmust be less than 100 characters!");
             return false;
         }
 
@@ -119,7 +146,7 @@ public class BookbuzzController {
                 return true;
             }
         }
-        saveLabel.setText("Please rate from 1 to 5!");
+        saveLabelR.setText("Please rate from 1 to 5!");
         return false;
 
     }
@@ -138,7 +165,7 @@ public class BookbuzzController {
         Book book = new Book(title, author, rating, comment);
 
         if (this.bookbuzz.getReviewedBooks().getBooks().contains(book)) {
-            saveLabel.setText("The book is already reviewed!");
+            saveLabelR.setText("The book is already reviewed!");
             clearFieldsR();
             return;
         } else if (bookbuzz.getWishList().getBooks().contains(book)) {
@@ -146,11 +173,11 @@ public class BookbuzzController {
             try {
                 bookbuzz.reviewBook(book);
                 persistence.saveBookbuzz(bookbuzz);
-                saveLabel.setText("Book is reviewed :)");
+                saveLabelR.setText("Book is reviewed :)");
                 clearFieldsR();
                 return;
             } catch (IOException ex) {
-                saveLabel.setText("Noe gikk galt :(");
+                saveLabelR.setText("Noe gikk galt :(");
                 System.out.println(ex.getMessage());
             }
         }
@@ -158,12 +185,12 @@ public class BookbuzzController {
         try {
             bookbuzz.addReviewedBook(book);
             persistence.saveBookbuzz(bookbuzz);
-            saveLabel.setText("Book is reviewed :)");
+            saveLabelR.setText("Book is reviewed :)");
             viewReviewedBooks();
             clearFieldsR();
             return;
         } catch (IOException ex) {
-            saveLabel.setText("Something went wrong :(");
+            saveLabelR.setText("Something went wrong :(");
             System.out.println(ex.getMessage());
         }
 

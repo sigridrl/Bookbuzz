@@ -59,7 +59,7 @@
                                     <Font name="Carlito" size="15.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="saveLabel" layoutX="38.0" layoutY="454.0" prefHeight="49.0" prefWidth="313.0">
+                              <Label fx:id="saveLabelR" layoutX="38.0" layoutY="454.0" prefHeight="49.0" prefWidth="313.0">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -103,6 +103,11 @@
                               <Label alignment="CENTER" layoutX="28.0" layoutY="23.0" prefHeight="18.0" prefWidth="63.0" style="-fx-background-color: #eb7096;" text="Wish-list" textFill="#fffdfd">
                                  <font>
                                     <Font name="Carlito" size="15.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="saveLabelW" layoutX="28.0" layoutY="444.0" prefHeight="49.0" prefWidth="313.0">
+                                 <font>
+                                    <Font size="14.0" />
                                  </font>
                               </Label>
                            </children>
