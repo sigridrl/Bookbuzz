@@ -4,21 +4,21 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
+// import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
-import bookbuzz.persistence.BookbuzzPersistence;
+import bookbuzz.ui.LocalAccess;
 
 @Service
 public class BookbuzzService {
     
-    private List<String> greetings;
-    private BookBuzz bookBuzz = new BookBuzz();
-    private BookbuzzPersistence persistence;
+    // private List<String> greetings;
+    // private BookBuzz bookBuzz = new BookBuzz();
+    // private BookbuzzPersistence persistence;
+    private LocalAccess access;
     private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
     /**
@@ -31,33 +31,32 @@ public class BookbuzzService {
     //TODO: handle exception
     public BookbuzzService() {
         
-        this.persistence = new BookbuzzPersistence();
-        
+        // this.persistence = new BookbuzzPersistence();
         if (Files.exists(FILE_PATH)) {
-            persistence.setPath(FILE_PATH);
+            this.access = new LocalAccess(FILE_PATH);
         } else {
             try {
                 Files.createFile(FILE_PATH);
-                persistence.setPath(FILE_PATH);
-                System.out.println(persistence.getPath());
+                this.access = new LocalAccess(FILE_PATH);
+                System.out.println(access.getPersistence().getPath());
             } catch (Exception ex) {
                 System.out.println(ex.getMessage());
             }
         }
         
-        try {
-            BookBuzz buzz = persistence.loadBookbuzz();
+        // try {
+        //     BookBuzz buzz = access.loadBookbuzz();
             
-            if (buzz == null) {
-                this.bookBuzz = new BookBuzz();
-                System.out.println("Bookbuzz made!");
-            } else {
-                this.bookBuzz = buzz;
-                System.out.println("Bookbuzz made!");
-            }
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-        }
+        //     if (buzz == null) {
+        //         this.bookBuzz = new BookBuzz();
+        //         System.out.println("Bookbuzz made!");
+        //     } else {
+        //         this.bookBuzz = buzz;
+        //         System.out.println("Bookbuzz made!");
+        //     }
+        // } catch (Exception ex) {
+        //     System.out.println(ex.getMessage());
+        // }
 
         // addBook(new Book("Karya's Life", "Maia"));
 
@@ -74,21 +73,21 @@ public class BookbuzzService {
     }
     */
 
-    public void addBook(Book book) {
-        bookBuzz.addUnreadBook(book);
-        try {
-            persistence.saveBookbuzz(bookBuzz);
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-        }
-    }
+    // public void addBook(Book book) {
+    //     access.addUnreadBook(book);
+    //     try {
+    //         access.saveBookbuzz();
+    //     } catch (Exception ex) {
+    //         System.out.println(ex.getMessage());
+    //     }
+    // }
 
     /**
      * Getter for the BookBuzz-field
      * @return the saved BookBuzz
      */
     public BookBuzz getBookbuzz() {
-        return this.bookBuzz;
+        return access.getBookBuzz();
     }
 
     /**
@@ -98,7 +97,7 @@ public class BookbuzzService {
 
     //TODO: handle exception
     public void saveBookbuzz() throws IOException {
-        persistence.saveBookbuzz(this.bookBuzz);
+        access.saveBookbuzz();
     }
 
     /**
@@ -108,7 +107,19 @@ public class BookbuzzService {
 
     //TODO: handle exception
     public BookBuzz loadBookbuzz() throws IOException {
-        return this.persistence.loadBookbuzz();
+        return access.loadBookbuzz();
+    }
+
+    public void addUnreadBook(Book book) {
+        access.addUnreadBook(book);
+    }
+
+    public void addReviewedBook(Book book) {
+        access.addReviewedBook(book);
+    }
+
+    public void reviewBook(Book book) {
+        access.reviewBook(book);
     }
 
 }
