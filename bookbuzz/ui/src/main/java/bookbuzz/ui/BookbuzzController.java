@@ -24,37 +24,37 @@ public class BookbuzzController {
     private BookbuzzPersistence persistence;
 
     /**
-     * The field where the user can write the title of the book.
+     * The field where the user can write the title of the book on the Reviewed-page.
      */
     @FXML
     private TextField titleFieldR;
 
     /**
-     * The field where the user can write the author of the book.
+     * The field where the user can write the author of the book on the Reviewed-page.
      */
     @FXML
     private TextField authorFieldR;
 
     /**
-     * The field where the user can write a comment about the book.
+     * The field where the user can write a comment about the book on the Reviewed-page.
      */
     @FXML
     private TextArea commentArea;
 
     /**
-     * The field where the user can set the rating of the book.
+     * The field where the user can set the rating of the book on the Reviewed-page.
      */
     @FXML
     private TextField ratingFieldR;
 
     /**
-     * The button that saves the book.
+     * The button that saves the book on the Reviewed-page.
      */
     @FXML
     private Button reviewedButton;
 
     /**
-     * The label that shows the user if the book is saved or not.
+     * The label that shows the user if the book is saved or not on the Reviewed-page.
      */
     @FXML
     private Label saveLabelR;
@@ -100,6 +100,12 @@ public class BookbuzzController {
      */
     @FXML
     private Button findButton;
+
+    /**
+     * The field where the user can write the title of the book.
+     */
+    @FXML
+    private TextField titleFieldF;
 
     @FXML
     private ListView<String> foundBooksView;
@@ -252,16 +258,16 @@ public class BookbuzzController {
     }
 
     public void findAction() {
-        String title = titleFieldW.getText();
-        String author = authorFieldW.getText();
+        String title = titleFieldF.getText();
+        String author = authorFieldF.getText();
 
         List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks());
 
-        if (author != "" || !author.isEmpty()) {
+        if (!(author == null || author.isEmpty() || author == "")) {
             filteredBooks.retainAll(bookbuzz.filterByAuthor(author));
         }
 
-        if (title != "" || !title.isEmpty()) {
+        if (!(title == null || title.isEmpty() || title == "")) {
             filteredBooks.retainAll(bookbuzz.filterByTitle(title));
         }
 

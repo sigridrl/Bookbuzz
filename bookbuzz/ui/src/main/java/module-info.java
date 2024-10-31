@@ -3,7 +3,7 @@ module bookbuzz.ui {
     requires javafx.fxml;
     requires transitive javafx.controls;
     requires transitive javafx.graphics;
-    requires bookbuzz.core;
+    requires transitive bookbuzz.core;
     requires transitive bookbuzz.persistence;
     requires org.mockito;
 
