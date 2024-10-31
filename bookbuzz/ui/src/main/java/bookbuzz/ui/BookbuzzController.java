@@ -89,6 +89,22 @@ public class BookbuzzController {
     private ListView<String> wishlistView;
 
     /**
+     * The field where the user can write the author of the book.
+     */
+    @FXML
+    private TextField authorFieldF;
+
+    /**
+     * The button that saves the book.
+     */
+    @FXML
+    private Button findButton;
+F;
+
+    @FXML
+    private ListView<String> foundBooksView;
+
+    /**
      * Initializes the controller.
      */
     public void initialize() {
