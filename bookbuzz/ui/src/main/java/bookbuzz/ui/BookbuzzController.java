@@ -1,15 +1,11 @@
 package bookbuzz.ui;
 
-import static org.mockito.Mockito.when;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
-import bookbuzz.core.ReviewedBooks;
-import bookbuzz.core.WishList;
 import bookbuzz.persistence.BookbuzzPersistence;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -261,11 +257,6 @@ public class BookbuzzController {
 
         List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks());
 
-        if ((author == "" || author.isEmpty()) && (title == "" || title.isEmpty())) {
-            // TODO
-            // Make all books visible in listview
-        }
-
         if (author != "" || !author.isEmpty()) {
             filteredBooks.retainAll(bookbuzz.filterByAuthor(author));
         }
@@ -274,6 +265,7 @@ public class BookbuzzController {
             filteredBooks.retainAll(bookbuzz.filterByTitle(title));
         }
 
+        viewFoundBooks(filteredBooks);
     }
 
     public void clearFieldsR() {
@@ -318,6 +310,21 @@ public class BookbuzzController {
             }
 
         }
+    }
+
+    public void viewFoundBooks(List<Book> fBooks) {
+        foundBooksView.getItems().clear();
+
+        if (fBooks.isEmpty() || fBooks == null) {
+            foundBooksView.getItems().add("No books found!");
+        } else {
+            for (Book b : fBooks) {
+                String bookLabel = "Title: " + b.getTitle() + ", Author: " + b.getAuthor();
+                foundBooksView.getItems().addAll(bookLabel);
+            }
+
+        }
+
     }
 
     public void setPersistence(BookbuzzPersistence persistence) {
