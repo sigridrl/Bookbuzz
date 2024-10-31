@@ -1,11 +1,12 @@
 package bookbuzz.ui;
 
-import java.io.IOException;
+// import java.io.IOException;
 import java.net.URISyntaxException;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
-import bookbuzz.persistence.BookbuzzPersistence;
+// import bookbuzz.core.BookBuzz;
+// import bookbuzz.persistence.BookbuzzPersistence;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,8 +19,9 @@ import javafx.scene.control.TextField;
  */
 public class BookbuzzController {
 
+    private RemoteAccess access;
     private BookBuzz bookbuzz;
-    private BookbuzzPersistence persistence;
+    // private BookbuzzPersistence persistence;
 
     /**
      * The field where the user can write the title of the book.
@@ -61,20 +63,25 @@ public class BookbuzzController {
      * Initializes the controller.
      */
     public void initialize() {
-        setPersistence(new BookbuzzPersistence());
 
-        try {
-            BookBuzz savedBookbuzz = persistence.loadBookbuzz();
-            if (savedBookbuzz != null) {
-                this.bookbuzz = savedBookbuzz;
-                return;
-            }
-        } catch (IOException ex) {
-            System.out.println(ex.getMessage());
-        }
+        // setPersistence(new BookbuzzPersistence());
+        // TODO: implement possibility for RemoteAccess
+        this.access = new RemoteAccess();    // skal være remote når ting funker
+        this.bookbuzz = access.getBookBuzz();
 
-        System.out.println("Bookbuzz is null");
-        this.bookbuzz = new BookBuzz();
+        // try {
+        //     BookBuzz savedBookbuzz = access.loadBookbuzz();
+        //     if (savedBookbuzz != null) {
+        //         access.setBookbuzz() = savedBookbuzz;
+        //         return;
+        //     }
+        // } catch (IOException ex) {
+        //     System.out.println(ex.getMessage());
+        // }
+
+        // System.out.println("Bookbuzz is null");
+        // this.bookbuzz = new BookBuzz();
+
     }
 
     /**
@@ -107,26 +114,21 @@ public class BookbuzzController {
         }
         if ((comment.isEmpty() || comment.equals("")) && (ratingText.isEmpty() || ratingText.equals(""))) {
             Book book = new Book(title, author);
-            if (bookbuzz.getWishList().getBooks().contains(book)) {
+            if (access.getWishList().contains(book)) {
                 saveLabel.setText("The book is already in the wish list!");
                 clearFields();
                 return;
-            } else if (bookbuzz.getReviewedBooks().getBooks().contains(book)) {
+            } else if (access.getReviewedBooks().contains(book)) {
                 saveLabel.setText("The book has already been reviewed!");
                 clearFields();
                 return;
             }
             // Tries to add an unreviewed book
-            try {
-                bookbuzz.addUnreadBook(book);
-                persistence.saveBookbuzz(bookbuzz);
-                saveLabel.setText("Book is added to wish-list :)");
-                clearFields();
-                return;
-            } catch (IOException ex) {
-                saveLabel.setText("Noe gikk galt :(");
-                System.out.println(ex.getMessage());
-            }
+            access.addUnreadBook(book);
+            // access.saveBookbuzz();
+            saveLabel.setText("Book is added to wish-list :)");
+            clearFields();
+            return;
         }
 
         if (comment.length() > 100) {
@@ -157,45 +159,34 @@ public class BookbuzzController {
 
         Book book = new Book(title, author, rating, comment);
 
-        if (this.bookbuzz.getReviewedBooks().getBooks().contains(book)) {
+        if (this.access.getReviewedBooks().contains(book)) {
             saveLabel.setText("The book is already reviewed!");
             clearFields();
             return;
-        } else if (bookbuzz.getWishList().getBooks().contains(book)) {
+        } else if (access.getWishList().contains(book)) {
             // tries to review a book in wish list
-            try {
-                bookbuzz.reviewBook(book);
-                persistence.saveBookbuzz(bookbuzz);
-                saveLabel.setText("Book is reviewed :)");
-                clearFields();
-                return;
-            } catch (IOException ex) {
-                saveLabel.setText("Noe gikk galt :(");
-                System.out.println(ex.getMessage());
-            }
-        }
-        // tries to add a new reviewed book
-        try {
-            bookbuzz.addReviewedBook(book);
-            persistence.saveBookbuzz(bookbuzz);
+            access.reviewBook(book);
+            // access.saveBookbuzz();
             saveLabel.setText("Book is reviewed :)");
             clearFields();
             return;
-        } catch (IOException ex) {
-            saveLabel.setText("Noe gikk galt :(");
-            System.out.println(ex.getMessage());
         }
+        // tries to add a new reviewed book
+        access.addReviewedBook(book);
+        // access.saveBookbuzz();
+        saveLabel.setText("Book is reviewed :)");
+        clearFields();
+        return;
 
-        
     }
 
     public Label getSaveLabel() {
         return saveLabel;
     }
 
-    public void setPersistence(BookbuzzPersistence persistence) {
-        this.persistence = persistence;
-    }
+    // public void setPersistence(BookbuzzPersistence persistence) {
+    //     this.persistence = persistence;
+    // }
 
     public void clearFields() {
         titleField.clear();

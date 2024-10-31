@@ -1,7 +1,7 @@
 module bookbuzz.springboot {
 
     requires transitive bookbuzz.core;
-    requires transitive bookbuzz.persistence;
+    requires transitive bookbuzz.ui;
     requires spring.boot;
     requires spring.web;
     requires spring.context;
