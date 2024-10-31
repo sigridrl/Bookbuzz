@@ -12,15 +12,16 @@ public class BookList {
     protected List<Book> bookList;
 
     /**
-    * Constructor for BookList.
-    * Initializes an empty list of books.
-    */
+     * Constructor for BookList.
+     * Initializes an empty list of books.
+     */
     public BookList() {
         this.bookList = new ArrayList<>();
     }
 
     /**
      * addBook method adds a book to the list of books.
+     * 
      * @param book the Book object to be added
      */
     public void addBook(Book book) {
@@ -29,6 +30,7 @@ public class BookList {
 
     /**
      * getBook method gets a book from the list of books.
+     * 
      * @param n the index of the book in the list
      * @return null if the index is out of bounds, the book at the index otherwise
      */
@@ -41,6 +43,7 @@ public class BookList {
 
     /**
      * getBook method gets a book from its title, from the list of books.
+     * 
      * @param title
      * @return null if the booktitle is not in the list, the book otherwise
      */
@@ -55,10 +58,24 @@ public class BookList {
 
     /**
      * getBooks method gets the list of books.
+     * 
      * @return bookList, the list of books
      */
     public List<Book> getBooks() {
         return new ArrayList<>(bookList);
     }
 
+    public List<Book> filterByAuthor(String author) {
+        return bookList.stream()
+                .filter(b -> b.getAuthor().equalsIgnoreCase(author))
+                .toList();
+
+    }
+
+    public List<Book> filterByTitle(String title) {
+        return bookList.stream()
+                .filter(b -> b.getTitle().equalsIgnoreCase(title))
+                .toList();
+
+    }
 }

@@ -15,7 +15,9 @@ public class BookbuzzApp extends Application {
 
     /**
      * Starts the application.
-     * @param stage the primary stage for this application, onto which the application scene can be set.
+     * 
+     * @param stage the primary stage for this application, onto which the
+     *              application scene can be set.
      * @throws IOException
      */
     public void start(Stage stage) throws IOException {
