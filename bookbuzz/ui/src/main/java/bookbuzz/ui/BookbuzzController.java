@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
 
-
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.core.ReviewedBooks;
@@ -260,24 +259,21 @@ public class BookbuzzController {
         String title = titleFieldW.getText();
         String author = authorFieldW.getText();
 
-        List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks()); 
-    
-    
+        List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks());
+
         if ((author == "" || author.isEmpty()) && (title == "" || title.isEmpty())) {
-            //TODO
-            //Make all books visible in listview
+            // TODO
+            // Make all books visible in listview
         }
 
         if (author != "" || !author.isEmpty()) {
-            bookbuzz.filterByAuthor
+            filteredBooks.retainAll(bookbuzz.filterByAuthor(author));
         }
 
-        ReviewedBooks rBooks = this.bookbuzz.getReviewedBooks();
-        WishList wBooks = this.bookbuzz.getWishList();
+        if (title != "" || !title.isEmpty()) {
+            filteredBooks.retainAll(bookbuzz.filterByTitle(title));
+        }
 
-        List<Book> rBooksFiltered = rBooks.filterByAuthor(author)
-        List<Book> wBooksFiltered 
-    
     }
 
     public void clearFieldsR() {
