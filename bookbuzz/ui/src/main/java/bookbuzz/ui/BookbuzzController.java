@@ -1,10 +1,16 @@
 package bookbuzz.ui;
 
+import static org.mockito.Mockito.when;
+
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
+
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
+import bookbuzz.core.ReviewedBooks;
+import bookbuzz.core.WishList;
 import bookbuzz.persistence.BookbuzzPersistence;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -99,7 +105,6 @@ public class BookbuzzController {
      */
     @FXML
     private Button findButton;
-F;
 
     @FXML
     private ListView<String> foundBooksView;
@@ -249,6 +254,30 @@ F;
             System.out.println(ex.getMessage());
         }
 
+    }
+
+    public void findAction() {
+        String title = titleFieldW.getText();
+        String author = authorFieldW.getText();
+
+        List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks()); 
+    
+    
+        if ((author == "" || author.isEmpty()) && (title == "" || title.isEmpty())) {
+            //TODO
+            //Make all books visible in listview
+        }
+
+        if (author != "" || !author.isEmpty()) {
+            bookbuzz.filterByAuthor
+        }
+
+        ReviewedBooks rBooks = this.bookbuzz.getReviewedBooks();
+        WishList wBooks = this.bookbuzz.getWishList();
+
+        List<Book> rBooksFiltered = rBooks.filterByAuthor(author)
+        List<Book> wBooksFiltered 
+    
     }
 
     public void clearFieldsR() {

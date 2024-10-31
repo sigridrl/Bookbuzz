@@ -33,39 +33,7 @@ public class BookbuzzDeserializerTest {
 
     @Test
     public void testDeserialize() throws JsonMappingException, JsonProcessingException {
-    @Test
-    public void testDeserialize() throws JsonMappingException, JsonProcessingException {
 
-        String json = "{\n" +
-                "  \"reviewedBooks\" : {\n" +
-                "    \"name\" : \"reviewedBooks\",\n" +
-                "    \"reviewedBooks\" : [ {\n" +
-                "      \"title\" : \"Book 1\",\n" +
-                "      \"author\" : \"Author 1\",\n" +
-                "      \"rating\" : 2,\n" +
-                "      \"comment\" : \"Comment 1\"\n" +
-                "    }, {\n" +
-                "      \"title\" : \"Book 2\",\n" +
-                "      \"author\" : \"Author 2\",\n" +
-                "      \"rating\" : 4,\n" +
-                "      \"comment\" : \"Comment 2\"\n" +
-                "    } ]\n" +
-                "  },\n" +
-                "  \"wishList\" : {\n" +
-                "    \"name\" : \"wishList\",\n" +
-                "    \"wishList\" : [ {\n" +
-                "      \"title\" : \"Wish Book 1\",\n" +
-                "      \"author\" : \"Wish Author 1\",\n" +
-                "      \"rating\" : 0,\n" +
-                "      \"comment\" : null\n" +
-                "    }, {\n" +
-                "      \"title\" : \"Wish Book 2\",\n" +
-                "      \"author\" : \"Wish Author 2\",\n" +
-                "      \"rating\" : 0,\n" +
-                "      \"comment\" : null\n" +
-                "    } ]\n" +
-                "  }\n" +
-                "}";
         String json = "{\n" +
                 "  \"reviewedBooks\" : {\n" +
                 "    \"name\" : \"reviewedBooks\",\n" +
@@ -99,26 +67,11 @@ public class BookbuzzDeserializerTest {
 
         System.out.println("JSON input; " + json);
         BookBuzz result = objectMapper.readValue(json, BookBuzz.class);
-        System.out.println("JSON input; " + json);
-        BookBuzz result = objectMapper.readValue(json, BookBuzz.class);
 
         System.out.println("Reviewed Books: " + result.getReviewedBooks().getBooks());
         System.out.println("WishList Books: " + result.getWishList().getBooks());
         System.out.println("Deserialized result " + result);
-        System.out.println("Reviewed Books: " + result.getReviewedBooks().getBooks());
-        System.out.println("WishList Books: " + result.getWishList().getBooks());
-        System.out.println("Deserialized result " + result);
 
-        assertNotNull(result);
-        assertNotNull(result.getReviewedBooks());
-        assertNotNull(result.getWishList());
-        assertFalse(result.getReviewedBooks().getBooks().isEmpty());
-        assertFalse(result.getWishList().getBooks().isEmpty());
-        assertEquals(2, result.getReviewedBooks().getBooks().size());
-        assertEquals(2, result.getWishList().getBooks().size());
-        assertEquals("Book 1", result.getReviewedBooks().getBooks().get(0).getTitle());
-        assertEquals("Wish Book 2", result.getWishList().getBooks().get(1).getTitle());
-    }
         assertNotNull(result);
         assertNotNull(result.getReviewedBooks());
         assertNotNull(result.getWishList());
