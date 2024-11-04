@@ -2,41 +2,53 @@
 
 
 ## Workflow
+
 For release 3:
 
 ## Code quality
+
 We have used multiple strategies to ensure good code quality.
 
 ### Pair-programming
+
 In addition to achieving a good workflow, pair-programming also helped achieve better code quality. Pair-programming naturally starts discussions about the code we are
 makes us think more about what we are writing.
 
 ### Testing
+
 To make sure the code does what we intended it to, we have written tests. For testing we use JUnit 5 and TestFX.
 
 ### Tools for checking codequality
+
 In addition to our own tests, we use a few plugins to ensure our code is up to more general standars.'
 
 #### JaCoCo
+
 JaCoCo is used for checking how much of the code our tests cover. It helps us see if we have blindspots, and what we might want to take a second look at.
 
 #### Spotbugs
+
 Spotbugs is used for spotting bugs we migth overlook. Simple things like a field that is never initialized, or an endless loop, is easily spotted, and saves us time.
 
 #### CheckStyle
+
 Checkstyle is used to evalutate the code itself. We use the google-standard, with a few minor costumizations. This helps us keep the code tidy, and more easliy readble.
 
 ## New classes
+
 Legg til nye classer for release 3.
 
 ## Release 3: project structure
+
 Here is a diagram of our project structure for release 3:
 
 
 ## Release 3: user interface
+
 Here is our user interface for release 3:
 
 ## Release 3: package diagram
+
 Here is our package diagram for release 3:
 
 ## Release 3: Class diagrams
@@ -44,4 +56,5 @@ Here is our package diagram for release 3:
 ## Release 3: possible secuense diagram
 
 ## Release 3: REST- format
+
 Legg all informasjon her eller lag en egen README.md fil som vi linker til her.
