@@ -88,15 +88,25 @@ public class BookBuzz {
      * @param book the Book object to be added
      */
     public void addUnreadBook(Book book) {
+        // TODO: handle throw
         wishList.addBook(book);
     }
 
     /**
-     * Add a book to the list of reviewed books.
+     * Add a book to the list of reviewed books. If the book is in the wishlist, the
+     * method removes it from the wishlist. If the book is already in the reviewed books,
+     * the method throws an exception.
      * 
      * @param book the Book object to be added
+     * @throws IllegalArgumentException if the book already is reviewed
      */
-    public void addReviewedBook(Book book) {
+    public void addReviewedBook(Book book) throws IllegalArgumentException{
+        if (reviewedBooks.getBooks().contains(book)) {
+            throw new IllegalArgumentException("The book has already been reviewed");
+        }
+        if (wishList.getBooks().contains(book))
+            wishList.reviewBook(book);
+
         reviewedBooks.addBook(book);
     }
 

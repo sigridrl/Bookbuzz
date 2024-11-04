@@ -25,8 +25,12 @@ public class BookList {
      * 
      * @param book the Book object to be added
      */
-    public void addBook(Book book) {
+    public boolean addBook(Book book) {
+        if (bookList.contains(book)) {
+            return false;
+        }
         bookList.add(book);
+        return true; 
     }
 
     /**

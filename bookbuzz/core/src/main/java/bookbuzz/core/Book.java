@@ -17,6 +17,9 @@ public class Book {
      * @param author
      */
     public Book(String title, String author) {
+        if (!(validateTitle(title) && validateAuthor(author))) {
+            throw new IllegalArgumentException("The given variables are not valid!");
+        }
         this.title = title;
         this.author = author;
     }
@@ -30,10 +33,30 @@ public class Book {
      * @param comment
      */
     public Book(String title, String author, int rating, String comment) {
+        if (!(validateTitle(title) && validateAuthor(author) && validateRating(rating)
+                && validateComment(comment))) {
+            throw new IllegalArgumentException("The given variables are not valid!");
+        }
         this.title = title;
         this.author = author;
         this.rating = rating;
         this.comment = comment;
+    }
+
+    public boolean validateTitle(String title) {
+        return (title != null || !title.isBlank());
+    }
+
+    public boolean validateAuthor(String author) {
+        return (author != null || !author.isBlank());
+    }
+
+    public boolean validateRating(int rating) {
+        return (rating <= 5 && rating >= 1);
+    }
+
+    public boolean validateComment(String ratingText) {
+        return (!comment.isEmpty() || !comment.isBlank() || !(comment.length() > 100));
     }
 
     /**
@@ -78,6 +101,9 @@ public class Book {
      * @param rating (int)
      */
     public void setRating(int rating) {
+        if (!validateRating(rating)) {
+            throw new IllegalArgumentException("Invalid rating");
+        }
         this.rating = rating;
     }
 
@@ -87,6 +113,9 @@ public class Book {
      * @param comment
      */
     public void setComment(String comment) {
+        if (!validateComment(comment)) {
+            throw new IllegalArgumentException("Invalid comment");
+        }
         this.comment = comment;
     }
 

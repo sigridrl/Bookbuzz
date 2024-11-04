@@ -13,8 +13,8 @@ public class WishList extends BookList {
      * @param book the Book object to be added
      */
     @Override
-    public void addBook(Book book) {
-        super.addBook(book);
+    public boolean addBook(Book book) {
+        return super.addBook(book);
     }
 
     /**
@@ -50,8 +50,12 @@ public class WishList extends BookList {
      * reviewBook method removes a book from the wish list, when the user has read and reviewed it.
      * @param book the Book object to be removed
      */
-    public void reviewBook(Book book) {
-        super.bookList.remove(book); 
+    public boolean reviewBook(Book book) {
+        if (super.bookList.contains(book)) {
+            super.bookList.remove(book); 
+            return true;
+        }
+        return false;
     }
     
 }
