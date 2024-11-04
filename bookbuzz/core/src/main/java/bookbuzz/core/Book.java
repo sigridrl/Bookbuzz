@@ -17,8 +17,11 @@ public class Book {
      * @param author
      */
     public Book(String title, String author) {
-        if (!(validateTitle(title) && validateAuthor(author))) {
-            throw new IllegalArgumentException("The given variables are not valid!");
+        if (!validateTitle(title)) {
+            throw new IllegalArgumentException("The given title is invalid!");
+        }
+        if (!validateAuthor(author)) {
+            throw new IllegalArgumentException("The given author is invalid!");
         }
         this.title = title;
         this.author = author;
@@ -33,9 +36,17 @@ public class Book {
      * @param comment
      */
     public Book(String title, String author, int rating, String comment) {
-        if (!(validateTitle(title) && validateAuthor(author) && validateRating(rating)
-                && validateComment(comment))) {
-            throw new IllegalArgumentException("The given variables are not valid!");
+        if (!validateTitle(title)) {
+            throw new IllegalArgumentException("The given title ist invalid!");
+        }
+        if (!validateAuthor(author)) {
+            throw new IllegalArgumentException("The given author is invalid!");
+        }
+        if (!validateRating(rating)) {
+            throw new IllegalArgumentException("The given rating is invalid! Please rate from 1 to 5.");
+        }
+        if (!validateComment(comment)) {
+            throw new IllegalArgumentException("The given comment is invalid!");
         }
         this.title = title;
         this.author = author;
@@ -44,11 +55,11 @@ public class Book {
     }
 
     public boolean validateTitle(String title) {
-        return (title != null || !title.isBlank());
+        return (title != null && !title.isBlank());
     }
 
     public boolean validateAuthor(String author) {
-        return (author != null || !author.isBlank());
+        return (author != null && !author.isBlank());
     }
 
     public boolean validateRating(int rating) {
@@ -102,7 +113,7 @@ public class Book {
      */
     public void setRating(int rating) {
         if (!validateRating(rating)) {
-            throw new IllegalArgumentException("Invalid rating");
+            throw new IllegalArgumentException("The given rating is invalid! Please rate from 1 to 5.");
         }
         this.rating = rating;
     }
@@ -114,7 +125,7 @@ public class Book {
      */
     public void setComment(String comment) {
         if (!validateComment(comment)) {
-            throw new IllegalArgumentException("Invalid comment");
+            throw new IllegalArgumentException("The given comment is invalid!");
         }
         this.comment = comment;
     }

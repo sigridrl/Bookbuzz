@@ -86,10 +86,14 @@ public class BookBuzz {
      * Add a book to the wish list.
      * 
      * @param book the Book object to be added
+     * @return true if the book is not already in the wishlist, false if it is
+     * @throws IllegalStateException if the book has been reviewed
      */
-    public void addUnreadBook(Book book) {
-        // TODO: handle throw
-        wishList.addBook(book);
+    public boolean addUnreadBook(Book book) throws IllegalStateException {
+        if (reviewedBooks.getBooks().contains(book)) {
+            throw new IllegalStateException("The book is already reviewed!");
+        }
+        return wishList.addBook(book);
     }
 
     /**
@@ -98,33 +102,34 @@ public class BookBuzz {
      * the method throws an exception.
      * 
      * @param book the Book object to be added
-     * @throws IllegalArgumentException if the book already is reviewed
+     * @return true if book is not already reviewed, false if it is
      */
-    public void addReviewedBook(Book book) throws IllegalArgumentException{
+    public boolean addReviewedBook(Book book) {
         if (reviewedBooks.getBooks().contains(book)) {
-            throw new IllegalArgumentException("The book has already been reviewed");
+            return false;
         }
-        if (wishList.getBooks().contains(book))
+        if (wishList.getBooks().contains(book)) {
             wishList.reviewBook(book);
-
+        }
         reviewedBooks.addBook(book);
+        return true;
     }
 
-    /**
-     * Moves a book from the wish list to the list of reviewed books if reader wants
-     * to comment on book that exist in wishlist.
-     * If book is already in reviewed books, throws an exception because the book
-     * has already been reviewed.
-     * 
-     * @param book
-     */
-    public void reviewBook(Book book) {
-        if (reviewedBooks.getBooks().contains(book)) {
-            throw new IllegalArgumentException("The book has already been reviewed");
-        }
-        if (wishList.getBooks().contains(book))
-            wishList.reviewBook(book);
-        reviewedBooks.addBook(book);
-    }
+    // /**
+    //  * Moves a book from the wish list to the list of reviewed books if reader wants
+    //  * to comment on book that exist in wishlist.
+    //  * If book is already in reviewed books, throws an exception because the book
+    //  * has already been reviewed.
+    //  * 
+    //  * @param book
+    //  */
+    // public void reviewBook(Book book) {
+    //     if (reviewedBooks.getBooks().contains(book)) {
+    //         throw new IllegalArgumentException("The book has already been reviewed");
+    //     }
+    //     if (wishList.getBooks().contains(book))
+    //         wishList.reviewBook(book);
+    //     reviewedBooks.addBook(book);
+    // }
 
 }
