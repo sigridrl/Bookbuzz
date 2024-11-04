@@ -12,6 +12,7 @@ public class Book {
 
     /**
      * Constructor for Book
+     * 
      * @param title
      * @param author
      */
@@ -22,6 +23,7 @@ public class Book {
 
     /**
      * Constructor for Book
+     * 
      * @param title
      * @param author
      * @param rating
@@ -36,6 +38,7 @@ public class Book {
 
     /**
      * Get the title of the book.
+     * 
      * @return title
      */
     public String getTitle() {
@@ -44,6 +47,7 @@ public class Book {
 
     /**
      * Get the author of the book.
+     * 
      * @return author
      */
     public String getAuthor() {
@@ -52,6 +56,7 @@ public class Book {
 
     /**
      * Get the rating of the book.
+     * 
      * @return rating
      */
     public int getRating() {
@@ -60,6 +65,7 @@ public class Book {
 
     /**
      * Get the comments for the book.
+     * 
      * @return comment
      */
     public String getComment() {
@@ -68,6 +74,7 @@ public class Book {
 
     /**
      * Set the rating of the book.
+     * 
      * @param rating (int)
      */
     public void setRating(int rating) {
@@ -76,6 +83,7 @@ public class Book {
 
     /**
      * Set the comments for the book.
+     * 
      * @param comment
      */
     public void setComment(String comment) {
@@ -84,6 +92,7 @@ public class Book {
 
     /**
      * Get the string representation of the book.
+     * 
      * @return uniq string representation of the book
      */
     @Override
@@ -97,6 +106,7 @@ public class Book {
 
     /**
      * Checks if two books are the same/equal to each other.
+     * 
      * @param obj
      * @return true if the books are equal/the same, false otherwise
      */
@@ -112,12 +122,12 @@ public class Book {
         if (title == null) {
             if (other.title != null)
                 return false;
-        } else if (!title.equals(other.title))
+        } else if (!title.equalsIgnoreCase(other.title))
             return false;
         if (author == null) {
             if (other.author != null)
                 return false;
-        } else if (!author.equals(other.author))
+        } else if (!author.equalsIgnoreCase(other.author))
             return false;
         return true;
     }
