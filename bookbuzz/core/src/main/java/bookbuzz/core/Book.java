@@ -66,7 +66,7 @@ public class Book {
         return (rating <= 5 && rating >= 1);
     }
 
-    public boolean validateComment(String ratingText) {
+    public boolean validateComment(String comment) {
         return (!comment.isEmpty() || !comment.isBlank() || !(comment.length() > 100));
     }
 

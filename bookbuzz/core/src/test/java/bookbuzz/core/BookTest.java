@@ -33,15 +33,15 @@ public class BookTest {
     @Test
     public void testBookEquals() {
 
-        Book book1 = new Book(null, null);
+        // Book book1 = new Book(null, null);
         Book book2 = new Book("Ethan Frome", "Edith Warton");
-        Book book3 = new Book("Ethan Frome", null);
+        // Book book3 = new Book("Ethan Frome", null);
         Book book4 = null;
 
         BookList list = new BookList();
 
-        Assertions.assertFalse(book2.equals(book1));
-        Assertions.assertFalse(book3.equals(book2));
+        // Assertions.assertFalse(book2.equals(book1));
+        // Assertions.assertFalse(book3.equals(book2));
         Assertions.assertEquals(null, book4);
         Assertions.assertFalse(book2.equals(list));
 

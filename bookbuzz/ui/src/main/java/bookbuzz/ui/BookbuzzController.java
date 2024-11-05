@@ -211,11 +211,11 @@ public class BookbuzzController {
 
         List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks());
 
-        if (!(author == null || author.isEmpty() || author == "")) {
+        if (!(author == null || author.isBlank())) {
             filteredBooks.retainAll(bookbuzz.filterByAuthor(author));
         }
 
-        if (!(title == null || title.isEmpty() || title == "")) {
+        if (!(title == null || title.isBlank())) {
             filteredBooks.retainAll(bookbuzz.filterByTitle(title));
         }
 
@@ -238,7 +238,7 @@ public class BookbuzzController {
         reviewBooksView.getItems().clear();
         List<Book> rBooks = this.bookbuzz.getReviewedBooks().getBooks();
 
-        if (rBooks.isEmpty() || rBooks == null) {
+        if (rBooks == null || rBooks.isEmpty()) {
             reviewBooksView.getItems().add("No books is reviewed!");
         } else {
             for (Book b : rBooks) {
@@ -255,7 +255,7 @@ public class BookbuzzController {
         wishlistView.getItems().clear();
         List<Book> wBooks = this.bookbuzz.getWishList().getBooks();
 
-        if (wBooks.isEmpty() || wBooks == null) {
+        if (wBooks == null || wBooks.isEmpty()) {
             wishlistView.getItems().add("No books in wish list!");
         } else {
             for (Book b : wBooks) {
@@ -270,7 +270,7 @@ public class BookbuzzController {
     public void viewFoundBooks(List<Book> fBooks) {
         foundBooksView.getItems().clear();
 
-        if (fBooks.isEmpty() || fBooks == null) {
+        if (fBooks == null || fBooks.isEmpty()) {
             foundBooksView.getItems().add("No books found!");
         } else {
             for (Book b : fBooks) {

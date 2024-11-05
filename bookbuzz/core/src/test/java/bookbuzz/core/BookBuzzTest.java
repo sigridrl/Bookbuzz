@@ -36,7 +36,7 @@ public class BookBuzzTest {
         BookBuzz bookbuzz = new BookBuzz();
 
         Book book1 = new Book("A Ballad of Songbirds and Snakes", "Suzanne collins");
-        Book book2 = new Book("Sunrise on the Reaping", "Suzanne Collins", 0, "Barely a book");
+        Book book2 = new Book("Sunrise on the Reaping", "Suzanne Collins", 1, "Barely a book");
 
         bookbuzz.addUnreadBook(book1);
         Assertions.assertEquals(book1, bookbuzz.getWishList().getBook(0));
@@ -46,10 +46,10 @@ public class BookBuzzTest {
 
         book1.setRating(3);
         book1.setComment("Just tell me if she lives >:(");
-        bookbuzz.reviewBook(book1);
+        bookbuzz.addReviewedBook(book1);
         Assertions.assertTrue(bookbuzz.getWishList().getBooks().isEmpty());
         Assertions.assertEquals(book1, bookbuzz.getReviewedBooks().getBook(1));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> bookbuzz.reviewBook(book2));
+        Assertions.assertThrows(IllegalStateException.class, () -> bookbuzz.addUnreadBook(book2));
 
     }
     

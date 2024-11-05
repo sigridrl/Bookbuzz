@@ -29,7 +29,7 @@ public class ReviewedBooksTest {
     @Test
     void testGetBookIndex() throws IOException, URISyntaxException {
         Book book1 = new Book("Happy", "George", 4, "Makes me happy!");
-        Book book2 = new Book("Sad", "Matthew", 0, "Makes me sad");
+        Book book2 = new Book("Sad", "Matthew", 1, "Makes me sad");
         reviewedBooks.addBook(book1);
         reviewedBooks.addBook(book2);
 
