@@ -6,8 +6,6 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -15,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bookbuzz.ui.BookbuzzController">
    <center>
       <TabPane prefHeight="521.0" prefWidth="500.0" style="-fx-background-color: #f5f2f0;" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -25,14 +23,6 @@
                      <children>
                         <AnchorPane prefHeight="519.0" prefWidth="500.0" style="-fx-background-color: #ccd1db; -fx-region-border: 000000;">
                            <children>
-                              <TableView layoutX="28.0" layoutY="50.0" prefHeight="200.0" prefWidth="445.0">
-                                <columns>
-                                  <TableColumn prefWidth="75.0" text="Title " />
-                                  <TableColumn prefWidth="75.0" text="Author" />
-                                    <TableColumn prefWidth="76.0" text="Star Rating" />
-                                    <TableColumn prefWidth="218.0" text="Comment " />
-                                </columns>
-                              </TableView>
                               <TextField fx:id="titleFieldR" layoutX="38.0" layoutY="297.0" promptText="Title " />
                               <Label layoutX="35.0" layoutY="277.0" text="Title ">
                                  <font>
@@ -45,7 +35,7 @@
                                     <Font name="Carlito Bold" size="15.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="ratingField" layoutX="38.0" layoutY="404.0" promptText="1 to 5" />
+                              <TextField fx:id="ratingFieldR" layoutX="38.0" layoutY="404.0" promptText="1 to 5" />
                               <Label layoutX="38.0" layoutY="386.0" text="Star Rating ">
                                  <font>
                                     <Font name="Carlito Bold" size="15.0" />
@@ -56,8 +46,8 @@
                                     <Font name="Carlito Bold" size="15.0" />
                                  </font>
                               </Label>
-                              <TextArea fx:id="commentAera" layoutX="250.0" layoutY="297.0" prefHeight="135.0" prefWidth="220.0" promptText="1 -100 characters" />
-                              <Button fx:id="reviewedButton" layoutX="372.0" layoutY="454.0" mnemonicParsing="false" style="-fx-background-color: #8584b4;" text="Review book" textFill="#f8f7f7">
+                              <TextArea fx:id="commentArea" layoutX="250.0" layoutY="297.0" prefHeight="135.0" prefWidth="220.0" promptText="1 -100 characters" />
+                              <Button fx:id="reviewedButton" layoutX="372.0" layoutY="454.0" mnemonicParsing="false" onMouseClicked="#reviewBookAction" style="-fx-background-color: #8584b4;" text="Review book" textFill="#f8f7f7">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -67,6 +57,12 @@
                                     <Font name="Carlito" size="15.0" />
                                  </font>
                               </Label>
+                              <Label fx:id="saveLabelR" layoutX="38.0" layoutY="454.0" prefHeight="49.0" prefWidth="313.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <ListView fx:id="reviewBooksView" layoutX="35.0" layoutY="58.0" prefHeight="200.0" prefWidth="436.0" />
                            </children>
                         </AnchorPane>
                      </children>
@@ -79,12 +75,6 @@
                      <children>
                         <AnchorPane prefHeight="526.0" prefWidth="500.0" style="-fx-background-color: ebbac2;">
                            <children>
-                              <TableView layoutX="28.0" layoutY="48.0" prefHeight="291.0" prefWidth="445.0">
-                                 <columns>
-                                    <TableColumn prefWidth="211.5" text="Title " />
-                                    <TableColumn prefWidth="231.0" text="Author" />
-                                 </columns>
-                              </TableView>
                               <Label layoutX="28.0" layoutY="349.0" prefHeight="17.0" prefWidth="113.0" text="Title ">
                                  <font>
                                     <Font name="Carlito Bold" size="15.0" />
@@ -97,7 +87,7 @@
                                  </font>
                               </Label>
                               <TextField fx:id="authorFieldW" layoutX="28.0" layoutY="410.0" promptText="Author" />
-                              <Button fx:id="addButton" layoutX="361.0" layoutY="408.0" mnemonicParsing="false" style="-fx-background-color: #eb7096;" text="Add book" textFill="#f8f7f7">
+                              <Button fx:id="wishlistButton" layoutX="373.0" layoutY="408.0" mnemonicParsing="false" onMouseClicked="#wishlistAction" style="-fx-background-color: #eb7096;" text="Add book" textFill="#f8f7f7">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
@@ -107,6 +97,12 @@
                                     <Font name="Carlito" size="15.0" />
                                  </font>
                               </Label>
+                              <Label fx:id="saveLabelW" layoutX="28.0" layoutY="444.0" prefHeight="49.0" prefWidth="313.0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <ListView fx:id="wishlistView" layoutX="28.0" layoutY="50.0" prefHeight="272.0" prefWidth="436.0" />
                            </children>
                         </AnchorPane>
                      </children>
@@ -129,12 +125,12 @@
                            </font>
                         </Label>
                         <TextField fx:id="authorFieldF" layoutX="35.0" layoutY="129.0" promptText="Author" />
-                        <Button fx:id="findButton" layoutX="406.0" layoutY="127.0" mnemonicParsing="false" style="-fx-background-color: #87896a;" text="Find" textFill="#f8f7f7">
+                        <Button fx:id="findButton" layoutX="406.0" layoutY="127.0" mnemonicParsing="false" onMouseClicked="#findAction" style="-fx-background-color: #87896a;" text="Find" textFill="#f8f7f7">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ListView layoutX="35.0" layoutY="212.0" prefHeight="277.0" prefWidth="417.0" />
+                        <ListView fx:id="foundBooksView" layoutX="35.0" layoutY="212.0" prefHeight="277.0" prefWidth="417.0" />
                         <Label layoutX="35.0" layoutY="185.0" prefHeight="17.0" prefWidth="113.0" text="Results">
                            <font>
                               <Font name="Carlito Bold" size="15.0" />

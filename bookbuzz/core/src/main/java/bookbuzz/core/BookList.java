@@ -2,6 +2,7 @@ package bookbuzz.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * The BookList class represents a list of books.
@@ -24,8 +25,12 @@ public class BookList {
      * 
      * @param book the Book object to be added
      */
-    public void addBook(Book book) {
+    public boolean addBook(Book book) {
+        if (bookList.contains(book)) {
+            return false;
+        }
         bookList.add(book);
+        return true; 
     }
 
     /**
@@ -68,14 +73,14 @@ public class BookList {
     public List<Book> filterByAuthor(String author) {
         return bookList.stream()
                 .filter(b -> b.getAuthor().equalsIgnoreCase(author))
-                .toList();
+                .collect(Collectors.toList());
 
     }
 
     public List<Book> filterByTitle(String title) {
         return bookList.stream()
                 .filter(b -> b.getTitle().equalsIgnoreCase(title))
-                .toList();
+                .collect(Collectors.toList());
 
     }
 }

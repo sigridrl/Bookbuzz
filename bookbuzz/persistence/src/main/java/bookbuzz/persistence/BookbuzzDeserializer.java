@@ -23,8 +23,9 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
 
     /**
      * Deserialize a BookBuzz object from a JsonParser.
+     * 
      * @param parser the JsonParser to deserialize
-     * @param ctxt the DeserializationContext
+     * @param ctxt   the DeserializationContext
      * @return the BookBuzz object
      * @throws IOException
      * @throws JacksonException
@@ -37,8 +38,10 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
 
     /**
      * Deserialize a BookBuzz object from a JsonNode.
+     * 
      * @param jsonNode the JsonNode to deserialize
-     * @return null if the jsonNode is not a valid BookBuzz object, otherwise a BookBuzz object.
+     * @return null if the jsonNode is not a valid BookBuzz object, otherwise a
+     *         BookBuzz object.
      */
     BookBuzz deserialize(JsonNode jsonNode) {
         if (jsonNode == null || !(jsonNode instanceof ObjectNode)) {
@@ -64,5 +67,3 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
                 reviewedBooks != null ? reviewedBooks : new ReviewedBooks());
     }
 }
-
-

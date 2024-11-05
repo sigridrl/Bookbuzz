@@ -12,30 +12,67 @@ public class Book {
 
     /**
      * Constructor for Book
+     * 
      * @param title
      * @param author
      */
     public Book(String title, String author) {
+        if (!validateTitle(title)) {
+            throw new IllegalArgumentException("The given title is invalid!");
+        }
+        if (!validateAuthor(author)) {
+            throw new IllegalArgumentException("The given author is invalid!");
+        }
         this.title = title;
         this.author = author;
     }
 
     /**
      * Constructor for Book
+     * 
      * @param title
      * @param author
      * @param rating
      * @param comment
      */
     public Book(String title, String author, int rating, String comment) {
+        if (!validateTitle(title)) {
+            throw new IllegalArgumentException("The given title ist invalid!");
+        }
+        if (!validateAuthor(author)) {
+            throw new IllegalArgumentException("The given author is invalid!");
+        }
+        if (!validateRating(rating)) {
+            throw new IllegalArgumentException("The given rating is invalid! Please rate from 1 to 5.");
+        }
+        if (!validateComment(comment)) {
+            throw new IllegalArgumentException("The given comment is invalid!");
+        }
         this.title = title;
         this.author = author;
         this.rating = rating;
         this.comment = comment;
     }
 
+    public boolean validateTitle(String title) {
+        return (title != null && !title.isBlank());
+    }
+
+    public boolean validateAuthor(String author) {
+        return (author != null && !author.isBlank());
+    }
+
+    public boolean validateRating(int rating) {
+        return (rating <= 5 && rating >= 1);
+    }
+
+    public boolean validateComment(String comment) {
+        return (!comment.isEmpty() || !comment.isBlank() || !(comment.length() > 100));
+    }
+
     /**
      * Get the title of the book.
+     * 
      * @return title
      */
     public String getTitle() {
@@ -44,6 +81,7 @@ public class Book {
 
     /**
      * Get the author of the book.
+     * 
      * @return author
      */
     public String getAuthor() {
@@ -52,6 +90,7 @@ public class Book {
 
     /**
      * Get the rating of the book.
+     * 
      * @return rating
      */
     public int getRating() {
@@ -60,6 +99,7 @@ public class Book {
 
     /**
      * Get the comments for the book.
+     * 
      * @return comment
      */
     public String getComment() {
@@ -68,22 +108,31 @@ public class Book {
 
     /**
      * Set the rating of the book.
+     * 
      * @param rating (int)
      */
     public void setRating(int rating) {
+        if (!validateRating(rating)) {
+            throw new IllegalArgumentException("The given rating is invalid! Please rate from 1 to 5.");
+        }
         this.rating = rating;
     }
 
     /**
      * Set the comments for the book.
+     * 
      * @param comment
      */
     public void setComment(String comment) {
+        if (!validateComment(comment)) {
+            throw new IllegalArgumentException("The given comment is invalid!");
+        }
         this.comment = comment;
     }
 
     /**
      * Get the string representation of the book.
+     * 
      * @return uniq string representation of the book
      */
     @Override
@@ -97,6 +146,7 @@ public class Book {
 
     /**
      * Checks if two books are the same/equal to each other.
+     * 
      * @param obj
      * @return true if the books are equal/the same, false otherwise
      */
@@ -112,12 +162,12 @@ public class Book {
         if (title == null) {
             if (other.title != null)
                 return false;
-        } else if (!title.equals(other.title))
+        } else if (!title.equalsIgnoreCase(other.title))
             return false;
         if (author == null) {
             if (other.author != null)
                 return false;
-        } else if (!author.equals(other.author))
+        } else if (!author.equalsIgnoreCase(other.author))
             return false;
         return true;
     }
