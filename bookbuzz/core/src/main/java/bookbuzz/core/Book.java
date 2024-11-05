@@ -37,7 +37,7 @@ public class Book {
      */
     public Book(String title, String author, int rating, String comment) {
         if (!validateTitle(title)) {
-            throw new IllegalArgumentException("The given title ist invalid!");
+            throw new IllegalArgumentException("The given title is invalid!");
         }
         if (!validateAuthor(author)) {
             throw new IllegalArgumentException("The given author is invalid!");
@@ -67,7 +67,7 @@ public class Book {
     }
 
     public boolean validateComment(String comment) {
-        return (!comment.isEmpty() || !comment.isBlank() || !(comment.length() > 100));
+        return (!comment.isEmpty() && !comment.isBlank() && !(comment.length() > 100));
     }
 
     /**
@@ -159,15 +159,17 @@ public class Book {
         if (getClass() != obj.getClass())
             return false;
         Book other = (Book) obj;
-        if (title == null) {
-            if (other.title != null)
-                return false;
-        } else if (!title.equalsIgnoreCase(other.title))
+        // if (title == null) {
+        //     if (other.title != null)
+        //         return false;
+        // } else 
+        if (!title.equalsIgnoreCase(other.title))
             return false;
-        if (author == null) {
-            if (other.author != null)
-                return false;
-        } else if (!author.equalsIgnoreCase(other.author))
+        // if (author == null) {
+        //     if (other.author != null)
+        //         return false;
+        // } else 
+        if (!author.equalsIgnoreCase(other.author))
             return false;
         return true;
     }
