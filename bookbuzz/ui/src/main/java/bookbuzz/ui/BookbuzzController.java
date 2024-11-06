@@ -1,6 +1,6 @@
 package bookbuzz.ui;
 
-// import java.io.IOException;
+import java.io.IOException;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -137,13 +137,17 @@ public class BookbuzzController {
         //     System.out.println(ex.getMessage());
         // }
 
-        System.out.println("Bookbuzz is null");
-        this.bookbuzz = new BookBuzz();
+        // System.out.println("Bookbuzz is null");
+        // this.bookbuzz = new BookBuzz();
+
+        viewReviewedBooks();
+        viewWishList();
+
     }
 
-    public void setPersistence(BookbuzzPersistence persistence) {
-        this.persistence = persistence;
-    }
+    // public void setPersistence(BookbuzzPersistence persistence) {
+    //     this.persistence = persistence;
+    // }
 
     public void reviewBookAction() throws IOException {
         String title = titleFieldR.getText();
@@ -167,7 +171,7 @@ public class BookbuzzController {
         }
 
         saveLabelR.setText("The book is reviewed :)");
-        persistence.saveBookbuzz(bookbuzz);
+        // access.saveBookbuzz();
         viewReviewedBooks();
         viewWishList();
         clearFieldsR();
@@ -201,7 +205,7 @@ public class BookbuzzController {
         }
 
         saveLabelW.setText("The book is added to wishlist :)");
-        persistence.saveBookbuzz(this.bookbuzz);
+        // access.saveBookbuzz();
         viewReviewedBooks();
         viewWishList();
         clearFieldsW();

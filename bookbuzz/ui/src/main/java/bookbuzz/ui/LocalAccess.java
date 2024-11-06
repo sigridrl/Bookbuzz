@@ -110,7 +110,7 @@ public class LocalAccess implements BookbuzzAccess {
     }    
 
     public Boolean reviewBook(Book book) {
-        this.bookbuzz.reviewBook(book);
+        this.bookbuzz.addReviewedBook(book);
         return true;
     }    
     
