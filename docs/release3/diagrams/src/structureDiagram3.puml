@@ -1,0 +1,54 @@
+@startuml bookbuzz
+title "Bookbuzz project structure"
+
+component core #LightBlue{
+package "bookbuzz.core" {
+    card "Class Book"
+    card "Class BookBuzz"
+    card "Class ReviewedBooks"
+    card "Class BookList"
+    card "Class WishList"
+}
+}
+
+component persistence #LightCyan {
+package "bookbuzz.persistence" {
+    card "Class BookbuzzDeserializer"
+    card "CLass BookbuzzModule"
+    card "Class BookbuzzPersistence"
+    card "Class BookbuzzSerializer"
+    card "Class BookDeserializer"
+    card "Class BookListDeserializer"
+    card "Class BookListSerializer"
+    card "Class BookSerializer"
+
+    file "Bookbuzz.json file" #DDDDDD
+    
+}
+}
+ 
+component ui #LightGrey {
+package "bookbuzz.ui" {
+    card "Class BookBuzzApp"
+    card "Class BookBuzzController"
+
+    file "Bookbuzz.fxml file" #DDDDDD
+}
+}
+
+component springboot #LightPink {
+    package "bookbuzz.springboot" {
+        card "Class BookBuzzApplication"
+        card "Class BookBuzzController"
+        card "Class BookBuzzService"
+        card "Class BookBuzzRepository"
+}
+}
+
+persistence -right-> core : use
+ui -up-> persistence : use
+ui -up-> core : use
+springboot ---> ui : use
+ui ---> springboot : use
+
+@enduml
