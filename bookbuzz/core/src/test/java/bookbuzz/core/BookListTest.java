@@ -24,15 +24,14 @@ public class BookListTest {
         Book book2 = new Book("Sense and Sensibility", "Jane Austen");
 
         BookList booklist2 = new BookList();
-        List<Book> testList = new ArrayList<>();
 
-        testList.add(book1);
-        booklist2.addBook(book1);
-        Assertions.assertEquals(testList, booklist2.getBooks());
+        Assertions.assertTrue(booklist2.addBook(book1));
+        Assertions.assertFalse(booklist2.addBook(book1));
+        Assertions.assertEquals(1, booklist2.getBooks().size());
         
-        testList.add(book2);
-        booklist2.addBook(book2);
-        Assertions.assertEquals(testList, booklist2.getBooks());
+        Assertions.assertTrue(booklist2.addBook(book2));
+        Assertions.assertFalse(booklist2.addBook(book2));
+        Assertions.assertEquals(2, booklist2.getBooks().size());
 
     }
 
@@ -41,14 +40,38 @@ public class BookListTest {
 
         BookList booklist3 = new BookList();
 
+        Assertions.assertNull(booklist3.getBook(0));
+
         Book book1 = new Book("Persuasion", "Jane Austen");
-        // Book book2 = new Book(null, null);
+        Book book2 = new Book("Emma", "Jane Austen");
 
         booklist3.addBook(book1);
-        // booklist3.addBook(book2);
+        booklist3.addBook(book2);
 
         Assertions.assertEquals(book1, booklist3.getBook("Persuasion"));
-        // Assertions.assertEquals(book2, booklist3.getBook(1));
+        Assertions.assertEquals(book2, booklist3.getBook(1));
+
+    }
+
+    @Test
+    public void testFilterMethods() {
+
+        Book book1 = new Book("Emma", "Jane Austen");
+        Book book2 = new Book("Pride and Prejudice", "Jane Austen");
+        Book book3 = new Book("Emma", "Karya");
+
+        BookList bookList = new BookList();
+        bookList.addBook(book1);
+        bookList.addBook(book2);
+        bookList.addBook(book3);
+
+        List<Book> emma = bookList.filterByTitle("Emma");
+        List<Book> jane = bookList.filterByAuthor("Jane Austen");
+
+        Assertions.assertEquals(2, emma.size());
+        Assertions.assertEquals(book1, emma.get(0));
+        Assertions.assertEquals(2, jane.size());
+        Assertions.assertEquals(book2, jane.get(1));
 
     }
     

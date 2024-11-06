@@ -35,13 +35,13 @@ public class WishListTest {
         WishList wishList = new WishList();
 
         Book book1 = new Book("A Clash of Kings", "George R. R. Martin");
-        Book book2 = new Book("A Feast for Crows", "George R. R. Martin");
 
         wishList.addBook(book1);
-        wishList.addBook(book2);
-        wishList.reviewBook(book1);
-    
-        Assertions.assertEquals(book2, wishList.getBook(0));
+
+        Assertions.assertTrue(wishList.reviewBook(book1));
+        Assertions.assertEquals(0, wishList.getBooks().size());
+        Assertions.assertFalse(wishList.reviewBook(book1));
+        Assertions.assertEquals(0, wishList.getBooks().size());
 
     }
     
