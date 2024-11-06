@@ -115,21 +115,5 @@ public class BookBuzz {
         return true;
     }
 
-    // /**
-    //  * Moves a book from the wish list to the list of reviewed books if reader wants
-    //  * to comment on book that exist in wishlist.
-    //  * If book is already in reviewed books, throws an exception because the book
-    //  * has already been reviewed.
-    //  * 
-    //  * @param book
-    //  */
-    // public void reviewBook(Book book) {
-    //     if (reviewedBooks.getBooks().contains(book)) {
-    //         throw new IllegalArgumentException("The book has already been reviewed");
-    //     }
-    //     if (wishList.getBooks().contains(book))
-    //         wishList.reviewBook(book);
-    //     reviewedBooks.addBook(book);
-    // }
 
 }

@@ -1,6 +1,5 @@
 package bookbuzz.core;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
@@ -19,7 +18,7 @@ public class BookListTest {
 
     @Test
     public void testAddBook() {
-        
+
         Book book1 = new Book("Pride and Predjudice", "Jane Austen");
         Book book2 = new Book("Sense and Sensibility", "Jane Austen");
 
@@ -28,7 +27,7 @@ public class BookListTest {
         Assertions.assertTrue(booklist2.addBook(book1));
         Assertions.assertFalse(booklist2.addBook(book1));
         Assertions.assertEquals(1, booklist2.getBooks().size());
-        
+
         Assertions.assertTrue(booklist2.addBook(book2));
         Assertions.assertFalse(booklist2.addBook(book2));
         Assertions.assertEquals(2, booklist2.getBooks().size());
@@ -74,5 +73,5 @@ public class BookListTest {
         Assertions.assertEquals(book2, jane.get(1));
 
     }
-    
+
 }
