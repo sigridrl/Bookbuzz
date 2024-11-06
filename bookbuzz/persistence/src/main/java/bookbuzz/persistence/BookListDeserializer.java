@@ -26,8 +26,9 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
 
     /**
      * Deserialize a BookList object from a JsonParser.
+     * 
      * @param parser the JsonParser to deserialize
-     * @param ctxt the DeserializationContext
+     * @param ctxt   the DeserializationContext
      * @return the BookList object
      * @throws IOException
      * @throws JacksonException
@@ -40,8 +41,10 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
 
     /**
      * Deserialize a BookList object from a JsonNode.
+     * 
      * @param jsonNode
-     * @return null if the jsonNode is not a valid BookList object, otherwise a BookList object, either a ReviewedBooks or a WishList.
+     * @return null if the jsonNode is not a valid BookList object, otherwise a
+     *         BookList object, either a ReviewedBooks or a WishList.
      */
     public BookList deserialize(JsonNode jsonNode) {
         if (jsonNode instanceof ObjectNode) {
