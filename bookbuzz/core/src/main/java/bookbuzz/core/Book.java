@@ -50,22 +50,44 @@ public class Book {
     /**
      * Makes an empty book
      */
-    public Book() {
+    public Book() {}
 
-    }
-
+    /**
+     * Checks if the given title is valid
+     * 
+     * @param title given title
+     * @return true if the title is valid, else false
+     */
     public boolean validateTitle(String title) {
         return (title != null && !title.isBlank());
     }
 
+    /**
+     * Checks if the given author is valid
+     * 
+     * @param author given author
+     * @return true if the author is valid, else false
+     */
     public boolean validateAuthor(String author) {
         return (author != null && !author.isBlank());
     }
 
+    /**
+     * Checks if the given rating is valid
+     * 
+     * @param rating given rating
+     * @return true if the rating is valid, else false
+     */
     public boolean validateRating(int rating) {
         return (rating <= 5 && rating >= 1);
     }
 
+    /**
+     * Checks if the given comment is valid
+     * 
+     * @param comment given comment
+     * @return true if the comment is valid, else false
+     */
     public boolean validateComment(String comment) {
         return (!comment.isEmpty() && !comment.isBlank() && !(comment.length() > 100));
     }
