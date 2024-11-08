@@ -54,6 +54,11 @@ public class BookBuzz {
         return wishList;
     }
 
+    /**
+     * Get all the books currently in the bookbuzz
+     * 
+     * @return a list of all the books in the bookbuzz
+     */
     public List<Book> getAllBooks() {
         List<Book> allBooks = new ArrayList<>();
         allBooks.addAll(wishList.getBooks());
@@ -61,6 +66,12 @@ public class BookBuzz {
         return allBooks;
     }
 
+    /**
+     * Find all bokks with the given author
+     * 
+     * @param author the author to find
+     * @return a list of all books with the given author
+     */
     public List<Book> filterByAuthor(String author) {
         List<Book> rBooksFiltered = getReviewedBooks().filterByAuthor(author);
         List<Book> wBooksFiltered = getWishList().filterByAuthor(author);
@@ -71,6 +82,12 @@ public class BookBuzz {
         return filteredByAuthor;
     }
 
+    /**
+     * Find all books with the given title
+     * 
+     * @param title the title to find
+     * @return a list og all books with the given title
+     */
     public List<Book> filterByTitle(String title) {
         List<Book> rBooksFiltered = getReviewedBooks().filterByTitle(title);
         List<Book> wBooksFiltered = getWishList().filterByTitle(title);
@@ -114,22 +131,5 @@ public class BookBuzz {
         reviewedBooks.addBook(book);
         return true;
     }
-
-    // /**
-    //  * Moves a book from the wish list to the list of reviewed books if reader wants
-    //  * to comment on book that exist in wishlist.
-    //  * If book is already in reviewed books, throws an exception because the book
-    //  * has already been reviewed.
-    //  * 
-    //  * @param book
-    //  */
-    // public void reviewBook(Book book) {
-    //     if (reviewedBooks.getBooks().contains(book)) {
-    //         throw new IllegalArgumentException("The book has already been reviewed");
-    //     }
-    //     if (wishList.getBooks().contains(book))
-    //         wishList.reviewBook(book);
-    //     reviewedBooks.addBook(book);
-    // }
 
 }
