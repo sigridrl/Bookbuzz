@@ -31,6 +31,9 @@ component ui #LightGrey {
 package "bookbuzz.ui" {
     card "Class BookBuzzApp"
     card "Class BookBuzzController"
+    card "Class BookBuzzAccsess"
+    card "Class BookBuzzLocalAccsess"
+    card "Class BookBuzzRemoteAccsess"
 
     file "Bookbuzz.fxml file" #DDDDDD
 }
@@ -39,16 +42,15 @@ package "bookbuzz.ui" {
 component springboot #LightPink {
     package "bookbuzz.springboot" {
         card "Class BookBuzzApplication"
-        card "Class BookBuzzController"
+        card "Class BookBuzzSpringController"
         card "Class BookBuzzService"
-        card "Class BookBuzzRepository"
 }
 }
 
 persistence -right-> core : use
 ui -up-> persistence : use
 ui -up-> core : use
-springboot ---> ui : use
-ui ---> springboot : use
+springboot -up-> ui : use
+springboot -up-> core : use
 
 @enduml
