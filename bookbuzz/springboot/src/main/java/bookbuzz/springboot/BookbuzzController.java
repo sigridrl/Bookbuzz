@@ -32,34 +32,21 @@ public class BookbuzzController {
     private ObjectMapper mapper;
 
     public BookbuzzController() {
+    public BookbuzzSpringController() {
         this.mapper = new ObjectMapper();
         this.mapper.registerModule(new BookbuzzModule());
     }
 
-    /* Tests
-
-    @GetMapping("/hello-world")
-    public String getHelloWorld() {
-        return "Hello World";
-    }
-
-    @GetMapping("/hello-world/{name}")
-    public String getGreeting(@PathVariable String name) {
-        return service.greet(name);
-    }
-
-    @PostMapping("/hello-world/{name}")
-    public void addGreeting(@RequestBody String greeting) {
-        service.addGreeting(greeting);
-    }
-    */
-    
-    // TODO: fiks dette igjen...
-
+    /**
+     * Get the current bookbuzz
+     * 
+     * @return ResponseEntity with a json-representation of the bookbuzz, 
+     * and a status code
+     */
     @GetMapping("/bookbuzz")
     public ResponseEntity<String> getBookbuzz() {
         try {
-            BookBuzz bookbuzz =  service.getBookbuzz();
+            BookBuzz bookbuzz = service.getBookbuzz();
             String jsonBookbuzz = mapper.writeValueAsString(bookbuzz);
             return ResponseEntity.ok(jsonBookbuzz);
         } catch (Exception ex) {
@@ -118,6 +105,13 @@ public class BookbuzzController {
         }
     }
     
+    /**
+     * Add an unread book to the wishlist
+     * 
+     * @param bookString a json-representation of the book to be added
+     * @return ResponseEntity with a json-representation of the boolean value of the 
+     * corresponding BookBuzz-method, and a status code
+     */
     @PostMapping("/wish-list")
     public ResponseEntity<String> addUnreadBook(@RequestBody String bookString) {
         // service.addUnreadBook(book);
