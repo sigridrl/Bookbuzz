@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * The application class
  */
-@SpringBootApplication(scanBasePackages = {"bookbuzz.ui"})
+@SpringBootApplication(scanBasePackages = {"bookbuzz.ui", "bookbuzz.springboot"})
 public class BookbuzzApplication {
 
     public static void main(String[] args) {

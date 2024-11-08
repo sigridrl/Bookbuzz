@@ -34,11 +34,12 @@ public class BookbuzzService {
         // this.persistence = new BookbuzzPersistence();
         if (Files.exists(FILE_PATH)) {
             this.access = new LocalAccess(FILE_PATH);
+            System.out.println(access.getPersistence().getPath());
         } else {
             try {
                 Files.createFile(FILE_PATH);
                 this.access = new LocalAccess(FILE_PATH);
-                System.out.println(access.getPersistence().getPath());
+                // System.out.println(access.getPersistence().getPath());
             } catch (Exception ex) {
                 System.out.println(ex.getMessage());
             }
@@ -110,16 +111,12 @@ public class BookbuzzService {
         return access.loadBookbuzz();
     }
 
-    public void addUnreadBook(Book book) {
-        access.addUnreadBook(book);
+    public Boolean addUnreadBook(Book book) {
+        return access.addUnreadBook(book);
     }
 
-    public void addReviewedBook(Book book) {
-        access.addReviewedBook(book);
-    }
-
-    public void reviewBook(Book book) {
-        access.reviewBook(book);
+    public Boolean addReviewedBook(Book book) {
+        return access.addReviewedBook(book);
     }
 
 }

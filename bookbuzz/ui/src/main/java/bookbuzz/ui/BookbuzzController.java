@@ -1,6 +1,7 @@
 package bookbuzz.ui;
 
 import java.io.IOException;
+// import java.nio.file.Paths;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -22,7 +23,7 @@ import javafx.scene.control.TextField;
 public class BookbuzzController {
 
     private RemoteAccess access;
-    private BookBuzz bookbuzz;
+    // private BookBuzz bookbuzz;
     // private BookbuzzPersistence persistence;
 
     /**
@@ -125,7 +126,8 @@ public class BookbuzzController {
         // setPersistence(new BookbuzzPersistence());
         // TODO: implement possibility for RemoteAccess
         this.access = new RemoteAccess();    // skal være remote når ting funker
-        this.bookbuzz = access.getBookBuzz();
+        // this.bookbuzz = access.getBookBuzz();
+        System.out.println(access.getBookBuzz().getAllBooks().size());
 
         // try {
         //     BookBuzz savedBookbuzz = access.loadBookbuzz();
@@ -164,14 +166,14 @@ public class BookbuzzController {
             return;
         }
 
-        if (!this.bookbuzz.addReviewedBook(book)) {
+        if (!this.access.addReviewedBook(book)) {
             saveLabelR.setText("The book is already reviewed!");
             clearFieldsR();
             return;
         }
 
         saveLabelR.setText("The book is reviewed :)");
-        // access.saveBookbuzz();
+        // this.access.saveBookbuzz();
         viewReviewedBooks();
         viewWishList();
         clearFieldsR();
@@ -187,16 +189,15 @@ public class BookbuzzController {
         try {
             book = new Book(title, author);
         } catch (IllegalArgumentException e) {
-            saveLabelR.setText(e.getMessage());
+            saveLabelW.setText(e.getMessage());
             return;
         }
 
         try {
-            if (!this.bookbuzz.addUnreadBook(book)) {
+            if (!this.access.addUnreadBook(book)) {
                 saveLabelW.setText("The book is already in the wishlist!");
+                clearFieldsW(); 
                 return;
-            } else {
-                this.bookbuzz.addUnreadBook(book);
             }
         } catch (IllegalStateException e) {
             saveLabelW.setText(e.getMessage());
@@ -216,14 +217,15 @@ public class BookbuzzController {
         String title = titleFieldF.getText();
         String author = authorFieldF.getText();
 
-        List<Book> filteredBooks = new ArrayList<>(this.bookbuzz.getAllBooks());
+        BookBuzz buzz = access.getBookBuzz();
+        List<Book> filteredBooks = new ArrayList<>(buzz.getAllBooks());
 
         if (!(author == null || author.isBlank())) {
-            filteredBooks.retainAll(bookbuzz.filterByAuthor(author));
+            filteredBooks.retainAll(access.filterByAuthor(author));
         }
 
         if (!(title == null || title.isBlank())) {
-            filteredBooks.retainAll(bookbuzz.filterByTitle(title));
+            filteredBooks.retainAll(access.filterByTitle(title));
         }
 
         viewFoundBooks(filteredBooks);
@@ -243,7 +245,7 @@ public class BookbuzzController {
 
     public void viewReviewedBooks() {
         reviewBooksView.getItems().clear();
-        List<Book> rBooks = this.bookbuzz.getReviewedBooks().getBooks();
+        List<Book> rBooks = this.access.getReviewedBooks();
 
         if (rBooks == null || rBooks.isEmpty()) {
             reviewBooksView.getItems().add("No books is reviewed!");
@@ -260,7 +262,7 @@ public class BookbuzzController {
 
     public void viewWishList() {
         wishlistView.getItems().clear();
-        List<Book> wBooks = this.bookbuzz.getWishList().getBooks();
+        List<Book> wBooks = this.access.getWishList();
 
         if (wBooks == null || wBooks.isEmpty()) {
             wishlistView.getItems().add("No books in wish list!");

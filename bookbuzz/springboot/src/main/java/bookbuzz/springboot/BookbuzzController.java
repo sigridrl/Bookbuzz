@@ -1,11 +1,11 @@
 package bookbuzz.springboot;
 
 import java.io.IOException;
-// import java.io.IOException;
-// import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+// import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,15 +14,27 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import bookbuzz.core.Book;
-// import bookbuzz.core.BookBuzz;
+import bookbuzz.core.BookBuzz;
+import bookbuzz.core.BookList;
+import bookbuzz.core.ReviewedBooks;
+import bookbuzz.core.WishList;
+import bookbuzz.persistence.BookbuzzModule;
 
 @RestController
 @RequestMapping("/api")
 public class BookbuzzController {
 
     @Autowired
-    private BookbuzzService service = new BookbuzzService();
+    private BookbuzzService service;
+    private ObjectMapper mapper;
+
+    public BookbuzzController() {
+        this.mapper = new ObjectMapper();
+        this.mapper.registerModule(new BookbuzzModule());
+    }
 
     /* Tests
 
@@ -42,42 +54,97 @@ public class BookbuzzController {
     }
     */
     
+    // TODO: fiks dette igjen...
+
+    @GetMapping("/bookbuzz")
+    public ResponseEntity<String> getBookbuzz() {
+        try {
+            BookBuzz bookbuzz =  service.getBookbuzz();
+            String jsonBookbuzz = mapper.writeValueAsString(bookbuzz);
+            return ResponseEntity.ok(jsonBookbuzz);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
     @GetMapping("/wish-list")
-    public List<Book> getWishList() {
-        return service.getBookbuzz().getWishList().getBooks();
+    public ResponseEntity<String> getWishList() {
+        try {
+            WishList wishList = service.getBookbuzz().getWishList();
+            String jsonWishList = mapper.writeValueAsString(wishList);
+            return ResponseEntity.ok(jsonWishList);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @GetMapping("/reviewed-books")
-    public List<Book> getReviwedBooks() {
-        return service.getBookbuzz().getReviewedBooks().getBooks();
+    public ResponseEntity<String> getReviewedBooks() {
+        try {
+            ReviewedBooks reviewedBooks = service.getBookbuzz().getReviewedBooks();
+            String jsonReviewedBooks = mapper.writeValueAsString(reviewedBooks);
+            return ResponseEntity.ok(jsonReviewedBooks);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
 
-    @GetMapping("/bookbuzz/{title}")
-    public List<Book> getBooksByTitle(@PathVariable String titleString) {
-        //TODO: make a filter method for finding matching titles
-        // return service.getBookbuzz().getBooksByTitle(titleString);
-        return null;
+    @GetMapping("/bookbuzz/title/{title}")
+    public ResponseEntity<String> filterByTitle(@PathVariable String title) {
+        try {
+            List<Book> filtered = service.getBookbuzz().filterByTitle(title);
+            BookList bookList = new BookList(filtered);
+            String jsonFiltered = mapper.writeValueAsString(bookList);
+            return ResponseEntity.ok(jsonFiltered);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
 
-    @GetMapping("/bookbuzz/{author}")
-    public List<Book> getBooksByAuthor(@PathVariable String authorString) {
-        // return service.getBookbuzz().getBooksByAuthor(authorString);
-        return null;
+    @GetMapping("/bookbuzz/author/{author}")
+    public ResponseEntity<String> filterByAuthor(@PathVariable String author) {
+        try {
+            List<Book> filtered = service.getBookbuzz().filterByAuthor(author);
+            BookList bookList = new BookList(filtered);
+            String jsonFiltered = mapper.writeValueAsString(bookList);
+            return ResponseEntity.ok(jsonFiltered);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
     
     @PostMapping("/wish-list")
-    public void addUnreadBook(@RequestBody Book book) {
-        service.addUnreadBook(book);
+    public ResponseEntity<String> addUnreadBook(@RequestBody String bookString) {
+        // service.addUnreadBook(book);
+        try {
+            Book book = mapper.readValue(bookString, Book.class);
+            Boolean bookAdded = service.addUnreadBook(book);
+            String bookAddedString = mapper.writeValueAsString(bookAdded);
+            return ResponseEntity.ok(bookAddedString);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PostMapping("/reviewed-books")
-    public void addReviewedBook(@RequestBody Book book) {
-        service.addReviewedBook(book);
-    }
+    public ResponseEntity<String> addReviewedBook(@RequestBody String bookString) {
+        // service.addReviewedBook(book);
 
-    @PutMapping("/reviewed-books")
-    public void reviewBook(@RequestBody Book book) {
-        service.reviewBook(book);
+        try {
+            Book book = mapper.readValue(bookString, Book.class);
+            Boolean bookAdded = service.addReviewedBook(book);
+            String bookAddedString = mapper.writeValueAsString(bookAdded);
+            return ResponseEntity.ok(bookAddedString);
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PutMapping("/bookbuzz")

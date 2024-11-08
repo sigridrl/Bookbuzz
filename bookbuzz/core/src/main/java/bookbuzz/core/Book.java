@@ -36,22 +36,22 @@ public class Book {
      * @param comment
      */
     public Book(String title, String author, int rating, String comment) {
-        if (!validateTitle(title)) {
-            throw new IllegalArgumentException("The given title is invalid!");
-        }
-        if (!validateAuthor(author)) {
-            throw new IllegalArgumentException("The given author is invalid!");
-        }
+        this(title, author);    // chaining constructors
         if (!validateRating(rating)) {
             throw new IllegalArgumentException("The given rating is invalid! Please rate from 1 to 5.");
         }
         if (!validateComment(comment)) {
             throw new IllegalArgumentException("The given comment is invalid!");
         }
-        this.title = title;
-        this.author = author;
         this.rating = rating;
         this.comment = comment;
+    }
+
+    /**
+     * Makes an empty book
+     */
+    public Book() {
+
     }
 
     public boolean validateTitle(String title) {
@@ -104,6 +104,28 @@ public class Book {
      */
     public String getComment() {
         return this.comment;
+    }
+
+    /**
+     * Set the title of the book.
+     * @param title the title
+     */
+    public void setTitle(String title) {
+        if (!validateTitle(title)) {
+            throw new IllegalArgumentException("The given title is invalid!");
+        }
+        this.title = title;
+    }
+
+    /**
+     * Set the author of the book.
+     * @param author the author
+     */
+    public void setAuthor(String author) {
+        if (!validateAuthor(author)) {
+            throw new IllegalArgumentException("The given author is invalid!");
+        }
+        this.author = author;
     }
 
     /**

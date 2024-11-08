@@ -47,6 +47,7 @@ public class LocalAccess implements BookbuzzAccess {
 
         try {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
+            System.out.println(savedBookbuzz);
             if (savedBookbuzz != null) {
                 this.bookbuzz = savedBookbuzz;
                 return;
@@ -56,6 +57,7 @@ public class LocalAccess implements BookbuzzAccess {
         }
 
         System.out.println("Bookbuzz is null");
+        System.out.println(filePath);
         this.bookbuzz = new BookBuzz();
         
     }    
@@ -97,9 +99,6 @@ public class LocalAccess implements BookbuzzAccess {
     
     @Override
     public Boolean addReviewedBook(Book book) {
-        if (this.bookbuzz.getWishList().getBooks().contains(book)) {
-            reviewBook(book);
-        }
         this.bookbuzz.addReviewedBook(book);
         try {
             saveBookbuzz();
@@ -108,24 +107,15 @@ public class LocalAccess implements BookbuzzAccess {
         }
         return true;
     }    
-
-    public Boolean reviewBook(Book book) {
-        this.bookbuzz.addReviewedBook(book);
-        return true;
+    
+    @Override
+    public List<Book> filterByTitle(String title) {
+        return this.bookbuzz.filterByTitle(title);
     }    
     
     @Override
-    public List<Book> searchByTitle(String titleString) {
-        //TODO: make method for filter by title in BookBuzz (on the UI-branch?)
-        // this.bookbuzz.getWithTitle(titleString);
-        return null;
-    }    
-    
-    @Override
-    public List<Book> searchByAuthor(String authorString) {
-        //TODO: make method for filter by author in BookBuzz (on the UI-branch?)
-        // this.bookbuzz.getWithAuthor(authorString);
-        return null;
+    public List<Book> filterByAuthor(String author) {
+        return this.bookbuzz.filterByAuthor(author);
     }    
     
     public BookBuzz loadBookbuzz() throws IOException{

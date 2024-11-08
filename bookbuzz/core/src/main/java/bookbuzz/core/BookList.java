@@ -20,6 +20,10 @@ public class BookList {
         this.bookList = new ArrayList<>();
     }
 
+    public BookList(List<Book> books) {
+        this.bookList = books;
+    }
+
     /**
      * addBook method adds a book to the list of books.
      * 

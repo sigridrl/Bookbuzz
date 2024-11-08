@@ -5,12 +5,14 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpRequest.BodyPublishers;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
+import bookbuzz.core.BookList;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 import bookbuzz.persistence.BookbuzzModule;
@@ -19,9 +21,9 @@ import bookbuzz.persistence.BookbuzzModule;
 public class RemoteAccess implements BookbuzzAccess {
 
     private URI baseUri;
-    private final String ACCEPT = "Accept";
-    private final String APPLICATION_JSON = "application/json";
-    private final String CONTENT_TYPE = "Content-Type";
+    private static final String ACCEPT = "Accept";
+    private static final String APPLICATION_JSON = "application/json";
+    private static final String CONTENT_TYPE = "Content-Type";
 
     private ObjectMapper mapper;
     
@@ -47,7 +49,9 @@ public class RemoteAccess implements BookbuzzAccess {
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String buzzString = response.body();
             System.out.println("The JSON to construct: " + buzzString);
-            return mapper.readValue(buzzString, BookBuzz.class);
+            BookBuzz buzz = mapper.readValue(buzzString, BookBuzz.class);
+            // System.out.println(buzz.getAllBooks());
+            return buzz;
         } catch (Exception ex) {
             System.out.println(ex);
         } return null;
@@ -65,7 +69,7 @@ public class RemoteAccess implements BookbuzzAccess {
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String wishString = response.body();
             System.out.println("The JSON to construct: " + wishString);
-            WishList wishList = mapper.readValue(wishString, WishList.class);
+            WishList wishList = (WishList)mapper.readValue(wishString, BookList.class);
             return wishList.getBooks();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
@@ -84,7 +88,7 @@ public class RemoteAccess implements BookbuzzAccess {
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String reviewedString = response.body();
             System.out.println("The JSON to construct: " + reviewedString);
-            ReviewedBooks reviewedBooks = mapper.readValue(reviewedString, ReviewedBooks.class);
+            ReviewedBooks reviewedBooks = (ReviewedBooks)mapper.readValue(reviewedString, BookList.class);
             return reviewedBooks.getBooks();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
@@ -130,33 +134,50 @@ public class RemoteAccess implements BookbuzzAccess {
     }
 
     @Override
-    public Boolean reviewBook(Book book) {
+    public List<Book> filterByTitle(String titleString) {
+        // TODO
+        // return null;
+
         try {
-            // kan være dette er feil, kan være det må sendes to? en for å fjerne, en for å flytte?
-            String bookJson = mapper.writeValueAsString(book);
-            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("reviewed-books"))
+            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/title/" + titleString))
                 .header(ACCEPT, APPLICATION_JSON)
                 .header(CONTENT_TYPE, APPLICATION_JSON)
-                .PUT(BodyPublishers.ofString(bookJson))
+                .GET()
                 .build();
             HttpResponse<String> response = HttpClient.newBuilder()
                 .build()
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String responseString = response.body();
-            return mapper.readValue(responseString, Boolean.class);
+            BookList books = mapper.readValue(responseString, BookList.class);
+            System.out.println(books);
+            if (books == null) return new ArrayList<>();
+            return books.getBooks();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-        } return false;
+        } return null;
     }
 
     @Override
-    public List<Book> searchByTitle(String titleString) {
-        return null;
-    }
-
-    @Override
-    public List<Book> searchByAuthor(String authorString) {
-        return null;
+    public List<Book> filterByAuthor(String authorString) {
+        // TODO
+        // return null;
+        try {
+            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/title/" + authorString))
+                .header(ACCEPT, APPLICATION_JSON)
+                .header(CONTENT_TYPE, APPLICATION_JSON)
+                .GET()
+                .build();
+            HttpResponse<String> response = HttpClient.newBuilder()
+                .build()
+                .send(request, HttpResponse.BodyHandlers.ofString());
+            String responseString = response.body();
+            BookList books = mapper.readValue(responseString, BookList.class);
+            if (books == null) {
+                return new ArrayList<>();
+            } else return books.getBooks();
+        } catch (Exception ex) {
+            System.out.println(ex.getMessage());
+        } return null;
     }
 
 }
