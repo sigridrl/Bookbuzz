@@ -17,7 +17,9 @@ import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 import bookbuzz.persistence.BookbuzzModule;
 
-
+/**
+ * Class for operating remote through Http requests and responses
+ */
 public class RemoteAccess implements BookbuzzAccess {
 
     private URI baseUri;
@@ -27,6 +29,9 @@ public class RemoteAccess implements BookbuzzAccess {
 
     private ObjectMapper mapper;
     
+    /**
+     * Constructor for the RemoteAccess class
+     */
     public RemoteAccess() {
         try{
             this.baseUri = new URI("http://localhost:8080/api/");
@@ -37,6 +42,11 @@ public class RemoteAccess implements BookbuzzAccess {
         mapper.registerModule(new BookbuzzModule());
     }
 
+    /**
+     * Get the BookBuzz object from the server
+     * 
+     * @return the bookbuzz
+     */
     @Override
     public BookBuzz getBookBuzz() {
         HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz"))
@@ -50,13 +60,17 @@ public class RemoteAccess implements BookbuzzAccess {
             String buzzString = response.body();
             System.out.println("The JSON to construct: " + buzzString);
             BookBuzz buzz = mapper.readValue(buzzString, BookBuzz.class);
-            // System.out.println(buzz.getAllBooks());
             return buzz;
         } catch (Exception ex) {
             System.out.println(ex);
         } return null;
     }
     
+    /**
+     * Get the wish list from the server
+     * 
+     * @return the wish list
+     */
     @Override
     public List<Book> getWishList() {
         HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("wish-list"))
@@ -76,6 +90,11 @@ public class RemoteAccess implements BookbuzzAccess {
         } return null;
     }
 
+    /**
+     * Get the reviewed books from the server
+     * 
+     * @return the reviewed books
+     */
     @Override
     public List<Book> getReviewedBooks() {
         HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("reviewed-books"))
@@ -95,6 +114,11 @@ public class RemoteAccess implements BookbuzzAccess {
         } return null;
     }
 
+    /**
+     * Add an unread book to the wish list
+     * 
+     * @return true if the book is added, else false
+     */
     @Override
     public Boolean addUnreadBook(Book book) {
         try {
@@ -114,6 +138,11 @@ public class RemoteAccess implements BookbuzzAccess {
         } return false;
     }
 
+    /**
+     * Add a reviewed book to the reviewed books
+     * 
+     * @return true if the book is added, else false
+     */
     @Override
     public Boolean addReviewedBook(Book book) {
         try {
@@ -133,15 +162,16 @@ public class RemoteAccess implements BookbuzzAccess {
         } return false;
     }
 
+    /**
+     * Find the books with the given title
+     * 
+     * @return a list of books with the given title
+     */
     @Override
     public List<Book> filterByTitle(String titleString) {
-        // TODO
-        // return null;
-
         try {
             HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/title/" + titleString))
                 .header(ACCEPT, APPLICATION_JSON)
-                .header(CONTENT_TYPE, APPLICATION_JSON)
                 .GET()
                 .build();
             HttpResponse<String> response = HttpClient.newBuilder()
@@ -149,7 +179,6 @@ public class RemoteAccess implements BookbuzzAccess {
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String responseString = response.body();
             BookList books = mapper.readValue(responseString, BookList.class);
-            System.out.println(books);
             if (books == null) return new ArrayList<>();
             return books.getBooks();
         } catch (Exception ex) {
@@ -157,14 +186,17 @@ public class RemoteAccess implements BookbuzzAccess {
         } return null;
     }
 
+    /**
+     * Find the books with the given author
+     * 
+     * @return a list of books with the given author
+     */
     @Override
-    public List<Book> filterByAuthor(String authorString) {
-        // TODO
-        // return null;
+    public List<Book> filterByAuthor(String author) {
         try {
-            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/title/" + authorString))
+            System.out.println("URI: " + baseUri.resolve("bookbuzz/author/" + author));
+            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/author/" + author))
                 .header(ACCEPT, APPLICATION_JSON)
-                .header(CONTENT_TYPE, APPLICATION_JSON)
                 .GET()
                 .build();
             HttpResponse<String> response = HttpClient.newBuilder()
