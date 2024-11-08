@@ -138,6 +138,12 @@ public class BookbuzzController {
         String comment = commentArea.getText();
 
         Book book = null;
+
+        if (ratingText.isBlank()) {
+            saveLabelR.setText("Please give the book a rating!");
+            return;
+        }
+
         try {
             int rating = Integer.parseInt(ratingText);
             book = new Book(title, author, rating, comment);
@@ -169,13 +175,14 @@ public class BookbuzzController {
             book = new Book(title, author);
         } catch (IllegalArgumentException e) {
             saveLabelW.setText(e.getMessage());
+            clearFieldsW();
             return;
         }
 
         try {
             if (!this.access.addUnreadBook(book)) {
                 saveLabelW.setText("The book is already in the wishlist!");
-                clearFieldsW(); 
+                clearFieldsW();
                 return;
             }
         } catch (IllegalStateException e) {
