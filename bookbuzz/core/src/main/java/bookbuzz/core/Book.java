@@ -67,7 +67,7 @@ public class Book {
     }
 
     public boolean validateComment(String comment) {
-        return (!comment.isEmpty() && !comment.isBlank() && !(comment.length() > 100));
+        return (comment != null && !comment.isBlank() && !(comment.length() > 100));
     }
 
     /**
