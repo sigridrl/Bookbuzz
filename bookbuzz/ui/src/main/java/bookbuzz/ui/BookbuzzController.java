@@ -123,33 +123,13 @@ public class BookbuzzController {
      */
     public void initialize() {
 
-        // setPersistence(new BookbuzzPersistence());
-        // TODO: implement possibility for RemoteAccess
         this.access = new RemoteAccess();    // skal være remote når ting funker
-        // this.bookbuzz = access.getBookBuzz();
         System.out.println(access.getBookBuzz().getAllBooks().size());
-
-        // try {
-        //     BookBuzz savedBookbuzz = access.loadBookbuzz();
-        //     if (savedBookbuzz != null) {
-        //         access.setBookbuzz() = savedBookbuzz;
-        //         return;
-        //     }
-        // } catch (IOException ex) {
-        //     System.out.println(ex.getMessage());
-        // }
-
-        // System.out.println("Bookbuzz is null");
-        // this.bookbuzz = new BookBuzz();
 
         viewReviewedBooks();
         viewWishList();
 
     }
-
-    // public void setPersistence(BookbuzzPersistence persistence) {
-    //     this.persistence = persistence;
-    // }
 
     public void reviewBookAction() throws IOException {
         String title = titleFieldR.getText();
@@ -173,7 +153,6 @@ public class BookbuzzController {
         }
 
         saveLabelR.setText("The book is reviewed :)");
-        // this.access.saveBookbuzz();
         viewReviewedBooks();
         viewWishList();
         clearFieldsR();
@@ -206,7 +185,6 @@ public class BookbuzzController {
         }
 
         saveLabelW.setText("The book is added to wishlist :)");
-        // access.saveBookbuzz();
         viewReviewedBooks();
         viewWishList();
         clearFieldsW();
@@ -221,11 +199,11 @@ public class BookbuzzController {
         List<Book> filteredBooks = new ArrayList<>(buzz.getAllBooks());
 
         if (!(author == null || author.isBlank())) {
-            filteredBooks.retainAll(access.filterByAuthor(author));
+            filteredBooks.retainAll(buzz.filterByAuthor(author));
         }
 
         if (!(title == null || title.isBlank())) {
-            filteredBooks.retainAll(access.filterByTitle(title));
+            filteredBooks.retainAll(buzz.filterByTitle(title));
         }
 
         viewFoundBooks(filteredBooks);
