@@ -21,6 +21,14 @@ public class BookList {
     }
 
     /**
+     * Constructor for BookList, with a given list of books
+     * @param books given list
+     */
+    public BookList(List<Book> books) {
+        this.bookList = books;
+    }
+
+    /**
      * addBook method adds a book to the list of books.
      * 
      * @param book the Book object to be added
@@ -70,6 +78,12 @@ public class BookList {
         return new ArrayList<>(bookList);
     }
 
+    /**
+     * Get all books with the given author
+     * 
+     * @param author given author
+     * @return a list of all the books with the given author
+     */
     public List<Book> filterByAuthor(String author) {
         return bookList.stream()
                 .filter(b -> b.getAuthor().equalsIgnoreCase(author))
@@ -77,6 +91,12 @@ public class BookList {
 
     }
 
+    /**
+     * Get all books with the given title
+     * 
+     * @param title given title
+     * @return a list og all the books with the given title
+     */
     public List<Book> filterByTitle(String title) {
         return bookList.stream()
                 .filter(b -> b.getTitle().equalsIgnoreCase(title))
