@@ -1,0 +1,26 @@
+@startuml bookbuzz
+title "Bookbuzz package diagram"
+
+component core #LightBlue{
+folder "bookbuzz.core" #LightCyan
+}
+
+component persistence #LightBlue {
+folder "bookbuzz.persistence" #LightCyan
+
+}
+ 
+component ui #LightBlue {
+folder "bookbuzz.ui" #LightCyan
+}
+
+component springboot #LightBlue {
+folder "bookbuzz.springboot" #LightCyan
+}
+
+
+ui .left.> core
+ui .right.> persistence
+ui ...down.> springboot
+
+@enduml
