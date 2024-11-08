@@ -25,13 +25,13 @@ import bookbuzz.persistence.BookbuzzModule;
 
 @RestController
 @RequestMapping("/api")
-public class BookbuzzController {
+public class BookbuzzSpringController {
 
     @Autowired
     private BookbuzzService service;
     private ObjectMapper mapper;
 
-    public BookbuzzController() {
+    public BookbuzzSpringController() {
         this.mapper = new ObjectMapper();
         this.mapper.registerModule(new BookbuzzModule());
     }
