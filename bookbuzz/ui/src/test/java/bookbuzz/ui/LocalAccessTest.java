@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Test;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
+import bookbuzz.core.WishList;
+import bookbuzz.persistence.BookbuzzPersistence;
 
 public class LocalAccessTest {
 
@@ -38,6 +40,7 @@ public class LocalAccessTest {
     @Test
     public void testLocalAccess() {
 
+        resetFile();
         makeFile();
         LocalAccess emptyAccess = new LocalAccess(testPath);
         
@@ -51,11 +54,49 @@ public class LocalAccessTest {
         assertEquals(1, notEmptyAccess.getBookBuzz().getAllBooks().size());
         resetFile();
 
-        LocalAccess emptyAccess2 = new LocalAccess();
-        assertEquals(Paths.get(System.getProperty("user.dir").substring(0, System.getProperty("user.dir").length()-3), "persistence", "src", "main", "resources", "bookbuzz", "persistence", "Bookbuzz.json"), emptyAccess2.getPersistence().getPath());
-        assertNotEquals(null, emptyAccess2.getBookBuzz());
-
     }
+    
+    @Test
+    public void testEmptyAccess() {
+        
+        Path savedPath = Paths.get(System.getProperty("user.dir").substring(0, System.getProperty("user.dir").length()-3), "persistence", "src", "main", "resources", "bookbuzz", "persistence", "Bookbuzz.json");
+        BookBuzz bookbuzz = new BookBuzz();
+        bookbuzz.addUnreadBook(new Book("Halla", "Balla"));
+        
+        if (Files.exists(savedPath)) {
+            try {
+                Files.delete(savedPath);
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        LocalAccess emptyAccess2 = new LocalAccess();
+        assertEquals(savedPath, emptyAccess2.getPersistence().getPath());
+        assertEquals(0, emptyAccess2.getBookBuzz().getAllBooks().size());
+        
+        if (!Files.exists(savedPath)) {
+            try {
+                Files.createFile(savedPath);
+                BookbuzzPersistence persistence = new BookbuzzPersistence();
+                persistence.saveBookbuzz(bookbuzz);
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+    
+        LocalAccess emptyAccess3 = new LocalAccess();
+        assertEquals(1, emptyAccess3.getBookBuzz().getAllBooks().size());
+    
+        try {
+            Files.createFile(savedPath);
+        } catch (Exception ex) {
+    
+            System.out.println(ex.getMessage());
+        }
+            
+    }
+
 
     @Test
     public void testAddUnreadBook() {
