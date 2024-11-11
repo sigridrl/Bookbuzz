@@ -13,6 +13,7 @@ module bookbuzz.springboot {
     requires com.fasterxml.jackson.core;
     requires transitive com.fasterxml.jackson.databind;
 
+
     opens bookbuzz.springboot to spring.web, spring.beans, spring.context, spring.core, org.mockito, spring.boot.test;
 
 }
