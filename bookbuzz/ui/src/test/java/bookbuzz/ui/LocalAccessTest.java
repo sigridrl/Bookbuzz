@@ -19,8 +19,6 @@ public class LocalAccessTest {
 
     private Path testPath = Paths.get(System.getProperty("user.home"), "bookbuzzTest.json");
 
-    private LocalAccess access = new LocalAccess(testPath);
-
     public void makeFile() {
         try {
             Files.createFile(testPath);
@@ -161,7 +159,7 @@ public class LocalAccessTest {
 
         access.addReviewedBook(new Book("Fire and Blood", "George", 5, "Great historic work!"));
         access.addUnreadBook(new Book("Blood and Fire", "George"));
-        
+
     }
 
     
