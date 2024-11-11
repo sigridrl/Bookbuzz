@@ -110,13 +110,13 @@ public class LocalAccess implements BookbuzzAccess {
      */
     @Override
     public Boolean addUnreadBook(Book book) {
-        this.bookbuzz.addUnreadBook(book);
+        Boolean added = this.bookbuzz.addUnreadBook(book);
         try {
             saveBookbuzz();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
         }
-        return true;
+        return added;
     }    
     
     /**
@@ -126,13 +126,13 @@ public class LocalAccess implements BookbuzzAccess {
      */
     @Override
     public Boolean addReviewedBook(Book book) {
-        this.bookbuzz.addReviewedBook(book);
+        Boolean added = this.bookbuzz.addReviewedBook(book);
         try {
             saveBookbuzz();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
         }
-        return true;
+        return added;
     }    
     
     /**
