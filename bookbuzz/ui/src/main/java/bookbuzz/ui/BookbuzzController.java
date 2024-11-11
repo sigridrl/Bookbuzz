@@ -124,7 +124,6 @@ public class BookbuzzController {
     public void initialize() {
 
         this.access = new RemoteAccess();    // skal være remote når ting funker
-        System.out.println(access.getBookBuzz().getAllBooks().size());
 
         viewReviewedBooks();
         viewWishList();
@@ -179,17 +178,16 @@ public class BookbuzzController {
             return;
         }
 
-        try {
-            if (!this.access.addUnreadBook(book)) {
-                saveLabelW.setText("The book is already in the wishlist!");
-                clearFieldsW();
-                return;
-            }
-        } catch (IllegalStateException e) {
-            saveLabelW.setText(e.getMessage());
+        if (!this.access.addUnreadBook(book)) {
+            saveLabelW.setText("The book is already in the wishlist!");
             clearFieldsW();
             return;
         }
+        // catch (IllegalStateException e) {
+        //     saveLabelW.setText(e.getMessage());
+        //     clearFieldsW();
+        //     return;
+        // }
 
         saveLabelW.setText("The book is added to wishlist :)");
         viewReviewedBooks();
@@ -229,6 +227,7 @@ public class BookbuzzController {
     }
 
     public void viewReviewedBooks() {
+        
         reviewBooksView.getItems().clear();
         List<Book> rBooks = this.access.getReviewedBooks();
 
