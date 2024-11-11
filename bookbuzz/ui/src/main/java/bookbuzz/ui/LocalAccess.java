@@ -140,7 +140,6 @@ public class LocalAccess implements BookbuzzAccess {
      * 
      * @return a list of books with the given title
      */
-    @Override
     public List<Book> filterByTitle(String title) {
         return this.bookbuzz.filterByTitle(title);
     }    
@@ -150,7 +149,6 @@ public class LocalAccess implements BookbuzzAccess {
      * 
      * @return a list of books with the given author
      */
-    @Override
     public List<Book> filterByAuthor(String author) {
         return this.bookbuzz.filterByAuthor(author);
     }    

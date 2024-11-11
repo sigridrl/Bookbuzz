@@ -95,46 +95,6 @@ public class BookbuzzSpringController {
             return ResponseEntity.badRequest().build();
         }
     }
-
-    /**
-     * Get the books with the given title
-     * 
-     * @param title given title
-     * @return ResponseEntity with a json-representation of the list of books matching the title,
-     * and a status code
-     */
-    @GetMapping("/bookbuzz/title/{title}")
-    public ResponseEntity<String> filterByTitle(@PathVariable String title) {
-        try {
-            List<Book> filtered = service.filterByTitle(title);
-            BookList bookList = new BookList(filtered);
-            String jsonFiltered = mapper.writeValueAsString(bookList);
-            return ResponseEntity.ok(jsonFiltered);
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-            return ResponseEntity.badRequest().build();
-        }
-    }
-
-    /**
-     * Get the books with the given author
-     * 
-     * @param author given author
-     * @return ResponseEntity with a json-representation of the list of books matching the author,
-     * and a status code
-     */
-    @GetMapping("/bookbuzz/author/{author}")
-    public ResponseEntity<String> filterByAuthor(@PathVariable String author) {
-        try {
-            List<Book> filtered = service.filterByAuthor(author);
-            BookList bookList = new BookList(filtered);
-            String jsonFiltered = mapper.writeValueAsString(bookList);
-            return ResponseEntity.ok(jsonFiltered);
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-            return ResponseEntity.badRequest().build();
-        }
-    }
     
     /**
      * Add an unread book to the wishlist
