@@ -65,7 +65,7 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <version>3.3.0</version>
             <scope>test</scope>
-            <!-- <exclusions>
+            <exclusions>
                 <exclusion>
                     <groupId>junit</groupId>
                     <artifactId>junit</artifactId>
@@ -74,7 +74,7 @@
                     <groupId>org.junit.vintage</groupId>
                     <artifactId>junit-vintage-engine</artifactId>
                 </exclusion>
-            </exclusions> -->
+            </exclusions>
 
         </dependency>
 

@@ -33,7 +33,7 @@ public class RemoteAccess implements BookbuzzAccess {
      * Constructor for the RemoteAccess class
      */
     public RemoteAccess() {
-        try{
+        try {
             this.baseUri = new URI("http://localhost:8080/api/");
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
