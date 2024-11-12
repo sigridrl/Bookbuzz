@@ -28,6 +28,16 @@ mvn clean install
 
 {module} is the module you want the coverage report for.
 
+To run the spring boot server, run the following commands in the root directory:
+
+```bash
+mvn clean compile
+cd springboot
+mvn spring-boot:run
+```
+
+[See the OpenAPI documentation](http://localhost:8080/swagger-ui/index.html)
+
 ## Use of Artificial Intelligence
 
 The use of AI in this project is restricted to simple assistment in regards to managing error codes and potentialt Git issues that we are not able to understand on our own. More detailed description of the use for each release can be found under docs and the wanted release.

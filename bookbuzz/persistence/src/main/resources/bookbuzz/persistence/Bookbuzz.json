@@ -1,12 +1,1 @@
-{
-  "reviewedBooks" : {
-    "name" : "reviewedBooks",
-    "reviewedBooks" : [ {
-      "title" : "hei",
-      "author" : "på",
-      "rating" : 2,
-      "comment" : "deg"
-    } ]
-  },
-  "wishList" : null
-}
+{"reviewedBooks":{"name":"reviewedBooks","reviewedBooks":[{"title":"hei","author":"på","rating":2,"comment":"deg"},{"title":"Kari","author":"Tore ","rating":3,"comment":"lala"}]},"wishList":null}

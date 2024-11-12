@@ -1,190 +1,311 @@
-// package bookbuzz.ui;
+package bookbuzz.ui;
 
-// import static org.junit.jupiter.api.Assertions.assertEquals;
-// import static org.mockito.ArgumentMatchers.any;
-// import static org.mockito.Mockito.times;
-// import static org.mockito.Mockito.verify;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-// import org.junit.jupiter.api.Test;
-// import org.junit.jupiter.api.extension.ExtendWith;
-// import org.junit.jupiter.api.BeforeEach;
-// import org.mockito.InjectMocks;
-// import org.mockito.Mock;
-// import org.mockito.MockitoAnnotations;
-// import org.mockito.junit.jupiter.MockitoExtension;
-// import org.testfx.framework.junit5.ApplicationTest;
+import java.util.List;
 
-// import bookbuzz.core.BookBuzz;
-// import bookbuzz.persistence.BookbuzzPersistence;
-// import javafx.fxml.FXMLLoader;
-// import javafx.scene.Parent;
-// import javafx.scene.Scene;
-// import javafx.scene.control.Button;
-// import javafx.stage.Stage;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.testfx.framework.junit5.ApplicationTest;
 
-// @ExtendWith(MockitoExtension.class)
-// public class BookbuzzControllerTest extends ApplicationTest {
+import bookbuzz.core.Book;
+import bookbuzz.core.BookBuzz;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.stage.Stage;
 
-//     @InjectMocks
-//     private BookbuzzController controller;
+@ExtendWith(MockitoExtension.class)
+public class BookbuzzControllerTest extends ApplicationTest {
 
-//     @Mock
-//     private BookbuzzPersistence persistence;
+    @InjectMocks
+    private BookbuzzController controller;
 
-//     private Parent root;
+    @Mock
+    private RemoteAccess access = mock(RemoteAccess.class);
 
-//     // private BookBuzz mockBuzz;
+    private Parent root;
 
-//     @Override
-//     public void start(Stage stage) throws Exception {
+    @Override
+    public void start(Stage stage) throws Exception {
 
-//         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
-//         // System.out.println("File found");
-//         this.root = fxmlLoader.load();
+        System.out.println("Loading FXML from: " + getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
+        MockitoAnnotations.openMocks(this);
 
-//         this.controller = fxmlLoader.getController();
-//         this.controller.setPersistence(persistence);
-//         // System.out.println("Persistance is set!");
-
-//         stage.setScene(new Scene(root));
-//         stage.show();
-
-//         // System.out.println("App has started :)");
-
-//     }
-
-//     @BeforeEach
-//     public void setUp() {
-//         MockitoAnnotations.openMocks(this);
-//     }
-
-//     private Button getSaveBotton() {
-//         return (Button) getRootNode().lookup("#saveButton");
-//     }
-
-//     private Parent getRootNode() {
-//         return this.root;
-//     }
-
-//     private void enterBook(String title, String author, String comment,
-//             String rating) {
-//         clickOn("#titleField").write(title);
-//         clickOn("#authorField").write(author);
-//         clickOn("#commentArea").write(comment);
-//         clickOn("#ratingField").write(rating);
-//     }
-
-//     @Test
-//     public void testReviewNewBook() throws Exception {
-
-//         enterBook("Karyas Life", "Maia", "Great book!", "4");
-//         clickOn(getSaveBotton());
-
-//         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Book is reviewed :)", controller.getSaveLabel().getText());
-
-//         enterBook("Karyas Life", "Maia", "Great book!", "4");
-//         clickOn(getSaveBotton());
-
-//         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("The book is already reviewed!", controller.getSaveLabel().getText());
-
-//         enterBook("Karyas Life", "Maia", "", "");
-//         clickOn(getSaveBotton());
-
-//         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("The book has already been reviewed!", controller.getSaveLabel().getText());
-
-//     }
-
-//     @Test
-//     public void testSaveWithoutTitle() throws Exception {
-
-//         enterBook("", "Maia", "Great book!", "4");
-//         clickOn(getSaveBotton());
-
-//         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Please set title!", controller.getSaveLabel().getText());
-
-//     }
-
-//     @Test
-//     public void testSaveWithoutAuthor() throws Exception {
-
-//         enterBook("Karya's Life", "", "Amazing book!", "5");
-//         clickOn(getSaveBotton());
-
-//         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Please set author!", controller.getSaveLabel().getText());
-
-//     }
-
-//     @Test
-//     public void testSaveToWishlist() throws Exception {
-
-//         enterBook("Karya's Life", "Maia", "", "");
-//         clickOn(getSaveBotton());
-
-//         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Book is added to wish-list :)", controller.getSaveLabel().getText());
+        // FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(this.getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
         
-//         enterBook("Karya's Life", "Maia", "", "");
-//         clickOn(getSaveBotton());
+        System.out.println("File found");
+        root = fxmlLoader.load();
+
+        controller = fxmlLoader.getController();
+        System.out.println("Controller is set!");
+
+        stage.setScene(new Scene(root));
+        stage.show();
+
+        System.out.println("App has started :)");
+
+    }
+
+
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
+    private Button getReviewedButton() {
+        return (Button) getRootNode().lookup("#reviewedButton");
+    }
+
+    private Button getWishlistButton() {
+        return (Button) getRootNode().lookup("#wishlistButton");
+    }
+
+    private Parent getRootNode() {
+        return this.root;
+    }
+
+    private void enterBookForReview(String title, String author, String rating, String comment) {
+
+        clickOn("#titleFieldR").write(title);
+        clickOn("#authorFieldR").write(author);
+        clickOn("#ratingFieldR").write(rating);
+        clickOn("#commentArea").write(comment);
+
+    }
+
+    private void enterBookForWishlist(String title, String author) {
+
+        clickOn("#titleFieldW").write(title);
+        clickOn("#authorFieldW").write(author);
+
+    }
+
+    @Test
+    public void testReviewNewBook() throws Exception {
+
+        Book book = new Book("Karyas Life", "Maia", 4, "Great Book!");
+        when(access.addReviewedBook(book)).thenReturn(true);
+
+        // Test without rating
+        enterBookForReview("Karyas Life", "Maia", "", "Great Book!");
+        clickOn(getReviewedButton());
         
-//         verify(persistence, times(1)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("The book is already in the wish list!", controller.getSaveLabel().getText());
+        Label saveLabelR = (Label) root.lookup("#saveLabelR");
 
-//         enterBook("Karya's Life", "Maia", "A touching story!", "5");
-//         clickOn(getSaveBotton());
+        assertEquals("Please give the book a rating!", saveLabelR.getText());
+
+        // Test with valid input
+        enterBookForReview("", "", "4", "");
+        clickOn(getReviewedButton());
+
+        assertEquals("The book is reviewed :)", saveLabelR.getText());
+
+        // Test same book again
+        when(access.addReviewedBook(book)).thenReturn(false);
+
+        enterBookForReview("Karyas Life", "Maia", "4", "Great Book!");
+        clickOn(getReviewedButton());
+
+        assertEquals("The book is already reviewed!", saveLabelR.getText());
+
+    }
+
+    @Test
+    public void testReviewWithoutTitle() throws Exception {
+
+        enterBookForReview("", "Maia", "4", "Great book!");
+        clickOn(getReviewedButton());
+
+        Label saveLabelR = (Label) root.lookup("#saveLabelR");
+        assertEquals("The given title is invalid!", saveLabelR.getText());
+
+    }
+
+    @Test
+    public void testReviewWithoutAuthor() throws Exception {
+
+        enterBookForReview("Karyas Life", "", "5", "Amazing book!");
+        clickOn(getReviewedButton());
+
+        Label saveLabelR = (Label) root.lookup("#saveLabelR");
+        assertEquals("The given author is invalid!", saveLabelR.getText());
+
+    }
+
+    @Test 
+    public void testSaveToWishlist() throws Exception {
+
+        BookBuzz bookbuzz = new BookBuzz();
+        Book book = new Book("Karyas Life", "Maia");
+        bookbuzz.addUnreadBook(book);
+        when(access.addUnreadBook(book)).thenReturn(true);
+        when(access.getBookBuzz()).thenReturn(bookbuzz);
+
+        clickOn("#wishlistBookTab");
         
-//         verify(persistence, times(2)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Book is reviewed :)", controller.getSaveLabel().getText());
+        // Test without title
+        enterBookForWishlist("", "Maia");
+        clickOn(getWishlistButton());
+
+        Label saveLabelW = (Label) root.lookup("#saveLabelW");
+
+        assertEquals("The given title is invalid!", saveLabelW.getText());
+
+        // Test with valid input
+        enterBookForWishlist("Karyas Life", "Maia");
+        clickOn(getWishlistButton());
+
+        assertEquals("The book is added to wishlist :)", saveLabelW.getText());
+
+        // Test without author
+        enterBookForWishlist("Karyas Life", "");
+        clickOn(getWishlistButton());
+
+        assertEquals("The given author is invalid!", saveLabelW.getText());
+
+        // Test same book again
+        when(access.addUnreadBook(book)).thenReturn(false);
+
+        enterBookForWishlist("Karyas Life", "Maia");
+        clickOn(getWishlistButton());
         
-//     }
+        assertEquals("The book is already in the wishlist!", saveLabelW.getText());
 
-//     @Test
-//     public void testUnvalidRating() throws Exception {
+        bookbuzz.addReviewedBook(new Book("Karyas Life", "Maia", 4, "Great Book!"));
 
-//         enterBook("Karya's Life", "Maia", "Not so bad!", "8");
+        clickOn("#reviewedBookTab");
+        enterBookForReview("Karyas Life", "Maia", "4", "Great Book!");
+        clickOn(getReviewedButton());
 
-//         clickOn(getSaveBotton());
+        clickOn("#wishlistBookTab");
+        enterBookForWishlist("Karyas Life", "Maia");
+        clickOn(getWishlistButton());
 
-//         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Please rate from 1 to 5!", controller.getSaveLabel().getText());
+        assertEquals("The book is already in reviewed books!", saveLabelW.getText());
 
-//     }
+    }
 
-//     @Test
-//     public void testUnvalidRating2() throws Exception {
+    @Test
+    public void testInvalidRating() throws Exception {
 
-//         enterBook("Karya's Life", "Maia", "Not so bad!", "88");
-//         clickOn(getSaveBotton());
+        enterBookForReview("Karyas Life", "Maia", "8", "Amazing!");
+        clickOn(getReviewedButton());
 
-//         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Please rate from 1 to 5!", controller.getSaveLabel().getText());
+        Label saveLabelR = (Label) root.lookup("#saveLabelR");
+        assertEquals("The given rating is invalid! Please rate from 1 to 5.", saveLabelR.getText());
 
-//     }
+    }
 
-//     @Test
-//     public void testTooLongComment() throws Exception {
+    @Test
+    public void testFindActionWithAuthor() throws Exception{
+        
+        BookBuzz bookbuzz = new BookBuzz();
 
-//         enterBook("Karya's Life", "Maia", "Karya's Life is a poignant journey through resilience and self-discovery. The characters are deeply relatable, and the storytelling beautifully captures the complexities of life and relationships. A must-read!", "4");
-//         clickOn(getSaveBotton());
+        Book book1 = new Book("Title1", "Author1", 1, "First reviewed book!");
+        Book book2 = new Book("Title1", "Author2", 2, "Another book i read");
+        Book book3 = new Book("Title2", "Author1");
 
-//         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Comment must be 100 characters or less!", controller.getSaveLabel().getText());
+        bookbuzz.addReviewedBook(book1);
+        bookbuzz.addReviewedBook(book2);
+        bookbuzz.addUnreadBook(book3);
+        
+        when(access.getBookBuzz()).thenReturn(bookbuzz);
+        
+        clickOn("#reviewedBookTab");
 
-//     }
+        enterBookForReview("Title1", "Author1", "1", "First reviewed book!");
+        clickOn(getReviewedButton());
+        enterBookForReview("Title1", "Author2", "2", "Another book i read");
+        clickOn(getReviewedButton());
 
-//     @Test
-//     public void testWOComment() throws Exception {
+        clickOn("#wishlistBookTab");
+        enterBookForWishlist("Title2", "Author1");
+        clickOn(getWishlistButton());
 
-//         enterBook("Karya's Life", "Maia", "", "3");
-//         clickOn(getSaveBotton());
+        clickOn("#findBookTab");
 
-//         verify(persistence, times(0)).saveBookbuzz(any(BookBuzz.class));
-//         // assertEquals("Please write a comment!", controller.getSaveLabel().getText());
+        String author = "Author1";
+        String title = "Title1";
 
-//     }
 
-// }
+        clickOn("#titleFieldF").write(title);
+        clickOn("#authorFieldF").write(author);
+
+        clickOn("#findButton");
+
+        ListView<String> foundBooksView = (ListView<String>) root.lookup("#foundBooksView");
+        List<String> items = foundBooksView.getItems();
+        System.out.println(items.size());
+
+        assertFalse(items.isEmpty(), "ListView should not be empty");
+        assertEquals("Title: Title1, Author: Author1", items.get(0));
+
+        clickOn("#authorFieldF").write("1");
+        clickOn("#findButton");
+        
+        foundBooksView = (ListView<String>) root.lookup("#foundBooksView");
+        items = foundBooksView.getItems();
+
+        assertEquals("No books found!", items.get(0));
+
+    }
+
+    @Test
+    public void testViewReviewedBooks() {
+
+        BookBuzz bookbuzz = new BookBuzz();
+        Book book = new Book("Karyas Life", "Maia", 4, "Great Book!");
+        bookbuzz.addReviewedBook(book);
+
+        when(access.addReviewedBook(book)).thenReturn(true);
+        when(access.getReviewedBooks()).thenReturn(bookbuzz.getReviewedBooks().getBooks());
+
+        enterBookForReview("Karyas Life", "Maia", "4", "Great Book!");
+        clickOn(getReviewedButton());
+
+        ListView<String> reviewedBooksView = (ListView<String>) root.lookup("#reviewBooksView");
+        List<String> items = reviewedBooksView.getItems();
+
+        assertEquals("Title: Karyas Life, Author: Maia, Rating: 4, Comment: Great Book!", items.get(0));
+
+    }
+
+    @Test
+    public void testViewWishlist() {
+
+        BookBuzz bookbuzz = new BookBuzz();
+        Book book = new Book("Karyas Life", "Maia");
+        bookbuzz.addUnreadBook(book);
+
+        when(access.addUnreadBook(book)).thenReturn(true);
+        when(access.getWishList()).thenReturn(bookbuzz.getWishList().getBooks());
+
+        clickOn("#wishlistBookTab");
+
+        enterBookForWishlist("Karyas Life", "Maia");
+        clickOn(getWishlistButton());
+
+        ListView<String> wishlistBooksView = (ListView<String>) root.lookup("#wishlistView");
+        List<String> items = wishlistBooksView.getItems();
+
+        assertEquals("Title: Karyas Life, Author: Maia", items.get(0));
+
+    }
+
+}

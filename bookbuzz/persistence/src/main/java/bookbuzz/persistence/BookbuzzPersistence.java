@@ -39,7 +39,7 @@ public class BookbuzzPersistence {
         projectDir = projectDir.substring(0, projectDir.length() - 3);
         this.path = Paths.get(projectDir, "persistence", "src", "main", "resources", "bookbuzz", "persistence",
                 "Bookbuzz.json");
-        System.out.println(path);
+        // System.out.println(path);
     }
 
     /**
@@ -92,6 +92,12 @@ public class BookbuzzPersistence {
         // }
         try (Writer writer = new OutputStreamWriter(new FileOutputStream(path.toFile()), StandardCharsets.UTF_8)) {
             mapper.writeValue(writer, bookbuzz);
+
+            System.out.println("Bookbuzz saved :)");
+
+        } catch (Exception ex) {
+            System.out.println("Bookbuzz not saved :(");
+            throw ex;
         }
     }
 
