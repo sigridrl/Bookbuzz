@@ -40,6 +40,7 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
@@ -159,6 +160,14 @@
                 <configuration>
                     <!-- syntax: module-name/full-app-class-name -->
                     <mainClass>bookbuzz.ui/bookbuzz.ui.BookbuzzApp</mainClass>
+                    <!-- J-link -->
+                    <compress>2</compress>
+                    <noHeaderFiles>true</noHeaderFiles>
+                    <stripDebug>true</stripDebug>
+                    <noManPages>true</noManPages>
+                    <launcher>bookbuzz</launcher>
+                    <jlinkImageName>bookbuzz</jlinkImageName>
+                    <jlinkZipName>bookbuzz</jlinkZipName>
                 </configuration>
             </plugin>
 
@@ -176,6 +185,34 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.4.0</version>
+                <configuration>
+                    <name>BookBuzzApp</name>
+                    <appVersion>1.0.0</appVersion>
+                    <vendor>it1901</vendor>
+                    <destination>target/dist</destination>
+                    <module>bookbuzz.ui/bookbuzz.ui.BookbuzzApp</module>
+                    <runtimeImage>target/bookbuzz</runtimeImage>
+                    <javaOptions>
+                        <option>-Dfile.encoding=UTF-8</option>
+                    </javaOptions>
+                    <!-- linux options --> 
+                    <linuxShortcut>true</linuxShortcut>
+                    <linuxMenuGroup>BookBuzzApp</linuxMenuGroup>
+                    <!-- windows options --> 
+                    <winDirChooser>true</winDirChooser>
+                    <winShortcut>true</winShortcut>
+                    <winMenu>true</winMenu>
+                    <winMenuGroup>BookBuzzApp</winMenuGroup>
+                    <!-- mac icon -->
+                    <!-- <icon>src/main/resources/cookbook/ui/cookbookIcon.icns</icon> -->
+
+                </configuration>
             </plugin>
             
         </plugins>

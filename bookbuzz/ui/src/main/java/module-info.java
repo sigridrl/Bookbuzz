@@ -5,7 +5,6 @@ module bookbuzz.ui {
     requires transitive javafx.graphics;
     requires transitive bookbuzz.core;
     requires transitive bookbuzz.persistence;
-    requires org.mockito;
     requires java.net.http;
 
     exports bookbuzz.ui;

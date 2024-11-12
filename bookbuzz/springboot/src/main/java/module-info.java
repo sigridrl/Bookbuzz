@@ -9,7 +9,6 @@ module bookbuzz.springboot {
     requires spring.boot.autoconfigure;
     requires spring.beans;
     requires bookbuzz.persistence;
-    requires org.mockito;
     requires com.fasterxml.jackson.core;
     requires transitive com.fasterxml.jackson.databind;
 
