@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-// import java.util.List;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -19,9 +18,6 @@ import bookbuzz.ui.LocalAccess;
 @Service
 public class BookbuzzService {
 
-    // private List<String> greetings;
-    // private BookBuzz bookBuzz = new BookBuzz();
-    // private BookbuzzPersistence persistence;
     private LocalAccess access;
     private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
@@ -31,8 +27,7 @@ public class BookbuzzService {
      *
      * @param access The LocalAccess instance to use for persistence
      */
-    public BookbuzzService(LocalAccess access) {
-        this.access = access;
+    public BookbuzzService() {
 
         if (!Files.exists(FILE_PATH)) {
             try {
@@ -107,8 +102,6 @@ public class BookbuzzService {
      * 
      * @throws IOException
      */
-
-    // TODO: handle exception
     public BookBuzz loadBookbuzz() throws IOException {
         return access.loadBookbuzz();
     }

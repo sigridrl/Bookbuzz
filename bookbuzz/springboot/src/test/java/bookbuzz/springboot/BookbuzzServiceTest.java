@@ -7,12 +7,8 @@ import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.ui.LocalAccess;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -21,7 +17,6 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 
 import org.mockito.InjectMocks;
@@ -31,8 +26,7 @@ import org.mockito.MockitoAnnotations;
 
 class BookbuzzServiceTest {
 
-    private Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzTest.json");
-    private Path excistingPath = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
+    private static final Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
     @Mock
     private LocalAccess mockAccess;
@@ -47,62 +41,35 @@ class BookbuzzServiceTest {
         if (Files.exists(FILE_PATH)) {
             Files.delete(FILE_PATH);
         }
-        Files.createFile(FILE_PATH);
-    }
-
-    @AfterEach
-    void tearDown() throws IOException {
-        if (Files.exists(FILE_PATH)) {
-            Files.delete(FILE_PATH);
-        }
     }
 
     @Test
     void testInitializesBookbuzzWithExistingFile() throws IOException {
-        Path excistingPath = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
-        this.bookbuzzService = new BookbuzzService(mockAccess);
+        Files.createFile(FILE_PATH);
 
-        assertNotNull(bookbuzzService, "BookbuzzService ble ikke initialisert korrekt.");
-        assertTrue(Files.exists(excistingPath), "Filen skal eksistere");
+        this.bookbuzzService = new BookbuzzService();
 
+        assertNotNull(bookbuzzService, "BookbuzzService is not get initialized correctly.");
+        assertTrue(Files.exists(FILE_PATH),
+                "File should be initialized when BookbyzzService is.");
     }
 
     @Test
     void testInitializesBookbuzzWithNewFile() throws IOException {
-        Files.deleteIfExists(excistingPath);
+        if (Files.exists(FILE_PATH)) {
+            Files.delete(FILE_PATH);
+        }
 
         Mockito.when(mockAccess.getBookBuzz()).thenReturn(new BookBuzz());
         Mockito.when(mockAccess.loadBookbuzz()).thenReturn(new BookBuzz());
         Mockito.doNothing().when(mockAccess).saveBookbuzz();
 
-        this.bookbuzzService = new BookbuzzService(mockAccess);
+        this.bookbuzzService = new BookbuzzService();
 
-        assertNotNull(bookbuzzService, "BookbuzzService did not get initialize correctly.");
-
-        assertTrue(Files.exists(excistingPath), "the file should have been created in Service-class.");
+        assertNotNull(bookbuzzService, "BookbuzzService is not get initialized correctly.");
+        assertTrue(Files.exists(FILE_PATH),
+                "File should be initialized when BookbyzzService is, and dont exist already.");
     }
-
-    // @Test
-    // void testFileCreationFailure() throws IOException {
-    //     // Arrange: Set up the file path so that creating a file will fail
-    //     Path directory = Files.createTempDirectory("testDirectory");
-    //     directory.toFile().setWritable(false); // Remove write permissions to cause failure
-    //     Path restrictedFilePath = directory.resolve("bookbuzzServer.json");
-
-    //     try {
-    //         // Act & Assert
-    //         Exception exception = assertThrows(IOException.class, () -> {
-    //             new BookbuzzService(mockAccess); // This should attempt to create restrictedFilePath
-    //         });
-
-    //         assertNotNull(exception.getMessage());
-    //     } finally {
-    //         // Cleanup: Restore write permissions and delete the directory
-    //         directory.toFile().setWritable(true);
-    //         Files.deleteIfExists(restrictedFilePath);
-    //         Files.deleteIfExists(directory);
-    //     }
-    // }
 
     @Test
     void testGetBookbuzz() {

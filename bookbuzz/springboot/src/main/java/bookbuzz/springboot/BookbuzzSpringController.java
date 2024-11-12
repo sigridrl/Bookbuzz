@@ -1,13 +1,10 @@
 package bookbuzz.springboot;
 
 import java.io.IOException;
-import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-// import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,7 +15,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
-import bookbuzz.core.BookList;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 import bookbuzz.persistence.BookbuzzModule;
@@ -54,6 +50,12 @@ public class BookbuzzSpringController {
         }
     }
 
+    /**
+     * Get the current wishlist.
+     *
+     * @return ResponseEntity containing a JSON representation of the wishlist
+     *         and a status code.
+     */
     @GetMapping("/wish-list")
     public ResponseEntity<String> getWishList() {
         try {
@@ -66,6 +68,12 @@ public class BookbuzzSpringController {
         }
     }
 
+    /**
+     * Get the current list of reviewed books.
+     *
+     * @return ResponseEntity containing a JSON representation of reviewed books
+     *         and a status code.
+     */
     @GetMapping("/reviewed-books")
     public ResponseEntity<String> getReviewedBooks() {
         try {
@@ -77,7 +85,7 @@ public class BookbuzzSpringController {
             return ResponseEntity.badRequest().build();
         }
     }
-    
+
     /**
      * Add an unread book to the wishlist
      * 
@@ -99,6 +107,13 @@ public class BookbuzzSpringController {
         }
     }
 
+    /**
+     * Add a reviewed book to the list of reviewed books.
+     *
+     * @param bookString JSON representation of the book to be added.
+     * @return ResponseEntity containing a JSON representation of the boolean result
+     *         of the add operation and a status code.
+     */
     @PostMapping("/reviewed-books")
     public ResponseEntity<String> addReviewedBook(@RequestBody String bookString) {
         // service.addReviewedBook(book);
@@ -114,6 +129,11 @@ public class BookbuzzSpringController {
         }
     }
 
+    /**
+     * Save the current state of BookBuzz.
+     *
+     * @throws IOException if an error occurs while saving.
+     */
     @PutMapping("/bookbuzz")
     public void saveBookbuzz() throws IOException {
         service.saveBookbuzz();
