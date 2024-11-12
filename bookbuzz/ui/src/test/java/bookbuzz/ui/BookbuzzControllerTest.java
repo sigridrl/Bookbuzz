@@ -3,6 +3,7 @@ package bookbuzz.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -150,8 +151,11 @@ public class BookbuzzControllerTest extends ApplicationTest {
     @Test 
     public void testSaveToWishlist() throws Exception {
 
+        BookBuzz bookbuzz = new BookBuzz();
         Book book = new Book("Karyas Life", "Maia");
+        bookbuzz.addUnreadBook(book);
         when(access.addUnreadBook(book)).thenReturn(true);
+        when(access.getBookBuzz()).thenReturn(bookbuzz);
 
         clickOn("#wishlistBookTab");
         
@@ -183,33 +187,19 @@ public class BookbuzzControllerTest extends ApplicationTest {
         
         assertEquals("The book is already in the wishlist!", saveLabelW.getText());
 
+        bookbuzz.addReviewedBook(new Book("Karyas Life", "Maia", 4, "Great Book!"));
+
+        clickOn("#reviewedBookTab");
+        enterBookForReview("Karyas Life", "Maia", "4", "Great Book!");
+        clickOn(getReviewedButton());
+
+        clickOn("#wishlistBookTab");
+        enterBookForWishlist("Karyas Life", "Maia");
+        clickOn(getWishlistButton());
+
+        assertEquals("The book is already in reviewed books!", saveLabelW.getText());
+
     }
-
-    // @Test
-    // public void testReviewBookInWishList() {
-
-    //     Book unreadBook = new Book("Karyas Life", "Maia");
-    //     Book readBook = new Book("Karyas Life", "Maia", 4, "Great Book!");
-    //     when(access.addUnreadBook(unreadBook)).thenReturn(true);
-
-    //     clickOn("#wishlistBookTab");
-
-    //     enterBookForWishlist("Karyas Life", "Maia");
-    //     clickOn(getWishlistButton());
-
-    //     when(access.addReviewedBook(readBook)).thenReturn(true);
-
-    //     clickOn("#reviewedBookTab");
-    //     enterBookForReview("Karyas Life", "Maia", "4", "Great Book!");
-    //     clickOn(getReviewedButton());
-
-    //     clickOn("#wishlistBookTab");
-    //     enterBookForWishlist("Karyas Life", "Maia");
-    //     clickOn(getWishlistButton());
-
-    //     assertEquals("", readBook);
-
-    // }
 
     @Test
     public void testInvalidRating() throws Exception {
@@ -234,7 +224,9 @@ public class BookbuzzControllerTest extends ApplicationTest {
         bookbuzz.addReviewedBook(book1);
         bookbuzz.addReviewedBook(book2);
         bookbuzz.addUnreadBook(book3);
-
+        
+        when(access.getBookBuzz()).thenReturn(bookbuzz);
+        
         clickOn("#reviewedBookTab");
 
         enterBookForReview("Title1", "Author1", "1", "First reviewed book!");
@@ -251,7 +243,6 @@ public class BookbuzzControllerTest extends ApplicationTest {
         String author = "Author1";
         String title = "Title1";
 
-        when(access.getBookBuzz()).thenReturn(bookbuzz);
 
         clickOn("#titleFieldF").write(title);
         clickOn("#authorFieldF").write(author);

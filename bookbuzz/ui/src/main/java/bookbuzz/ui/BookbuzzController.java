@@ -181,7 +181,7 @@ public class BookbuzzController {
         if (!this.access.addUnreadBook(book)) {
             BookBuzz buzz = access.getBookBuzz();
             if (buzz.getReviewedBooks().getBooks().contains(book)) {
-                saveLabelW.setText("Book is already in reviewed books!");
+                saveLabelW.setText("The book is already in reviewed books!");
             } else {
                 saveLabelW.setText("The book is already in the wishlist!");
             }
