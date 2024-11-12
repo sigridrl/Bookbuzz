@@ -99,7 +99,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.2.3</version>
+            <version>3.3.0</version>
             <!-- <exclusions>
                 <exclusion>
                     <groupId>org.springframework.boot</groupId>
@@ -201,10 +201,10 @@
                     <javaOptions>
                         <option>-Dfile.encoding=UTF-8</option>
                     </javaOptions>
-                    <!-- linux options --> 
+                    <!-- linux options -->
                     <linuxShortcut>true</linuxShortcut>
                     <linuxMenuGroup>BookBuzzApp</linuxMenuGroup>
-                    <!-- windows options --> 
+                    <!-- windows options -->
                     <winDirChooser>true</winDirChooser>
                     <winShortcut>true</winShortcut>
                     <winMenu>true</winMenu>
