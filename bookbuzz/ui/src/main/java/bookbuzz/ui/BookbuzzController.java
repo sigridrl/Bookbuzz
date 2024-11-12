@@ -179,15 +179,15 @@ public class BookbuzzController {
         }
 
         if (!this.access.addUnreadBook(book)) {
-            saveLabelW.setText("The book is already in the wishlist!");
+            BookBuzz buzz = access.getBookBuzz();
+            if (buzz.getReviewedBooks().getBooks().contains(book)) {
+                saveLabelW.setText("Book is already in reviewed books!");
+            } else {
+                saveLabelW.setText("The book is already in the wishlist!");
+            }
             clearFieldsW();
             return;
         }
-        // catch (IllegalStateException e) {
-        //     saveLabelW.setText(e.getMessage());
-        //     clearFieldsW();
-        //     return;
-        // }
 
         saveLabelW.setText("The book is added to wishlist :)");
         viewReviewedBooks();
