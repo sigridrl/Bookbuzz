@@ -275,4 +275,8 @@ public class BookbuzzController {
 
     }
 
+    public BookbuzzAccess getBookbuzzAccess() {
+        return access;
+    }
+
 }
