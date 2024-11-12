@@ -33,7 +33,7 @@ public class RemoteAccess implements BookbuzzAccess {
      * Constructor for the RemoteAccess class
      */
     public RemoteAccess() {
-        try{
+        try {
             this.baseUri = new URI("http://localhost:8080/api/");
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
@@ -160,56 +160,6 @@ public class RemoteAccess implements BookbuzzAccess {
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
         } return false;
-    }
-
-    /**
-     * Find the books with the given title
-     * 
-     * @return a list of books with the given title
-     */
-    @Override
-    public List<Book> filterByTitle(String titleString) {
-        try {
-            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/title/" + titleString))
-                .header(ACCEPT, APPLICATION_JSON)
-                .GET()
-                .build();
-            HttpResponse<String> response = HttpClient.newBuilder()
-                .build()
-                .send(request, HttpResponse.BodyHandlers.ofString());
-            String responseString = response.body();
-            BookList books = mapper.readValue(responseString, BookList.class);
-            if (books == null) return new ArrayList<>();
-            return books.getBooks();
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-        } return null;
-    }
-
-    /**
-     * Find the books with the given author
-     * 
-     * @return a list of books with the given author
-     */
-    @Override
-    public List<Book> filterByAuthor(String author) {
-        try {
-            System.out.println("URI: " + baseUri.resolve("bookbuzz/author/" + author));
-            HttpRequest request = HttpRequest.newBuilder(baseUri.resolve("bookbuzz/author/" + author))
-                .header(ACCEPT, APPLICATION_JSON)
-                .GET()
-                .build();
-            HttpResponse<String> response = HttpClient.newBuilder()
-                .build()
-                .send(request, HttpResponse.BodyHandlers.ofString());
-            String responseString = response.body();
-            BookList books = mapper.readValue(responseString, BookList.class);
-            if (books == null) {
-                return new ArrayList<>();
-            } else return books.getBooks();
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-        } return null;
     }
 
 }
