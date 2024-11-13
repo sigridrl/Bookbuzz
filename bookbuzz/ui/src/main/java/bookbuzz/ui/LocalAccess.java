@@ -2,6 +2,7 @@ package bookbuzz.ui;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.file.Files;
 import java.util.List;
 
 
@@ -47,6 +48,14 @@ public class LocalAccess implements BookbuzzAccess {
 
         this.persistence = new BookbuzzPersistence();
         this.persistence.setPath(filePath);
+
+        if (!Files.exists(filePath)) {
+            try {
+                Files.createFile(filePath);
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
 
         try {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
