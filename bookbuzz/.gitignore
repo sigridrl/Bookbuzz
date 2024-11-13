@@ -1,5 +1,2 @@
-/ui/target*
-/core/target*
-/persistence/target*
-/target
+*/target*
 *.DS_Store*

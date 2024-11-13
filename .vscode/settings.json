@@ -3,5 +3,6 @@
     "java.debug.settings.onBuildFailureProceed": true,
     "cSpell.words": [
         "bookbuzz"
-    ]
+    ],
+    "java.compile.nullAnalysis.mode": "disabled"
 }
