@@ -5,3 +5,6 @@
 
 ## Package diagram
 ![alt text](resources/packageDiagram.png)
+
+## Sequence diagram
+![alt text](resources/sequenceDiagram.png)
