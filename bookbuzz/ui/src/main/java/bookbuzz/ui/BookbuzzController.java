@@ -123,7 +123,7 @@ public class BookbuzzController {
      */
     public void initialize() {
 
-        this.access = new RemoteAccess();    // skal være remote når ting funker
+        this.access = new RemoteAccess(); // skal være remote når ting funker
 
         viewReviewedBooks();
         viewWishList();
@@ -227,7 +227,7 @@ public class BookbuzzController {
     }
 
     public void viewReviewedBooks() {
-        
+
         reviewBooksView.getItems().clear();
         List<Book> rBooks = this.access.getReviewedBooks();
 
@@ -275,8 +275,8 @@ public class BookbuzzController {
 
     }
 
-    public BookbuzzAccess getBookbuzzAccess() {
-        return access;
+    public RemoteAccess getBookbuzzAccess() {
+        return this.access;
     }
 
 }
