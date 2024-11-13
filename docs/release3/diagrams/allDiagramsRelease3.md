@@ -2,3 +2,6 @@
 
 ## Structure diagram
 ![alt text](resources/structureDiagram3.png)
+
+## Package diagram
+![alt text](resources/packageDiagram.png)
