@@ -9,6 +9,6 @@ module bookbuzz.ui {
 
     exports bookbuzz.ui;
 
-    opens bookbuzz.ui to javafx.graphics, javafx.fxml, org.testfx, org.mockito, bookbuzz.springboot;
+    opens bookbuzz.ui to javafx.graphics, javafx.fxml;
 
 }

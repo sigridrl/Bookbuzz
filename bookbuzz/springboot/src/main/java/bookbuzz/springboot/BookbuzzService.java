@@ -28,7 +28,7 @@ public class BookbuzzService {
      * @param access The LocalAccess instance to use for persistence
      */
     public BookbuzzService() {
-        this.access = new LocalAccess();
+        this.access = new LocalAccess(FILE_PATH);
         
         if (!Files.exists(FILE_PATH)) {
             try {
