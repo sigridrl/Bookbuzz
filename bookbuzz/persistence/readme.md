@@ -52,6 +52,11 @@ The Persistence module uses Jackson, a Java library, to handle JSON serializatio
 * [BookDeserializerTest](src/test/java/bookbuzz/persistence/BookDeserializerTest.java) - Tests the `BookDeserializer` class.
 
 ---
+### _**Class Diagram**_:
+
+![Class Diagram for Persistence Module](/docs/release3/diagrams/resources/classDiagramPersistence.png)
+
+---
 
 ## Testing the Persistence Module
 The Persistence module includes comprehensive tests to validate data integrity and JSON structure during serialization and deserialization. Unit tests ensure that `BookBuzz` data is correctly stored and retrieved in JSON format, retaining its structure and values. Mockito is used to mock certain objects and dependencies, particularly in tests like `BookbuzzSerializerTest`, where mock objects help validate interactions and behavior without needing actual data files. These tests also confirm that exceptions are properly thrown for missing or invalid files, enhancing the robustness and reliability of data persistence in the Bookbuzz application.
@@ -73,5 +78,5 @@ The module has a pom.xml file that manages dependencies and plugins necessary fo
 * __Checkstyle__ - For maintaining code consistency.
 
 ---
-[< Return to _BookBuzz Project_](/bookbuzz/readme.md)
+[< Return to _BookBuzz Project_](/bookbuzz/readme.md#persistence)
 

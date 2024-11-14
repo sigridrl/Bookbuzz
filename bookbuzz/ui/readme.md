@@ -48,6 +48,7 @@ The UI module’s tests focus on verifying that primary components load correctl
 ---
 ### _**Class diagram**_:
 
+![Class Diagram for UI Module](/docs/release3/diagrams/resources/classDiagramUI.png)
 ---
 ## Important Dependencies
 * __Core__  Provides `Book`, `BookList`, and `BookBuzz` data structures required by the UI.
@@ -65,4 +66,4 @@ This module has its own pom.xml file to manage dependencies and plugins necessar
 * __Checkstyle__ - For maintaining code consistency.
 
 ---
-[< Return to _BookBuzz Project_](/bookbuzz/readme.md)
+[< Return to _BookBuzz Project_](/bookbuzz/readme.md#ui)
