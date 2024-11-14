@@ -1,22 +1,9 @@
 @startuml classDiagram
 
+
 title Diagram of Interacting Classes for Main Scene
 
 package core {
-    class BookBuzz {
-        -WishList wishList
-        -ReviewedBooks reviewedBooks
-
-        +BookBuzz()
-        +ReviewedBooks getReviewedBooks()
-        +WishList getWishList()
-        +List<Book> getAllBooks()
-        +List<Book> filterByAuthor(String author)
-        +List<Book> filterByTitle(String title)
-        +boolean addUnreadBook(Book book)
-        +boolean addReviewedBook(Book book)
-    }
-
     class BookList {
         #List<Book> bookList
 
@@ -36,6 +23,20 @@ package core {
 
     class ReviewedBooks {
         // Additional methods specific to ReviewedBooks (if any)
+    }
+
+    class BookBuzz {
+        -WishList wishList
+        -ReviewedBooks reviewedBooks
+
+        +BookBuzz()
+        +ReviewedBooks getReviewedBooks()
+        +WishList getWishList()
+        +List<Book> getAllBooks()
+        +List<Book> filterByAuthor(String author)
+        +List<Book> filterByTitle(String title)
+        +boolean addUnreadBook(Book book)
+        +boolean addReviewedBook(Book book)
     }
 
     class Book {
@@ -63,14 +64,15 @@ package core {
         +int hashCode()
     }
 
-    BookBuzz "1 " --> "1 " WishList : "Contains"
-    BookBuzz "   1" --> "1 " ReviewedBooks : "Contains"
-    WishList "1  " --> "*" Book : "Contains"
-    ReviewedBooks "1" --> "*" Book : "Contains"
+    BookBuzz "1    " --> "1 " WishList : " Contains"
+    BookBuzz " 1 " --> "1 " ReviewedBooks : "Contains"
+    WishList "1  " --> "*   " Book : "  Contains"
+    ReviewedBooks "1 " --> "*" Book : " Contains"
 
     WishList -up-|> BookList
     ReviewedBooks -up-|> BookList
 }
+
 
 package ui {
     interface BookbuzzAccess {
@@ -135,10 +137,8 @@ package ui {
         +void wishlistAction()
         +void findAction()
     }
-
-    BookBuzz ---> BookbuzzController 
-    Book -right-> BookbuzzController
-    BookbuzzController --> BookbuzzAccess 
+ 
+    BookbuzzController -right-> BookbuzzAccess 
 }
 
 package persistence {
@@ -151,7 +151,8 @@ package persistence {
         +void saveBookbuzz(BookBuzz bookbuzz)
     }
 
-    BookbuzzPersistence "1 " --> LocalAccess 
+    LocalAccess "1 " -up-> BookbuzzPersistence
+    LocalAccess -left-> BookBuzz 
 }
 
 @enduml
