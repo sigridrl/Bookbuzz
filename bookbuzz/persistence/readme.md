@@ -19,7 +19,7 @@ The Persistence module uses Jackson, a Java library, to handle JSON serializatio
 ### _**Classes**_
 * [BookbuzzPersistence](src/main/java/bookbuzz/persistence/BookbuzzPersistence.java) -  Main class for managing data persistence. Reads and writes `BookBuzz` data to JSON files.
 
-* [BookbuzzModule](src/main/java/bookbuzz/persistence/BookbuzzModule.java) - This class serves as the main handler for data persistence in the `Bookbuzz` project. It manages reading and writing `BookBuzz` data to JSON files, enabling seamless data storage and retrieval. 
+* [BookbuzzModule](src/main/java/bookbuzz/persistence/BookbuzzModule.java) - Main handler for data persistence in the `Bookbuzz` project. It manages reading and writing `BookBuzz` data to JSON files, enabling seamless data storage and retrieval. 
 
 #### _Serializers and Deserializers_
 * [BookbuzzSerializer](src/main/java/bookbuzz/persistence/BookbuzzSerializer.java) - Serializes a `BookBuzz` object to JSON format, including `ReviewedBooks` and `WishList`.
