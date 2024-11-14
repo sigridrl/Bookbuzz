@@ -307,9 +307,5 @@ public class BookbuzzController {
         }
 
     }
-
-    public RemoteAccess getBookbuzzAccess() {
-        return this.access;
-    }
-
+    
 }
