@@ -36,5 +36,19 @@ public interface BookbuzzAccess {
      * @param book the new book
      */
     public Boolean addReviewedBook(Book book);
+
+    /**
+     * Filters the books by title
+     * @param title the title to filter by
+     * @return a list of books with the given title
+     */
+    public List<Book> filterByTitle(String title);
+
+    /**
+     * Filters the books by author
+     * @param author the author to filter by
+     * @return a list of books with the given author
+     */
+    public List<Book> filterByAuthor(String author);
     
 }

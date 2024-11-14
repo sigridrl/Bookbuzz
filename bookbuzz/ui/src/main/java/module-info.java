@@ -5,11 +5,10 @@ module bookbuzz.ui {
     requires transitive javafx.graphics;
     requires transitive bookbuzz.core;
     requires transitive bookbuzz.persistence;
-    requires org.mockito;
     requires java.net.http;
 
     exports bookbuzz.ui;
 
-    opens bookbuzz.ui to javafx.graphics, javafx.fxml, org.testfx, org.mockito, bookbuzz.springboot;
+    opens bookbuzz.ui to javafx.graphics, javafx.fxml;
 
 }

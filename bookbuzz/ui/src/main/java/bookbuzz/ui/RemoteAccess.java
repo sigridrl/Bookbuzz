@@ -161,4 +161,26 @@ public class RemoteAccess implements BookbuzzAccess {
         } return false;
     }
 
+    /**
+     * Find the books with the given title
+     * 
+     * @param title the title to find
+     * @return a list of books with the given title
+     */
+    public List<Book> filterByTitle(String title) {
+        BookBuzz bookbuzz = getBookBuzz();
+        return bookbuzz.filterByTitle(title);
+    }
+
+    /**
+     * Find the books with the given author
+     * 
+     * @param author the author to find
+     * @return a list of books with the given author
+     */
+    public List<Book> filterByAuthor(String author) {
+        BookBuzz bookbuzz = getBookBuzz();
+        return bookbuzz.filterByAuthor(author);
+    }
+
 }

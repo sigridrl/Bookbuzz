@@ -40,12 +40,11 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>5.5.0</version>
-            <scope>test</scope>
         </dependency>
 
         <!-- junit testing with jupiter -->
@@ -86,29 +85,17 @@
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
-            <version>2.17.0</version>
         </dependency>
         <!-- https://central.sonatype.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.17.0</version>
         </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.2.3</version>
-            <!-- <exclusions>
-                <exclusion>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-starter-tomcat</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-starter-logging</artifactId>
-                </exclusion>
-            </exclusions> -->
+            <version>3.3.0</version>
         </dependency>
 
         <!-- WireMock -->
@@ -159,6 +146,14 @@
                 <configuration>
                     <!-- syntax: module-name/full-app-class-name -->
                     <mainClass>bookbuzz.ui/bookbuzz.ui.BookbuzzApp</mainClass>
+                    <!-- J-link -->
+                    <compress>2</compress>
+                    <noHeaderFiles>true</noHeaderFiles>
+                    <stripDebug>true</stripDebug>
+                    <noManPages>true</noManPages>
+                    <launcher>bookbuzz</launcher>
+                    <jlinkImageName>bookbuzz</jlinkImageName>
+                    <jlinkZipName>bookbuzz</jlinkZipName>
                 </configuration>
             </plugin>
 
@@ -177,7 +172,33 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
             </plugin>
-            
+
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.6.0</version>
+                <configuration>
+                    <name>BookBuzzApp</name>
+                    <appVersion>1.0.0</appVersion>
+                    <vendor>gr2432</vendor>
+                    <destination>target/dist</destination>
+                    <module>bookbuzz.ui/bookbuzz.ui.BookbuzzApp</module>
+                    <runtimeImage>target/bookbuzz</runtimeImage>
+                    <javaOptions>
+                        <option>-Dfile.encoding=UTF-8</option>
+                    </javaOptions>
+                    <!-- linux options -->
+                    <linuxShortcut>true</linuxShortcut>
+                    <linuxMenuGroup>BookBuzzApp</linuxMenuGroup>
+                    <!-- windows options -->
+                    <winDirChooser>true</winDirChooser>
+                    <winShortcut>true</winShortcut>
+                    <winMenu>true</winMenu>
+                    <winMenuGroup>BookBuzzApp</winMenuGroup>
+                    <!-- mac icon -->
+                    <!-- <icon>src/main/resources/cookbook/ui/cookbookIcon.icns</icon> -->
+                </configuration>
+            </plugin>            
         </plugins>
 
         <resources>
@@ -185,5 +206,24 @@
                 <directory>src/main/resources</directory>
             </resource>
         </resources>
+
     </build>
+
+    <profiles>
+        <profile>
+            <id>remote</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openjfx</groupId>
+                        <artifactId>javafx-maven-plugin</artifactId>
+                        <version>0.0.8</version>
+                        <configuration>
+                            <mainClass>bookbuzz.ui/bookbuzz.ui.BookbuzzRemoteApp</mainClass>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

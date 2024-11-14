@@ -1,7 +1,6 @@
 package bookbuzz.springboot;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -23,20 +22,11 @@ public class BookbuzzService {
 
     /**
      * Initializes the BookBuzz service with a provided LocalAccess instance.
-     * If the file does not exist, it will be created.
      *
      * @param access The LocalAccess instance to use for persistence
      */
     public BookbuzzService() {
-        this.access = new LocalAccess();
-        
-        if (!Files.exists(FILE_PATH)) {
-            try {
-                Files.createFile(FILE_PATH);
-            } catch (Exception ex) {
-                System.out.println(ex.getMessage());
-            }
-        }
+        this.access = new LocalAccess(FILE_PATH);
     }
 
     /**
