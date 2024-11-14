@@ -1,16 +1,12 @@
 package bookbuzz.ui;
 
+import bookbuzz.core.Book;
+import bookbuzz.core.BookBuzz;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-// import java.nio.file.Paths;
-import java.util.List;
 import java.util.ArrayList;
-
-import bookbuzz.core.Book;
-import bookbuzz.core.BookBuzz;
-// import bookbuzz.core.BookBuzz;
-// import bookbuzz.persistence.BookbuzzPersistence;
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -25,8 +21,6 @@ import javafx.scene.control.TextField;
 public class BookbuzzController {
 
     private BookbuzzAccess access;
-    // private BookBuzz bookbuzz;
-    // private BookbuzzPersistence persistence;
 
     /**
      * The field where the user can write the title of the book on the
@@ -120,7 +114,7 @@ public class BookbuzzController {
     @FXML
     private ListView<String> foundBooksView;
 
-    private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
+    private static final Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
     /**
      * Initializes the controller.
@@ -135,14 +129,18 @@ public class BookbuzzController {
     }
 
     /**
-     * Set the access to the Bookbuzz application
+     * Set the access to the Bookbuzz application.
+     *
      * @param access the access to the Bookbuzz application
      */
     public void setAccess(BookbuzzAccess access) {
         this.access = access;
     }
 
-    public void reviewBookAction() throws IOException {
+    /**
+     * When clicking the add book button on the reviewed book page.
+     */
+    public void reviewBookAction() {
         String title = titleFieldR.getText();
         String author = authorFieldR.getText();
         String ratingText = ratingFieldR.getText();
@@ -176,6 +174,9 @@ public class BookbuzzController {
 
     }
 
+    /**
+     * When clicking the add book button on the wishlist-page.
+     */
     public void wishlistAction() throws IOException {
         String title = titleFieldW.getText();
         String author = authorFieldW.getText();
@@ -208,6 +209,9 @@ public class BookbuzzController {
 
     }
 
+    /**
+     * When clicking the find book button on the find book page.
+     */
     public void findAction() {
         String title = titleFieldF.getText();
         String author = authorFieldF.getText();
@@ -226,6 +230,9 @@ public class BookbuzzController {
         viewFoundBooks(filteredBooks);
     }
 
+    /**
+     * Clear all text-fields on the reviewed books page.
+     */
     public void clearFieldsR() {
         titleFieldR.clear();
         authorFieldR.clear();
@@ -233,20 +240,26 @@ public class BookbuzzController {
         commentArea.clear();
     }
 
+    /**
+     * Clears all fields on the wishlist page.
+     */
     public void clearFieldsW() {
         titleFieldW.clear();
         authorFieldW.clear();
     }
 
+    /**
+     * Make all reviewed books visible on the reviewed books page.
+     */
     public void viewReviewedBooks() {
         
         reviewBooksView.getItems().clear();
-        List<Book> rBooks = this.access.getReviewedBooks();
+        List<Book> reviewedBooks = this.access.getReviewedBooks();
 
-        if (rBooks == null || rBooks.isEmpty()) {
+        if (reviewedBooks == null || reviewedBooks.isEmpty()) {
             reviewBooksView.getItems().add("No books is reviewed!");
         } else {
-            for (Book b : rBooks) {
+            for (Book b : reviewedBooks) {
                 String bookLabel = "Title: " + b.getTitle() + ", Author: " + b.getAuthor() + ", Rating: "
                         + b.getRating() + ", Comment: " + b.getComment();
                 reviewBooksView.getItems().addAll(bookLabel);
@@ -256,14 +269,17 @@ public class BookbuzzController {
 
     }
 
+    /**
+     * Make all the books in wishlist visible on the wishlist page.
+     */
     public void viewWishList() {
         wishlistView.getItems().clear();
-        List<Book> wBooks = this.access.getWishList();
+        List<Book> wishlistBooks = this.access.getWishList();
 
-        if (wBooks == null || wBooks.isEmpty()) {
+        if (wishlistBooks == null || wishlistBooks.isEmpty()) {
             wishlistView.getItems().add("No books in wish list!");
         } else {
-            for (Book b : wBooks) {
+            for (Book b : wishlistBooks) {
                 String bookLabel = "Title: " + b.getTitle() + ", Author: " + b.getAuthor();
                 wishlistView.getItems().addAll(bookLabel);
             }
@@ -272,13 +288,18 @@ public class BookbuzzController {
 
     }
 
-    public void viewFoundBooks(List<Book> fBooks) {
+    /**
+     * Make all found books visible on the find book page.
+     *
+     * @param foundBooks the found books
+     */
+    public void viewFoundBooks(List<Book> foundBooks) {
         foundBooksView.getItems().clear();
 
-        if (fBooks == null || fBooks.isEmpty()) {
+        if (foundBooks == null || foundBooks.isEmpty()) {
             foundBooksView.getItems().add("No books found!");
         } else {
-            for (Book b : fBooks) {
+            for (Book b : foundBooks) {
                 String bookLabel = "Title: " + b.getTitle() + ", Author: " + b.getAuthor();
                 foundBooksView.getItems().addAll(bookLabel);
             }
