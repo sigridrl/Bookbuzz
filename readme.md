@@ -1,6 +1,5 @@
-# BookBuzz-project
-
-This is a personal bookreview-app for organization and storage of books. [For more information checkout README](./bookbuzz/readme.md)
+# GR2432 - IT901 - BookBuzz
+This is group 32's IT1901 project. This is a personal bookreview-app for organization and storage of books. For more information about the BookBuzz project check out [this readme](./bookbuzz/readme.md)
 
 [open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2432/gr2432?new)
 
@@ -60,53 +59,3 @@ The use of AI in this project is restricted to simple assistment in regards to m
 * **Checkstyle 10.18.0**: Used to check the code for style errors.
 * **Jackson 2.17.0**: Used to parse and serialize JSON data.
 
-## Directory Structure
-
-The project´s directory structure is organized as follows:
-
-* bookbuzz
-  * core
-    * src
-      * main
-        * java
-          * bookbuzz
-            * core
-              * The main codebase for the project is located here, example: Book, bookManager etc.
-      * test
-        * java
-          * bookbuzz
-            * core
-              * The tests for the core package are located here
-  * ui
-    * src
-      * main
-        * java
-          * bookbuzz
-            * ui
-              * The code for user interface is located here. The BookbuzzApp.java is the entry for the application, and is located here
-              * The controller is also located here
-        * resources
-          * bookbuzz
-            * ui
-              * The fxml-files are located here, which define the user interface.
-      * test
-        * java
-          * bookbuzz
-            * ui
-              * The test for the bookbuzzApp is located here
-  * persistence
-    * src
-      * main
-        * java
-          * bookbuzz
-            * persistence
-              * Here are the necessary classes for handling files, both filereading and writing. The files are saved in JSON so the serializers and deserializers are located here.
-        * resources
-          * bookbuzz
-            * persistence
-              * Contains the configuration for logging in JSON
-      * test
-        * java
-          * bookbuzz
-            * persistence
-              * The tests for persistence are all located heres
