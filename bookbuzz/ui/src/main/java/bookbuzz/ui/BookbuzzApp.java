@@ -1,7 +1,6 @@
 package bookbuzz.ui;
 
 import java.io.IOException;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,10 +14,10 @@ public class BookbuzzApp extends Application {
 
     /**
      * Starts the application.
-     * 
+     *
      * @param stage the primary stage for this application, onto which the
      *              application scene can be set.
-     * @throws IOException
+     * @throws IOException throws IOException
      */
     public void start(Stage stage) throws IOException {
         System.out.println(getClass().getResource("/bookbuzz/ui/Bookbuzz.fxml"));
@@ -28,6 +27,9 @@ public class BookbuzzApp extends Application {
         stage.show();
     }
 
+    /**
+     * Main method of the project.
+     */
     public static void main(String[] args) {
         launch(BookbuzzApp.class, args);
     }

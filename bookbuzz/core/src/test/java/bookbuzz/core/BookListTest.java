@@ -1,5 +1,6 @@
 package bookbuzz.core;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
@@ -14,6 +15,15 @@ public class BookListTest {
 
         Assertions.assertTrue(bookList1.getBooks().isEmpty());
 
+        List<Book> books = new ArrayList<>();
+        Book book1 = new Book("Pride and Predjudice", "Jane Austen");
+        Book book2 = new Book("Sense and Sensibility", "Jane Austen");
+        books.add(book1);
+        books.add(book2);
+        
+        BookList bookList2 = new BookList(books);
+        Assertions.assertEquals(books, bookList2.getBooks());
+        
     }
 
     @Test

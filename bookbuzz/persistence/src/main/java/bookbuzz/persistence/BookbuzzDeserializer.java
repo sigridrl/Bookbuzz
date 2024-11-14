@@ -1,7 +1,8 @@
 package bookbuzz.persistence;
 
-import java.io.IOException;
-
+import bookbuzz.core.BookBuzz;
+import bookbuzz.core.ReviewedBooks;
+import bookbuzz.core.WishList;
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.TreeNode;
@@ -9,10 +10,7 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-
-import bookbuzz.core.BookBuzz;
-import bookbuzz.core.ReviewedBooks;
-import bookbuzz.core.WishList;
+import java.io.IOException;
 
 /**
  * Deserializer for BookBuzz objects.
@@ -23,12 +21,12 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
 
     /**
      * Deserialize a BookBuzz object from a JsonParser.
-     * 
+     *
      * @param parser the JsonParser to deserialize
-     * @param ctxt   the DeserializationContext
+     * @param ctxt the DeserializationContext
      * @return the BookBuzz object
-     * @throws IOException
-     * @throws JacksonException
+     * @throws IOException throws IOException
+     * @throws JacksonException throws JacksonException
      */
     @Override
     public BookBuzz deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
@@ -38,7 +36,7 @@ public class BookbuzzDeserializer extends JsonDeserializer<BookBuzz> {
 
     /**
      * Deserialize a BookBuzz object from a JsonNode.
-     * 
+     *
      * @param jsonNode the JsonNode to deserialize
      * @return null if the jsonNode is not a valid BookBuzz object, otherwise a
      *         BookBuzz object.
