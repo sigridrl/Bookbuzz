@@ -19,3 +19,11 @@
 ## Core class diagram 
 
 ![alt text](resources/classDiagramCore.png)
+
+## Persistence class diagram 
+
+![alt text](resources/classDiagramPersistence.png)
+
+## Spring Boot class diagram 
+
+![alt text](resources/classDiagramSpringBoot.png)

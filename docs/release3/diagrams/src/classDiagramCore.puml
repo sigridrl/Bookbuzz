@@ -4,6 +4,7 @@ title Diagram of Interacting Classes in Core
 
 
 package core {
+
     class BookBuzz {
         -WishList wishList
         -ReviewedBooks reviewedBooks
