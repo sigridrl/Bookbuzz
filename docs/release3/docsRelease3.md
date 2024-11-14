@@ -82,4 +82,4 @@ Here is our package diagram for release 3:
 Legg all informasjon her eller lag en egen README.md fil som vi linker til her.
 
 ---
-[< Return to gr2432](../../readme.md)
+[< Return to gr2432](../../readme.md#release-documentation)
