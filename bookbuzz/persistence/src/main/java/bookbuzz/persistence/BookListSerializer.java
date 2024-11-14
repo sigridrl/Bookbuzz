@@ -1,33 +1,32 @@
 package bookbuzz.persistence;
 
-import java.io.IOException;
-
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-
 import bookbuzz.core.Book;
 import bookbuzz.core.BookList;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import java.io.IOException;
 
 /**
  * Serializes a BookList object to JSON.
  * In the format:
  * {
- * name: ...
- * reviewedBooks: ...
- * wishList: ...
+ *  name: ...
+ *  reviewedBooks: ...
+ *  wishList: ...
  * }
  */
 public class BookListSerializer extends JsonSerializer<BookList> {
 
     /**
      * Serializes a BookList object to JSON.
+     *
      * @param list the BookList to serialize
      * @param jsonGen the JsonGenerator to write to
      * @param serializerProv the SerializerProvider
-     * @throws IOException
+     * @throws IOException throws IOException
      */
     @Override
     public void serialize(BookList list, JsonGenerator jsonGen, SerializerProvider serializerProv) throws IOException {

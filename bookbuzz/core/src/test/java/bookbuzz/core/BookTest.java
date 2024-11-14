@@ -9,6 +9,22 @@ import org.junit.jupiter.api.Test;
 public class BookTest {
 
     @Test
+    public void testBook() {
+        Book emptyBook = new Book();
+        Assertions.assertTrue((emptyBook.getTitle() == null) && (emptyBook.getAuthor() == null) && (emptyBook.getRating() == 0) && (emptyBook.getComment() == null));
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> emptyBook.setTitle(""));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> emptyBook.setAuthor(""));
+
+        emptyBook.setTitle("Karyas Life");
+        emptyBook.setAuthor("Maia");
+
+        Assertions.assertEquals("Karyas Life", emptyBook.getTitle());
+        Assertions.assertEquals("Maia", emptyBook.getAuthor());
+        
+    }
+
+    @Test
     public void testUnreadBook() {
 
         Assertions.assertThrows(IllegalArgumentException.class, () -> new Book("", "Edith Wharton"));
