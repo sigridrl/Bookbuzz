@@ -18,6 +18,29 @@ The app should be able to remember and store the user’s data.
 
 ![alt text](endProduct2.png)
 
+---
+## Project Architecture
+
+The project has four modules; `core`, `ui`, `persistence` and `springboot`. 
+
+### _Core_
+The core module is responsible for the internal representation of the cookbook and recipe objects.
+Read about the core module [here](core/readme.md)
+
+### _UI_
+The ui module is responsible for the user interface, it is able to fetch cookboos from local files and Rest API's.
+Read about the ui module [here](ui/readme.md)
+
+### _Persistence_
+The persistence module is responsible for reading and writing the cookbook to a local json file.
+Read about the persistence module [here](persistence/readme.md)
+
+### _Springboot_
+The springboot module is responsible for the REST API.
+Read about the springboot module [here](springboot/readme.md)
+
+---
+
 # Userhistory
 
 ## Overview of read books (us-1)
