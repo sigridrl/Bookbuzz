@@ -15,3 +15,7 @@
 ## Class diagram
 
 ![alt text](resources/classDiagram.png)
+
+## Core class diagram 
+
+![alt text](resources/classDiagramCore.png)
