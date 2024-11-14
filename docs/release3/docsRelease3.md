@@ -4,6 +4,9 @@
 ## Workflow
 
 For release 3:
+### Commits
+### Clear team practices
+To further enhance the projects logevity, we have implementet strong practices when it comes to issues and commit messages. Using meaningful commit messages makes it easier for anyone in the team to work on the project by tracing changes, understand code and identify improvements over time. This helps maintain a sustainable development process where updates are efficiently tracked and coordinated. 
 
 ## Code quality
 
@@ -46,10 +49,15 @@ Here is a diagram of our project structure for release 3:
 ## Release 3: user interface
 
 Here is our user interface for release 3:
+![alt text](uiRelease3Review.png)
+![alt text](uiRelease3Wishlist.png)
+![alt text](uiRelease3Find.png)
+
 
 ## Release 3: package diagram
 
 Here is our package diagram for release 3:
+
 
 ## Release 3: Class diagrams
 

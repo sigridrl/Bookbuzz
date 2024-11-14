@@ -1,0 +1,157 @@
+@startuml classDiagram
+
+title Diagram of Interacting Classes for Main Scene
+
+package core {
+    class BookBuzz {
+        -WishList wishList
+        -ReviewedBooks reviewedBooks
+
+        +BookBuzz()
+        +ReviewedBooks getReviewedBooks()
+        +WishList getWishList()
+        +List<Book> getAllBooks()
+        +List<Book> filterByAuthor(String author)
+        +List<Book> filterByTitle(String title)
+        +boolean addUnreadBook(Book book)
+        +boolean addReviewedBook(Book book)
+    }
+
+    class BookList {
+        #List<Book> bookList
+
+        +BookList()
+        +BookList(List<Book> books)
+        +boolean addBook(Book book)
+        +Book getBook(int n)
+        +Book getBook(String title)
+        +List<Book> getBooks()
+        +List<Book> filterByAuthor(String author)
+        +List<Book> filterByTitle(String title)
+    }
+
+    class WishList {
+        +boolean reviewBook(Book book)
+    }
+
+    class ReviewedBooks {
+        // Additional methods specific to ReviewedBooks (if any)
+    }
+
+    class Book {
+        -String title
+        -String author
+        -int rating
+        -String comment
+
+        +Book(String title, String author)
+        +Book(String title, String author, int rating, String comment)
+        +Book()
+        +boolean validateTitle(String title)
+        +boolean validateAuthor(String author)
+        +boolean validateRating(int rating)
+        +boolean validateComment(String comment)
+        +String getTitle()
+        +String getAuthor()
+        +int getRating()
+        +String getComment()
+        +void setTitle(String title)
+        +void setAuthor(String author)
+        +void setRating(int rating)
+        +void setComment(String comment)
+        +boolean equals(Object obj)
+        +int hashCode()
+    }
+
+    BookBuzz "1 " --> "1 " WishList : "Contains"
+    BookBuzz "   1" --> "1 " ReviewedBooks : "Contains"
+    WishList "1  " --> "*" Book : "Contains"
+    ReviewedBooks "1" --> "*" Book : "Contains"
+
+    WishList -up-|> BookList
+    ReviewedBooks -up-|> BookList
+}
+
+package ui {
+    interface BookbuzzAccess {
+        +BookBuzz getBookBuzz()
+        +List<Book> getWishList()
+        +List<Book> getReviewedBooks()
+        +Boolean addUnreadBook(Book book)
+        +Boolean addReviewedBook(Book book)
+    }
+
+    class LocalAccess {
+        -BookBuzz bookbuzz
+        -BookbuzzPersistence persistence
+
+        +LocalAccess()
+        +LocalAccess(Path filePath)
+        +void setBookbuzz(BookBuzz bookbuzz)
+        +BookBuzz getBookBuzz()
+        +List<Book> getWishList()
+        +List<Book> getReviewedBooks()
+        +Boolean addUnreadBook(Book book)
+        +Boolean addReviewedBook(Book book)
+        +void saveBookbuzz()
+    }
+
+    class RemoteAccess {
+        -URI baseUri
+        -ObjectMapper mapper
+
+        +RemoteAccess()
+        +BookBuzz getBookBuzz()
+        +List<Book> getWishList()
+        +List<Book> getReviewedBooks()
+        +Boolean addUnreadBook(Book book)
+        +Boolean addReviewedBook(Book book)
+    }
+
+    LocalAccess ..|> BookbuzzAccess
+    RemoteAccess ..|> BookbuzzAccess
+
+    class BookbuzzController {
+        -BookbuzzAccess access
+        -TextField titleFieldR
+        -TextField authorFieldR
+        -TextArea commentArea
+        -TextField ratingFieldR
+        -Button reviewedButton
+        -Label saveLabelR
+        -ListView<String> reviewBooksView
+        -TextField titleFieldW
+        -TextField authorFieldW
+        -Button wishlistButton
+        -Label saveLabelW
+        -ListView<String> wishlistView
+        -TextField authorFieldF
+        -Button findButton
+        -TextField titleFieldF
+        -ListView<String> foundBooksView
+
+        +void initialize()
+        +void reviewBookAction()
+        +void wishlistAction()
+        +void findAction()
+    }
+
+    BookBuzz ---> BookbuzzController 
+    Book -right-> BookbuzzController
+    BookbuzzController --> BookbuzzAccess 
+}
+
+package persistence {
+    class BookbuzzPersistence {
+        -ObjectMapper mapper
+        -Path path
+
+        +BookbuzzPersistence()
+        +BookBuzz loadBookbuzz()
+        +void saveBookbuzz(BookBuzz bookbuzz)
+    }
+
+    BookbuzzPersistence "1 " --> LocalAccess 
+}
+
+@enduml

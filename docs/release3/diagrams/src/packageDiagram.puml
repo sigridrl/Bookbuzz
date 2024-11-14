@@ -1,0 +1,41 @@
+
+@startuml bookbuzz
+
+title "Bookbuzz package diagram"
+
+component core #LightBlue{
+folder "bookbuzz.core" #LightCyan
+}
+
+component persistence #LightBlue {
+folder "bookbuzz.persistence" #LightCyan
+
+}
+ 
+component ui #LightBlue {
+folder "bookbuzz.ui" #LightCyan
+}
+
+component springboot #LightBlue {
+folder "bookbuzz.springboot" #LightCyan
+}
+
+component javaFX #LightGrey
+component fxml #LightGrey
+component "jackson (JSON)" #LightGrey
+
+
+bookbuzz.ui ..> core: depends on
+bookbuzz.ui ..> "jackson (JSON)" : uses
+bookbuzz.ui .right.> javaFX : uses
+bookbuzz.ui ..> fxml : uses
+bookbuzz.ui ..> persistence : depends on
+
+bookbuzz.persistence ..> core : depends on
+bookbuzz.persistence ..> "jackson (JSON)" : uses
+
+bookbuzz.springboot .down.> ui : depends on
+bookbuzz.springboot .down..> core : depends on
+bookbuzz.springboot ....> "jackson (JSON)" : uses
+
+@enduml
