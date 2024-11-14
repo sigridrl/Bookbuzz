@@ -70,5 +70,14 @@ Here is our diagram for interacting classes for main scene, illustrating all the
 
 [Here](./diagrams/allDiagramsRelease3.md) is a overview of all diagrams made for release 3.
 
+
+## Reflection and Future development
+
+Our journey with BookBuzz has been a great learning experience, helping us build new skills and improve our workflow. We have gained experience with tools like Maven, Spring Boot, and JaCoCo, and we’ve become much more confident in using GitLab for commits, branching, issue management, and merge requests.
+
+Since the first release, our workflow has improved a lot, especially in using branching and merge requests. This approach has made it easier to split up tasks and keep the project stable. Using GitLab’s issue tracking and boards has also helped us stay organized and work more efficiently. If we were to continue developing BookBuzz, we’d focus on adding features like a login for personalized access, social options to recommend books to friends, and options to favorite or remove books. 
+
+We’re proud of our progress, and delivering a finished, working project has been very rewarding. A big takeaway is how well we’ve worked together as a team, with strong teamwork making a big difference in our success."
+
 ---
 [< Return to gr2432](../../readme.md#release-documentation)
