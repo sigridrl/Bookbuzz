@@ -252,7 +252,7 @@ public class BookbuzzController {
      * Make all reviewed books visible on the reviewed books page.
      */
     public void viewReviewedBooks() {
-        
+
         reviewBooksView.getItems().clear();
         List<Book> reviewedBooks = this.access.getReviewedBooks();
 
@@ -306,6 +306,10 @@ public class BookbuzzController {
 
         }
 
+    }
+
+    public RemoteAccess getBookbuzzAccess() {
+        return this.access;
     }
 
 }
