@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -171,6 +173,23 @@ public class RemoteAccessTest {
             .withStatus(200)));
 
         assertTrue(access.addReviewedBook(bookbuzz.getReviewedBooks().getBook(0)));
+
+    }
+
+    @Test
+    public void testFilterMethods() {
+
+        RemoteAccess access = new RemoteAccess();
+
+        mockServer.stubFor(get("/api/bookbuzz")
+            .willReturn(aResponse()
+            .withHeader("Content-type", "application/json")
+            .withBody(bookbuzzString)
+            .withStatus(200)));
+
+        assertEquals(bookbuzz.getAllBooks(), access.getBookBuzz().getAllBooks());
+        assertEquals(bookbuzz.filterByAuthor("george"), access.filterByAuthor("george"));
+        assertEquals(bookbuzz.filterByTitle("fire and blood"), access.filterByTitle("Fire and Blood"));
 
     }
 
