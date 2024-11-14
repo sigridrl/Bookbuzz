@@ -1,4 +1,4 @@
-# GR2432 - IT901 - BookBuzz
+# GR2432 - IT1901 - BookBuzz
 This is group 32's IT1901 project. This is a personal bookreview-app for organization and storage of books. For more information about the BookBuzz project check out [this readme](./bookbuzz/readme.md)
 
 [open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2432/gr2432?new)
