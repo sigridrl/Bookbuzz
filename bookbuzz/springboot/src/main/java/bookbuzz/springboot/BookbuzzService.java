@@ -1,10 +1,8 @@
 package bookbuzz.springboot;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-// import java.util.List;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -18,36 +16,22 @@ import bookbuzz.ui.LocalAccess;
  */
 @Service
 public class BookbuzzService {
-    
-    // private List<String> greetings;
-    // private BookBuzz bookBuzz = new BookBuzz();
-    // private BookbuzzPersistence persistence;
+
     private LocalAccess access;
     private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
     /**
-     * Initializes the BookBuzz service with a standard file path, 
-     * a new persistence and an empty BookBuzz if nothing is saved.
-     * If there is a saved BookBuzz, this will load, and be the BookBuzz-field.
-     * @throws IOException 
+     * Initializes the BookBuzz service with a provided LocalAccess instance.
+     *
+     * @param access The LocalAccess instance to use for persistence
      */
     public BookbuzzService() {
-        
-        if (Files.exists(FILE_PATH)) {
-            this.access = new LocalAccess(FILE_PATH);
-            System.out.println(access.getPersistence().getPath());
-        } else {
-            try {
-                Files.createFile(FILE_PATH);
-                this.access = new LocalAccess(FILE_PATH);
-            } catch (Exception ex) {
-                System.out.println(ex.getMessage());
-            }
-        }
+        this.access = new LocalAccess(FILE_PATH);
     }
 
     /**
      * Getter for the BookBuzz-field
+     * 
      * @return the saved BookBuzz
      */
     public BookBuzz getBookbuzz() {
@@ -97,7 +81,8 @@ public class BookbuzzService {
 
     /**
      * Saves the current state of the BookBuzz to the save file
-     * @throws IOException 
+     * 
+     * @throws IOException
      */
     public void saveBookbuzz() throws IOException {
         access.saveBookbuzz();
@@ -105,10 +90,9 @@ public class BookbuzzService {
 
     /**
      * Gets the saved BookBuzz from the save file
-     * @throws IOException 
+     * 
+     * @throws IOException
      */
-
-    //TODO: handle exception
     public BookBuzz loadBookbuzz() throws IOException {
         return access.loadBookbuzz();
     }

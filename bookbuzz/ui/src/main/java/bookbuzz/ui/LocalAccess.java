@@ -2,6 +2,7 @@ package bookbuzz.ui;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.file.Files;
 import java.util.List;
 
 
@@ -47,6 +48,14 @@ public class LocalAccess implements BookbuzzAccess {
 
         this.persistence = new BookbuzzPersistence();
         this.persistence.setPath(filePath);
+
+        if (!Files.exists(filePath)) {
+            try {
+                Files.createFile(filePath);
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
 
         try {
             BookBuzz savedBookbuzz = persistence.loadBookbuzz();
@@ -110,13 +119,13 @@ public class LocalAccess implements BookbuzzAccess {
      */
     @Override
     public Boolean addUnreadBook(Book book) {
-        this.bookbuzz.addUnreadBook(book);
+        Boolean added = this.bookbuzz.addUnreadBook(book);
         try {
             saveBookbuzz();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
         }
-        return true;
+        return added;
     }    
     
     /**
@@ -126,13 +135,13 @@ public class LocalAccess implements BookbuzzAccess {
      */
     @Override
     public Boolean addReviewedBook(Book book) {
-        this.bookbuzz.addReviewedBook(book);
+        Boolean added = this.bookbuzz.addReviewedBook(book);
         try {
             saveBookbuzz();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
         }
-        return true;
+        return added;
     }    
     
     /**
@@ -140,7 +149,6 @@ public class LocalAccess implements BookbuzzAccess {
      * 
      * @return a list of books with the given title
      */
-    @Override
     public List<Book> filterByTitle(String title) {
         return this.bookbuzz.filterByTitle(title);
     }    
@@ -150,7 +158,6 @@ public class LocalAccess implements BookbuzzAccess {
      * 
      * @return a list of books with the given author
      */
-    @Override
     public List<Book> filterByAuthor(String author) {
         return this.bookbuzz.filterByAuthor(author);
     }    

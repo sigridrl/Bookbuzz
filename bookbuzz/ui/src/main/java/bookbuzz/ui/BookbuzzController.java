@@ -1,6 +1,8 @@
 package bookbuzz.ui;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 // import java.nio.file.Paths;
 import java.util.List;
 import java.util.ArrayList;
@@ -22,7 +24,7 @@ import javafx.scene.control.TextField;
  */
 public class BookbuzzController {
 
-    private RemoteAccess access;
+    private BookbuzzAccess access;
     // private BookBuzz bookbuzz;
     // private BookbuzzPersistence persistence;
 
@@ -118,17 +120,26 @@ public class BookbuzzController {
     @FXML
     private ListView<String> foundBooksView;
 
+    private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
+
     /**
      * Initializes the controller.
      */
     public void initialize() {
 
-        this.access = new RemoteAccess();    // skal være remote når ting funker
-        System.out.println(access.getBookBuzz().getAllBooks().size());
+        this.access = new LocalAccess(FILE_PATH);
 
         viewReviewedBooks();
         viewWishList();
 
+    }
+
+    /**
+     * Set the access to the Bookbuzz application
+     * @param access the access to the Bookbuzz application
+     */
+    public void setAccess(BookbuzzAccess access) {
+        this.access = access;
     }
 
     public void reviewBookAction() throws IOException {
@@ -179,14 +190,13 @@ public class BookbuzzController {
             return;
         }
 
-        try {
-            if (!this.access.addUnreadBook(book)) {
+        if (!this.access.addUnreadBook(book)) {
+            BookBuzz buzz = access.getBookBuzz();
+            if (buzz.getReviewedBooks().getBooks().contains(book)) {
+                saveLabelW.setText("The book is already in reviewed books!");
+            } else {
                 saveLabelW.setText("The book is already in the wishlist!");
-                clearFieldsW();
-                return;
             }
-        } catch (IllegalStateException e) {
-            saveLabelW.setText(e.getMessage());
             clearFieldsW();
             return;
         }
@@ -229,6 +239,7 @@ public class BookbuzzController {
     }
 
     public void viewReviewedBooks() {
+        
         reviewBooksView.getItems().clear();
         List<Book> rBooks = this.access.getReviewedBooks();
 
