@@ -19,3 +19,7 @@
 ## Core class diagram 
 
 ![alt text](resources/classDiagramCore.png)
+
+## Persistence class diagram 
+
+![alt text](resources/classDiagramPersistence.png)

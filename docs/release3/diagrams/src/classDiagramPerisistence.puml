@@ -1,0 +1,67 @@
+@startuml classDiagramPersistence
+
+title Diagram of Interacting Classes in Persistence 
+
+package persistence {
+
+    class BookbuzzModule {
+        + BookbuzzModule()
+        + addSerializer(class: Class, serializer: JsonSerializer)
+        + addDeserializer(class: Class, deserializer: JsonDeserializer)
+    }
+
+    class BookbuzzPersistence {
+        - ObjectMapper mapper
+        - Path path
+        + BookbuzzPersistence()
+        + readBookbuzz(reader: Reader): BookBuzz
+        + writeBookbuzz(bookbuzz: BookBuzz, writer: Writer)
+        + loadBookbuzz(): BookBuzz
+        + saveBookbuzz(bookbuzz: BookBuzz)
+        + getMapper(): ObjectMapper
+        + setMapper(mapper: ObjectMapper)
+        + getPath(): Path
+        + setPath(path: Path)
+    }
+
+    class BookbuzzSerializer {
+        + serialize(bookbuzz: BookBuzz, jsonGen: JsonGenerator, serializerProv: SerializerProvider)
+    }
+
+    class BookbuzzDeserializer {
+        - BookListDeserializer bookListDeserializer
+        + deserialize(parser: JsonParser, ctxt: DeserializationContext): BookBuzz
+    }
+
+    class BookListSerializer {
+        + serialize(list: BookList, jsonGen: JsonGenerator, serializerProv: SerializerProvider)
+    }
+
+    class BookListDeserializer {
+        - BookDeserializer bookDeserializer
+        + deserialize(parser: JsonParser, ctxt: DeserializationContext): BookList
+    }
+
+    class BookSerializer {
+        + serialize(book: Book, jsonGen: JsonGenerator, serializerProv: SerializerProvider)
+    }
+
+    class BookDeserializer {
+        + deserialize(parser: JsonParser, ctxt: DeserializationContext): Book
+    }
+
+    BookbuzzPersistence --> BookbuzzModule 
+    BookbuzzModule --> BookbuzzSerializer
+    BookbuzzModule --> BookbuzzDeserializer
+    BookbuzzModule --> BookListSerializer
+    BookbuzzModule --> BookListDeserializer
+    BookbuzzModule --> BookSerializer
+    BookbuzzModule --> BookDeserializer
+
+
+    BookListDeserializer *-down-> BookDeserializer : contains
+    BookbuzzDeserializer *-down-> BookListDeserializer : contains
+
+}
+
+@enduml
