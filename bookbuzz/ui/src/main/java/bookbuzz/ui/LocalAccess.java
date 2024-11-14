@@ -1,17 +1,15 @@
 package bookbuzz.ui;
 
-import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Files;
-import java.util.List;
-
-
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.persistence.BookbuzzPersistence;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
 /**
- * Class for operating locally
+ * Class for operating locally.
  */
 public class LocalAccess implements BookbuzzAccess {
 
@@ -19,7 +17,7 @@ public class LocalAccess implements BookbuzzAccess {
     private BookbuzzPersistence persistence;
 
     /**
-     * Constructor for the LocalAccess class
+     * Constructor for the LocalAccess class.
      */
     public LocalAccess() {
 
@@ -41,7 +39,8 @@ public class LocalAccess implements BookbuzzAccess {
     }
 
     /**
-     * Constructor for the LocalAccess class, with a file-path for the persistence
+     * Constructor for the LocalAccess class, with a file-path for the persistence.
+     *
      * @param filePath the filepath for the persistence
      */
     public LocalAccess(Path filePath) {
@@ -75,7 +74,8 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Updates the BookBuzz to a new BookBuzz
+     * Updates the BookBuzz to a new BookBuzz.
+     *
      * @param bookbuzz the new BookBuzz
      */
     public void setBookbuzz(BookBuzz bookbuzz) {
@@ -83,8 +83,8 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Get the current bookbuzz
-     * 
+     * Get the current bookbuzz.
+     *
      * @return bookbuzz
      */
     @Override
@@ -93,8 +93,8 @@ public class LocalAccess implements BookbuzzAccess {
     }
 
     /**
-     * Get the books currently in the wishlist
-     * 
+     * Get the books currently in the wishlist.
+     *
      * @return a list of the books currently in wishlist
      */
     @Override
@@ -103,8 +103,8 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Get the books currently in reviewed books
-     * 
+     * Get the books currently in reviewed books.
+     *
      * @return a list of the books currently in reviewed books
      */
     @Override
@@ -113,8 +113,9 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /*
-     * Add an unread book to the wishlist
-     * 
+     * Add an unread book to the wishlist.
+     *
+     * @param book book to add
      * @return true if the book is added, else false
      */
     @Override
@@ -129,8 +130,9 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Add a reviewed book to the reviewed books
-     * 
+     * Add a reviewed book to the reviewed books.
+     *
+     * @param book book to add
      * @return true if the book is added, else false
      */
     @Override
@@ -145,8 +147,9 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Find the books with the given title
-     * 
+     * Find the books with the given title.
+     *
+     * @param title title to find
      * @return a list of books with the given title
      */
     public List<Book> filterByTitle(String title) {
@@ -154,8 +157,9 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Find the books with the given author
-     * 
+     * Find the books with the given author.
+     *
+     * @param author author to find 
      * @return a list of books with the given author
      */
     public List<Book> filterByAuthor(String author) {
@@ -163,18 +167,18 @@ public class LocalAccess implements BookbuzzAccess {
     }    
     
     /**
-     * Load the bookbuzz
-     * 
+     * Load the bookbuzz.
+     *
      * @return bookbuzz
      * @throws IOException if the bookbuzz cannot be loaded
      */
-    public BookBuzz loadBookbuzz() throws IOException{
+    public BookBuzz loadBookbuzz() throws IOException {
         return persistence.loadBookbuzz();
     }    
     
     /**
-     * Save the bookbuzz
-     * 
+     * Save the bookbuzz.
+     *
      * @throws IOException if the bookbuzz cannot be saved
      */
     public void saveBookbuzz() throws IOException {
@@ -182,7 +186,8 @@ public class LocalAccess implements BookbuzzAccess {
     }    
 
     /**
-     * Gets the persistence
+     * Gets the persistence.
+     *
      * @return the persistence
      */
     public BookbuzzPersistence getPersistence() {
