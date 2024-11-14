@@ -27,3 +27,7 @@
 ## Spring Boot class diagram 
 
 ![alt text](resources/classDiagramSpringBoot.png)
+
+## UI class diagram 
+
+![alt text](resources/classDiagramUI.png)
