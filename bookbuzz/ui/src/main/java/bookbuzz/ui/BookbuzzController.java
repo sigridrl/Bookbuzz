@@ -239,7 +239,7 @@ public class BookbuzzController {
     }
 
     public void viewReviewedBooks() {
-        
+
         reviewBooksView.getItems().clear();
         List<Book> rBooks = this.access.getReviewedBooks();
 
@@ -285,6 +285,10 @@ public class BookbuzzController {
 
         }
 
+    }
+
+    public RemoteAccess getBookbuzzAccess() {
+        return this.access;
     }
 
 }
