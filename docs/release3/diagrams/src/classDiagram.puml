@@ -1,6 +1,6 @@
 @startuml classDiagram
 
-title Diagram of Interacting Classes for Main Scene in BookBuzz App
+title Diagram of Interacting Classes for Main Scene
 
 package core {
     class BookBuzz {
@@ -17,18 +17,25 @@ package core {
         +boolean addReviewedBook(Book book)
     }
 
-    class WishList {
+    class BookList {
+        #List<Book> bookList
+
+        +BookList()
+        +BookList(List<Book> books)
         +boolean addBook(Book book)
         +Book getBook(int n)
         +Book getBook(String title)
         +List<Book> getBooks()
+        +List<Book> filterByAuthor(String author)
+        +List<Book> filterByTitle(String title)
+    }
+
+    class WishList {
         +boolean reviewBook(Book book)
     }
 
     class ReviewedBooks {
-        +boolean addBook(Book book)
-        +Book getBook(String title)
-        +List<Book> getBooks()
+        // Additional methods specific to ReviewedBooks (if any)
     }
 
     class Book {
@@ -56,10 +63,13 @@ package core {
         +int hashCode()
     }
 
-    BookBuzz "1" --> "1" WishList : "Contains"
-    BookBuzz "1" --> "1" ReviewedBooks : "Contains"
-    WishList "1" --> "*" Book : "Contains"
+    BookBuzz "1 " --> "1 " WishList : "Contains"
+    BookBuzz "   1" --> "1 " ReviewedBooks : "Contains"
+    WishList "1  " --> "*" Book : "Contains"
     ReviewedBooks "1" --> "*" Book : "Contains"
+
+    WishList -up-|> BookList
+    ReviewedBooks -up-|> BookList
 }
 
 package ui {
@@ -129,7 +139,7 @@ package ui {
     BookBuzz ---> BookbuzzController 
     Book -right-> BookbuzzController
     BookbuzzController --> BookbuzzAccess 
-    }
+}
 
 package persistence {
     class BookbuzzPersistence {
@@ -141,7 +151,7 @@ package persistence {
         +void saveBookbuzz(BookBuzz bookbuzz)
     }
 
-    BookbuzzPersistence "1"--> LocalAccess 
+    BookbuzzPersistence "1 " --> LocalAccess 
 }
 
 @enduml
