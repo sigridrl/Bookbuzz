@@ -120,7 +120,6 @@
         		<artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <skipTests>${skipUiTests}</skipTests>
-                    <skipTests>${skipTests}</skipTests>
                     <argLine>
                     @{jaCoCoArgLine}
                     --add-opens bookbuzz.ui/bookbuzz.ui=ALL-UNNAMED
