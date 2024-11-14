@@ -1,23 +1,21 @@
 package bookbuzz.ui;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.net.http.HttpRequest.BodyPublishers;
-import java.util.List;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.core.BookList;
 import bookbuzz.core.ReviewedBooks;
 import bookbuzz.core.WishList;
 import bookbuzz.persistence.BookbuzzModule;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpRequest.BodyPublishers;
+import java.net.http.HttpResponse;
+import java.net.URI;
+import java.util.List;
 
 /**
- * Class for operating remote through Http requests and responses
+ * Class for operating remote through Http requests and responses.
  */
 public class RemoteAccess implements BookbuzzAccess {
 
@@ -29,7 +27,7 @@ public class RemoteAccess implements BookbuzzAccess {
     private ObjectMapper mapper;
     
     /**
-     * Constructor for the RemoteAccess class
+     * Constructor for the RemoteAccess class.
      */
     public RemoteAccess() {
         try {
@@ -42,8 +40,8 @@ public class RemoteAccess implements BookbuzzAccess {
     }
 
     /**
-     * Get the BookBuzz object from the server
-     * 
+     * Get the BookBuzz object from the server.
+     *
      * @return the bookbuzz
      */
     @Override
@@ -62,12 +60,13 @@ public class RemoteAccess implements BookbuzzAccess {
             return buzz;
         } catch (Exception ex) {
             System.out.println(ex);
-        } return null;
+        } 
+        return null;
     }
     
     /**
-     * Get the wish list from the server
-     * 
+     * Get the wish list from the server.
+     *
      * @return the wish list
      */
     @Override
@@ -82,16 +81,17 @@ public class RemoteAccess implements BookbuzzAccess {
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String wishString = response.body();
             System.out.println("The JSON to construct: " + wishString);
-            WishList wishList = (WishList)mapper.readValue(wishString, BookList.class);
+            WishList wishList = (WishList) mapper.readValue(wishString, BookList.class);
             return wishList.getBooks();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-        } return null;
+        } 
+        return null;
     }
 
     /**
-     * Get the reviewed books from the server
-     * 
+     * Get the reviewed books from the server.
+     *
      * @return the reviewed books
      */
     @Override
@@ -106,16 +106,17 @@ public class RemoteAccess implements BookbuzzAccess {
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String reviewedString = response.body();
             System.out.println("The JSON to construct: " + reviewedString);
-            ReviewedBooks reviewedBooks = (ReviewedBooks)mapper.readValue(reviewedString, BookList.class);
+            ReviewedBooks reviewedBooks = (ReviewedBooks) mapper.readValue(reviewedString, BookList.class);
             return reviewedBooks.getBooks();
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-        } return null;
+        } 
+        return null;
     }
 
     /**
-     * Add an unread book to the wish list
-     * 
+     * Add an unread book to the wish list.
+     *
      * @return true if the book is added, else false
      */
     @Override
@@ -131,15 +132,16 @@ public class RemoteAccess implements BookbuzzAccess {
                 .build()
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String responseString = response.body();
-            return mapper.readValue(responseString, Boolean.class); //TODO: if we want to implement boolean here, add boolean return in used methods
+            return mapper.readValue(responseString, Boolean.class);
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-        } return false;
+        } 
+        return false;
     }
 
     /**
-     * Add a reviewed book to the reviewed books
-     * 
+     * Add a reviewed book to the reviewed books.
+     *
      * @return true if the book is added, else false
      */
     @Override
@@ -155,15 +157,16 @@ public class RemoteAccess implements BookbuzzAccess {
                 .build()
                 .send(request, HttpResponse.BodyHandlers.ofString());
             String responseString = response.body();
-            return mapper.readValue(responseString, Boolean.class); //TODO: same here
+            return mapper.readValue(responseString, Boolean.class);
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-        } return false;
+        } 
+        return false;
     }
 
     /**
-     * Find the books with the given title
-     * 
+     * Find the books with the given title.
+     *
      * @param title the title to find
      * @return a list of books with the given title
      */
@@ -173,8 +176,8 @@ public class RemoteAccess implements BookbuzzAccess {
     }
 
     /**
-     * Find the books with the given author
-     * 
+     * Find the books with the given author.
+     *
      * @param author the author to find
      * @return a list of books with the given author
      */

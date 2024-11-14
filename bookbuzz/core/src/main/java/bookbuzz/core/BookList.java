@@ -21,7 +21,8 @@ public class BookList {
     }
 
     /**
-     * Constructor for BookList, with a given list of books
+     * Constructor for BookList, with a given list of books.
+     *
      * @param books given list
      */
     public BookList(List<Book> books) {
@@ -30,7 +31,7 @@ public class BookList {
 
     /**
      * addBook method adds a book to the list of books.
-     * 
+     *
      * @param book the Book object to be added
      */
     public boolean addBook(Book book) {
@@ -43,7 +44,7 @@ public class BookList {
 
     /**
      * getBook method gets a book from the list of books.
-     * 
+     *
      * @param n the index of the book in the list
      * @return null if the index is out of bounds, the book at the index otherwise
      */
@@ -56,8 +57,8 @@ public class BookList {
 
     /**
      * getBook method gets a book from its title, from the list of books.
-     * 
-     * @param title
+     *
+     * @param title the title to find
      * @return null if the booktitle is not in the list, the book otherwise
      */
     public Book getBook(String title) {
@@ -71,7 +72,7 @@ public class BookList {
 
     /**
      * getBooks method gets the list of books.
-     * 
+     *
      * @return bookList, the list of books
      */
     public List<Book> getBooks() {
@@ -79,8 +80,8 @@ public class BookList {
     }
 
     /**
-     * Get all books with the given author
-     * 
+     * Get all books with the given author.
+     *
      * @param author given author
      * @return a list of all the books with the given author
      */
@@ -92,8 +93,8 @@ public class BookList {
     }
 
     /**
-     * Get all books with the given title
-     * 
+     * Get all books with the given title.
+     *
      * @param title given title
      * @return a list og all the books with the given title
      */

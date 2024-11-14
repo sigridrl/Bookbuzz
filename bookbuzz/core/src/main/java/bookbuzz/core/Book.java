@@ -11,10 +11,10 @@ public class Book {
     private String comment;
 
     /**
-     * Constructor for Book
-     * 
-     * @param title
-     * @param author
+     * Constructor for Book.
+     *
+     * @param title the title
+     * @param author the author
      */
     public Book(String title, String author) {
         if (!validateTitle(title)) {
@@ -28,15 +28,15 @@ public class Book {
     }
 
     /**
-     * Constructor for Book
-     * 
-     * @param title
-     * @param author
-     * @param rating
-     * @param comment
+     * Constructor for Book.
+     *
+     * @param title the title
+     * @param author the author
+     * @param rating the rating
+     * @param comment the comment
      */
     public Book(String title, String author, int rating, String comment) {
-        this(title, author);    // chaining constructors
+        this(title, author);
         if (!validateRating(rating)) {
             throw new IllegalArgumentException("The given rating is invalid! Please rate from 1 to 5.");
         }
@@ -48,13 +48,13 @@ public class Book {
     }
 
     /**
-     * Makes an empty book
+     * Makes an empty book.
      */
     public Book() {}
 
     /**
-     * Checks if the given title is valid
-     * 
+     * Checks if the given title is valid.
+     *
      * @param title given title
      * @return true if the title is valid, else false
      */
@@ -63,8 +63,8 @@ public class Book {
     }
 
     /**
-     * Checks if the given author is valid
-     * 
+     * Checks if the given author is valid.
+     *
      * @param author given author
      * @return true if the author is valid, else false
      */
@@ -73,8 +73,8 @@ public class Book {
     }
 
     /**
-     * Checks if the given rating is valid
-     * 
+     * Checks if the given rating is valid.
+     *
      * @param rating given rating
      * @return true if the rating is valid, else false
      */
@@ -83,8 +83,8 @@ public class Book {
     }
 
     /**
-     * Checks if the given comment is valid
-     * 
+     * Checks if the given comment is valid.
+     *
      * @param comment given comment
      * @return true if the comment is valid, else false
      */
@@ -94,7 +94,7 @@ public class Book {
 
     /**
      * Get the title of the book.
-     * 
+     *
      * @return title
      */
     public String getTitle() {
@@ -103,7 +103,7 @@ public class Book {
 
     /**
      * Get the author of the book.
-     * 
+     *
      * @return author
      */
     public String getAuthor() {
@@ -112,7 +112,7 @@ public class Book {
 
     /**
      * Get the rating of the book.
-     * 
+     *
      * @return rating
      */
     public int getRating() {
@@ -121,7 +121,7 @@ public class Book {
 
     /**
      * Get the comments for the book.
-     * 
+     *
      * @return comment
      */
     public String getComment() {
@@ -130,6 +130,7 @@ public class Book {
 
     /**
      * Set the title of the book.
+     *
      * @param title the title
      */
     public void setTitle(String title) {
@@ -141,6 +142,7 @@ public class Book {
 
     /**
      * Set the author of the book.
+     *
      * @param author the author
      */
     public void setAuthor(String author) {
@@ -152,7 +154,7 @@ public class Book {
 
     /**
      * Set the rating of the book.
-     * 
+     *
      * @param rating (int)
      */
     public void setRating(int rating) {
@@ -164,8 +166,8 @@ public class Book {
 
     /**
      * Set the comments for the book.
-     * 
-     * @param comment
+     *
+     * @param comment the comment
      */
     public void setComment(String comment) {
         if (!validateComment(comment)) {
@@ -176,7 +178,7 @@ public class Book {
 
     /**
      * Get the string representation of the book.
-     * 
+     *
      * @return uniq string representation of the book
      */
     @Override
@@ -190,31 +192,28 @@ public class Book {
 
     /**
      * Checks if two books are the same/equal to each other.
-     * 
-     * @param obj
+     *
+     * @param obj the book to compare to
      * @return true if the books are equal/the same, false otherwise
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
-        if (obj == null)
+        } 
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        } 
+        if (getClass() != obj.getClass()) {
             return false;
+        }
         Book other = (Book) obj;
-        // if (title == null) {
-        //     if (other.title != null)
-        //         return false;
-        // } else 
-        if (!title.equalsIgnoreCase(other.title))
+        if (!title.equalsIgnoreCase(other.title)) {
             return false;
-        // if (author == null) {
-        //     if (other.author != null)
-        //         return false;
-        // } else 
-        if (!author.equalsIgnoreCase(other.author))
+        } 
+        if (!author.equalsIgnoreCase(other.author)) {
             return false;
+        }
         return true;
     }
 

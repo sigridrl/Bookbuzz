@@ -1,7 +1,9 @@
 package bookbuzz.persistence;
 
-import java.io.IOException;
-
+import bookbuzz.core.Book;
+import bookbuzz.core.BookList;
+import bookbuzz.core.ReviewedBooks;
+import bookbuzz.core.WishList;
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.TreeNode;
@@ -11,11 +13,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
+import java.io.IOException;
 
-import bookbuzz.core.Book;
-import bookbuzz.core.BookList;
-import bookbuzz.core.ReviewedBooks;
-import bookbuzz.core.WishList;
 
 /**
  * Deserializer for BookList objects.
@@ -26,12 +25,12 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
 
     /**
      * Deserialize a BookList object from a JsonParser.
-     * 
+     *
      * @param parser the JsonParser to deserialize
      * @param ctxt   the DeserializationContext
      * @return the BookList object
-     * @throws IOException
-     * @throws JacksonException
+     * @throws IOException throws IOException
+     * @throws JacksonException throws JacksonException
      */
     @Override
     public BookList deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException, JacksonException {
@@ -41,8 +40,8 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
 
     /**
      * Deserialize a BookList object from a JsonNode.
-     * 
-     * @param jsonNode
+     *
+     * @param jsonNode jsonNode to deserialize
      * @return null if the jsonNode is not a valid BookList object, otherwise a
      *         BookList object, either a ReviewedBooks or a WishList.
      */
@@ -56,8 +55,9 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
                     if (booksNode instanceof ArrayNode) {
                         for (JsonNode bookNode : ((ArrayNode) booksNode)) {
                             Book book = bookDeserializer.deserialize(bookNode);
-                            if (book != null)
+                            if (book != null) {
                                 reviewedBooks.addBook(book);
+                            }
                         }
                     }
                     return reviewedBooks;
@@ -70,8 +70,9 @@ public class BookListDeserializer extends JsonDeserializer<BookList> {
                     if (booksNode instanceof ArrayNode) {
                         for (JsonNode bookNode : ((ArrayNode) booksNode)) {
                             Book book = bookDeserializer.deserialize(bookNode);
-                            if (book != null)
+                            if (book != null) {
                                 wishList.addBook(book);
+                            }
                         }
                     }
                     return wishList;

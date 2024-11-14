@@ -11,7 +11,7 @@ public class ReviewedBooks extends BookList {
 
     /**
      * addBook method adds a book to the list of books in ReviewedBooks.
-     * 
+     *
      * @param book the Book object to be added
      */
     @Override
@@ -21,8 +21,8 @@ public class ReviewedBooks extends BookList {
 
     /**
      * getBook method gets a book from the list of reviewed books.
-     * 
-     * @param title
+     *
+     * @param title the title to find
      * @return null if the book is not in the list, the book otherwise
      */
     @Override
@@ -32,7 +32,7 @@ public class ReviewedBooks extends BookList {
 
     /**
      * getBooks method gets the list of all reviewed books.
-     * 
+     *
      * @return bookList
      */
     @Override
