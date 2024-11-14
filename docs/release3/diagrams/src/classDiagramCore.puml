@@ -1,0 +1,76 @@
+@startuml classDiagramCore
+
+title Diagram of Interacting Classes in Core  
+
+
+package core {
+
+    class BookBuzz {
+        -WishList wishList
+        -ReviewedBooks reviewedBooks
+
+        +BookBuzz()
+        +ReviewedBooks getReviewedBooks()
+        +WishList getWishList()
+        +List<Book> getAllBooks()
+        +List<Book> filterByAuthor(String author)
+        +List<Book> filterByTitle(String title)
+        +boolean addUnreadBook(Book book)
+        +boolean addReviewedBook(Book book)
+    }
+
+    class BookList {
+        #List<Book> bookList
+
+        +BookList()
+        +BookList(List<Book> books)
+        +boolean addBook(Book book)
+        +Book getBook(int n)
+        +Book getBook(String title)
+        +List<Book> getBooks()
+        +List<Book> filterByAuthor(String author)
+        +List<Book> filterByTitle(String title)
+    }
+
+    class WishList {
+        +boolean reviewBook(Book book)
+    }
+
+    class ReviewedBooks {
+        // Additional methods specific to ReviewedBooks (if any)
+    }
+
+    class Book {
+        -String title
+        -String author
+        -int rating
+        -String comment
+
+        +Book(String title, String author)
+        +Book(String title, String author, int rating, String comment)
+        +Book()
+        +boolean validateTitle(String title)
+        +boolean validateAuthor(String author)
+        +boolean validateRating(int rating)
+        +boolean validateComment(String comment)
+        +String getTitle()
+        +String getAuthor()
+        +int getRating()
+        +String getComment()
+        +void setTitle(String title)
+        +void setAuthor(String author)
+        +void setRating(int rating)
+        +void setComment(String comment)
+        +boolean equals(Object obj)
+        +int hashCode()
+    }
+
+    BookBuzz "  1" --> "1" WishList : "Contains"
+    BookBuzz "1" --> "1    " ReviewedBooks : "Contains"
+    WishList "1" --> "*" Book : "Contains"
+    ReviewedBooks "1   " --> "*" Book : "Contains"
+
+    WishList -right-|> BookList
+    ReviewedBooks -left-|> BookList
+}
+@enduml

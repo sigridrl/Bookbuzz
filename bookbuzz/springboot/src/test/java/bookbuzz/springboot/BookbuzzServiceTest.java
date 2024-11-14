@@ -51,7 +51,7 @@ class BookbuzzServiceTest {
 
         assertNotNull(bookbuzzService, "BookbuzzService is not get initialized correctly.");
         assertTrue(Files.exists(FILE_PATH),
-                "File should be initialized when BookbyzzService is.");
+                "File should be initialized when BookbuzzService is.");
     }
 
     @Test

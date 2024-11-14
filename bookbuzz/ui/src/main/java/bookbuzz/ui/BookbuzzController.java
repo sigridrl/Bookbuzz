@@ -1,6 +1,8 @@
 package bookbuzz.ui;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 // import java.nio.file.Paths;
 import java.util.List;
 import java.util.ArrayList;
@@ -22,7 +24,7 @@ import javafx.scene.control.TextField;
  */
 public class BookbuzzController {
 
-    private RemoteAccess access;
+    private BookbuzzAccess access;
     // private BookBuzz bookbuzz;
     // private BookbuzzPersistence persistence;
 
@@ -118,16 +120,26 @@ public class BookbuzzController {
     @FXML
     private ListView<String> foundBooksView;
 
+    private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
+
     /**
      * Initializes the controller.
      */
     public void initialize() {
 
-        this.access = new RemoteAccess(); // skal være remote når ting funker
+        this.access = new LocalAccess(FILE_PATH);
 
         viewReviewedBooks();
         viewWishList();
 
+    }
+
+    /**
+     * Set the access to the Bookbuzz application
+     * @param access the access to the Bookbuzz application
+     */
+    public void setAccess(BookbuzzAccess access) {
+        this.access = access;
     }
 
     public void reviewBookAction() throws IOException {

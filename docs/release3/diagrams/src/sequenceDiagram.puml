@@ -1,0 +1,16 @@
+@startuml sequenceDiagram
+
+title Sequence Diagram for adding reviewed Book to Bookbuzz
+
+actor User
+User -> BookbuzzController: Click on "Reviewed book" button
+BookbuzzController -> BookbuzzController: Collects data from input fields (title, author, rating, comment)
+BookbuzzController -> "BookbuzzAccess : RemoteAccess": addReviewedBook(Book book)
+"BookbuzzAccess : RemoteAccess" -> RESTAPI: POST (localhost:8080/api/reviewed-books) body: json book
+RESTAPI -> "remote-bookbuzz.json file" : addReviewedBook(book as json)
+"remote-bookbuzz.json file" -> RESTAPI: true (Successfully added book)
+RESTAPI -> "BookbuzzAccess : RemoteAccess": HTTP response
+"BookbuzzAccess : RemoteAccess" -> BookbuzzController: true (does not throw exception)
+BookbuzzController -> User: Displays success message and updates reviewed books view
+
+@enduml
