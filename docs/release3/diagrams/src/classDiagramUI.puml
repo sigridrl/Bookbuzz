@@ -1,0 +1,95 @@
+@startuml classDiagramUI
+
+title Diagram of Interacting Classes in UI 
+
+package ui {
+
+    interface BookbuzzAccess {
+        + getBookBuzz(): BookBuzz
+        + getWishList(): List<Book>
+        + getReviewedBooks(): List<Book>
+        + addUnreadBook(book: Book): Boolean
+        + addReviewedBook(book: Book): Boolean
+        + filterByTitle(title: String): List<Book>
+        + filterByAuthor(author: String): List<Book>
+    }
+
+    class BookbuzzApp {
+        + start(stage: Stage): void
+        + main(args: String[]): void
+    }
+
+    class BookbuzzController {
+        - TextField titleFieldR
+        - TextField authorFieldR
+        - TextArea commentArea
+        - TextField ratingFieldR
+        - Button reviewedButton
+        - Label saveLabelR
+        - ListView<String> reviewBooksView
+        - TextField titleFieldW
+        - TextField authorFieldW
+        - Button wishlistButton
+        - Label saveLabelW
+        - ListView<String> wishlistView
+        - TextField authorFieldF
+        - Button findButton
+        - TextField titleFieldF
+        - ListView<String> foundBooksView
+        - final static Path FILE_PATH
+        + initialize(): void
+        + setAccess(access: BookbuzzAccess): void
+        + reviewBookAction(): void
+        + wishlistAction(): void
+        + findAction(): void
+        + clearFieldsR(): void
+        + clearFieldsW(): void
+        + viewReviewedBooks(): void
+        + viewWishList(): void
+        + viewFoundBooks(fBooks: List<Book>): void
+    }
+
+    class BookbuzzRemoteApp {
+        + start(stage: Stage): void
+        + main(args: String[]): void
+    }
+
+    class LocalAccess {
+        - BookBuzz bookbuzz
+        - BookbuzzPersistence persistence
+        + LocalAccess()
+        + LocalAccess(filePath: Path)
+        + setBookbuzz(bookbuzz: BookBuzz): void
+        + getBookBuzz(): BookBuzz
+        + getWishList(): List<Book>
+        + getReviewedBooks(): List<Book>
+        + addUnreadBook(book: Book): Boolean
+        + addReviewedBook(book: Book): Boolean
+        + filterByTitle(title: String): List<Book>
+        + filterByAuthor(author: String): List<Book>
+        + loadBookbuzz(): BookBuzz
+        + saveBookbuzz(): void
+        + getPersistence(): BookbuzzPersistence
+    }
+
+    class RemoteAccess {
+        - URI baseUri
+        - ObjectMapper mapper
+        + RemoteAccess()
+        + getBookBuzz(): BookBuzz
+        + getWishList(): List<Book>
+        + getReviewedBooks(): List<Book>
+        + addUnreadBook(book: Book): Boolean
+        + addReviewedBook(book: Book): Boolean
+        + filterByTitle(title: String): List<Book>
+        + filterByAuthor(author: String): List<Book>
+    }
+
+    BookbuzzController o--> BookbuzzAccess 
+    BookbuzzApp --> BookbuzzController
+    BookbuzzRemoteApp --> BookbuzzController 
+    LocalAccess ..|> BookbuzzAccess
+    RemoteAccess ..|> BookbuzzAccess
+}
+
+@enduml

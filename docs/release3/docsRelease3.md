@@ -1,12 +1,26 @@
 # Documentation for release 3
 
+For the third release, our main focus has been on implementing the REST API and adjusting all other components accordingly. In parallel, we have also introduced new functionality to the app and improved the user interface to create a more user-friendly experience.
+
+For the app's new functionality, we have added a feature that allows users to search for books in their library. Users can search by author to retrieve all books written by a specific author or by title to find all books with a particular title. Additionally, users can conduct a more specific search by providing both the author and title.
+
+We have also made significant upgrades to the userinterface. The most important change is the ability to switch between three different pages: "Reviewed Books," "Wishlist," and "Find Books." Each page offers a relevant view, displaying books added to reviewed books, the wishlist, or books from search results. We have chosen comfortable colors and what we believe to be a clean, organized layout throughout the app. See [here](#release-3-user-interface) picture of interface.
+
+While adding functionality and enhancing the user interface, we also provided a comprehensive upgrade to the controller.
+
+With the REST API, users can now run the BookBuzz app remotely through a server as well as locally. The server was developed using Spring Boot. Read more about the REST API [here](../../bookbuzz/springboot/readme.md).
 
 ## Workflow
 
 For release 3:
+
 ### Commits
+
 ### Clear team practices
+
 To further enhance the projects logevity, we have implementet strong practices when it comes to issues and commit messages. Using meaningful commit messages makes it easier for anyone in the team to work on the project by tracing changes, understand code and identify improvements over time. This helps maintain a sustainable development process where updates are efficiently tracked and coordinated. 
+
+### Pair programing
 
 ## Code quality
 
@@ -68,4 +82,4 @@ Here is our package diagram for release 3:
 Legg all informasjon her eller lag en egen README.md fil som vi linker til her.
 
 ---
-[< Return to gr2432](../../readme.md)
+[< Return to gr2432](../../readme.md#release-documentation)

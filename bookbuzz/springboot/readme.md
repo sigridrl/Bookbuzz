@@ -31,9 +31,9 @@ _**Implemented HTTP-requests:**_
 
 
 ### _**Tests**_:
-* [BookbuzzApplicationTest] - Tests the REST API using HTTP request with MockMvc.
+* [BookbuzzApplicationTest](src/test/java/bookbuzz/springboot/BookbuzzApplicationTest.java) - Tests the REST API using HTTP request with MockMvc.
 
-* [BookbuzzServiceTest] - Tests the `BookbuzzService` class.
+* [BookbuzzServiceTest](src/test/java/bookbuzz/springboot/BookbuzzServiceTest.java) - Tests the `BookbuzzService` class.
 
 ---
 ## Testing the REST API
@@ -44,6 +44,7 @@ With Mockito, we mock the dependencies in bookbuzz.springboot and use Jackson to
 ---
 ### _**Class diagram**_:
 
+![Class Diagram for Springboot Module](/docs/release3/diagrams/resources/classDiagramSpringBoot.png)
 
 ---
 ## Important Dependencies
@@ -62,4 +63,6 @@ The module has a pom.xml file that manages dependencies and plugins necessary fo
 * __Checkstyle__ - Ensures consistent code style and formatting.
 
 ---
-[< Return to _BookBuzz Project_](/bookbuzz/readme.md)
+[< Return to _BookBuzz Project_](/bookbuzz/readme.md#springboot)
+
+[< Return to _Release 3_](/docs/release3/docsRelease3.md)

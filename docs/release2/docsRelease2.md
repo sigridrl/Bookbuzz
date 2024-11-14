@@ -84,4 +84,4 @@ Here is our user interface for release 2, no changes made from release 1:
 ![alt text](uiRelease2.png)
 
 ---
-[< Return to gr2432](../../readme.md)
+[< Return to gr2432](../../readme.md#release-documentation)

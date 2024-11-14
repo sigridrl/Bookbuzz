@@ -74,7 +74,7 @@ To see the test coverage report, build the project, and open the `/bookbuzz/{mod
 
 ## Use of Artificial Intelligence
 
-The use of AI in this project is restricted to simple assistment in regards to managing error codes and potentialt Git issues that we are not able to understand on our own. More detailed description of the use for each release can be found under docs and the wanted release.
+The use of AI in this project is restricted to simple assistment in regards to managing error codes and potentialt Git issues that we are not able to understand on our own. More detailed description of the use for each release can be found under docs and the wanted [release](#release-documentation).
 
 ## Requirements
 
