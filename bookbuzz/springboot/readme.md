@@ -63,3 +63,5 @@ The module has a pom.xml file that manages dependencies and plugins necessary fo
 
 ---
 [< Return to _BookBuzz Project_](/bookbuzz/readme.md)
+
+[< Return to _Release 3_](/docs/release3/docsRelease3.md)
