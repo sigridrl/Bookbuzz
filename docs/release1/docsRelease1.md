@@ -25,3 +25,6 @@ In release 1, our primary focus was creating the initial user interface as well 
 Here is our user interface for release 1:
 
 ![alt text](uiRelease1.png)
+
+---
+[< Return to gr2432](../../readme.md)
