@@ -36,7 +36,7 @@ public class BookbuzzControllerTest extends ApplicationTest {
     private BookbuzzController controller;
 
     @Mock
-    private RemoteAccess access = mock(RemoteAccess.class);
+    private BookbuzzAccess access = mock(RemoteAccess.class);
 
     private Parent root;
 
