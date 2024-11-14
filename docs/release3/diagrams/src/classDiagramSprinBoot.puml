@@ -1,0 +1,43 @@
+@startuml classDiagramSpringBoot
+
+title Diagram of Interacting Classes in Spring Boot 
+
+package springboot {
+
+    class BookbuzzApplication {
+        + main(args: String[])
+    }
+
+    class BookbuzzService {
+        - bookbuzz.ui.LocalAccess access
+        - final static Path FILE_PATH
+        + BookbuzzService()
+        + getBookbuzz(): BookBuzz
+        + addUnreadBook(book: Book): Boolean
+        + addReviewedBook(book: Book): Boolean
+        + filterByTitle(title: String): List<Book>
+        + filterByAuthor(author: String): List<Book>
+        + saveBookbuzz(): void
+        + loadBookbuzz(): BookBuzz
+    }
+
+    class BookbuzzSpringController {
+        - BookbuzzService service
+        - ObjectMapper mapper
+        + BookbuzzSpringController()
+        + getBookbuzz(): ResponseEntity<String>
+        + getWishList(): ResponseEntity<String>
+        + getReviewedBooks(): ResponseEntity<String>
+        + addUnreadBook(bookString: String): ResponseEntity<String>
+        + addReviewedBook(bookString: String): ResponseEntity<String>
+        + saveBookbuzz(): void
+    }
+
+    BookbuzzApplication --> BookbuzzService 
+    BookbuzzSpringController --> BookbuzzService : autowired dependency
+
+}
+
+ BookbuzzService --> ui.LocalAccess 
+
+@enduml

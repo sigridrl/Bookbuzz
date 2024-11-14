@@ -23,3 +23,7 @@
 ## Persistence class diagram 
 
 ![alt text](resources/classDiagramPersistence.png)
+
+## Spring Boot class diagram 
+
+![alt text](resources/classDiagramSpringBoot.png)
