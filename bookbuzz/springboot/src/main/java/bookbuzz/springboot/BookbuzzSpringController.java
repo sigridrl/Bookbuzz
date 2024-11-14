@@ -1,7 +1,12 @@
 package bookbuzz.springboot;
 
+import bookbuzz.core.Book;
+import bookbuzz.core.BookBuzz;
+import bookbuzz.core.ReviewedBooks;
+import bookbuzz.core.WishList;
+import bookbuzz.persistence.BookbuzzModule;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,14 +16,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import bookbuzz.core.Book;
-import bookbuzz.core.BookBuzz;
-import bookbuzz.core.ReviewedBooks;
-import bookbuzz.core.WishList;
-import bookbuzz.persistence.BookbuzzModule;
-
+/**
+ * Controller for rest api.
+ */
 @RestController
 @RequestMapping("/api")
 public class BookbuzzSpringController {
@@ -27,14 +27,17 @@ public class BookbuzzSpringController {
     private BookbuzzService service;
     private ObjectMapper mapper;
 
+    /**
+     * Constructor for BookbuzzSpringController.
+     */
     public BookbuzzSpringController() {
         this.mapper = new ObjectMapper();
         this.mapper.registerModule(new BookbuzzModule());
     }
 
     /**
-     * Get the current bookbuzz
-     * 
+     * Get the current bookbuzz.
+     *
      * @return ResponseEntity with a json-representation of the bookbuzz,
      *         and a status code
      */
@@ -87,15 +90,14 @@ public class BookbuzzSpringController {
     }
 
     /**
-     * Add an unread book to the wishlist
-     * 
+     * Add an unread book to the wishlist.
+     *
      * @param bookString a json-representation of the book to be added
      * @return ResponseEntity with a json-representation of the boolean value of the
      *         corresponding BookBuzz-method, and a status code
      */
     @PostMapping("/wish-list")
     public ResponseEntity<String> addUnreadBook(@RequestBody String bookString) {
-        // service.addUnreadBook(book);
         try {
             Book book = mapper.readValue(bookString, Book.class);
             Boolean bookAdded = service.addUnreadBook(book);
@@ -116,8 +118,6 @@ public class BookbuzzSpringController {
      */
     @PostMapping("/reviewed-books")
     public ResponseEntity<String> addReviewedBook(@RequestBody String bookString) {
-        // service.addReviewedBook(book);
-
         try {
             Book book = mapper.readValue(bookString, Book.class);
             Boolean bookAdded = service.addReviewedBook(book);

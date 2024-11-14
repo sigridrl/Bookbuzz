@@ -1,19 +1,14 @@
 package bookbuzz.persistence;
 
-// import com.fasterxml.jackson.core.util.VersionUtil;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-
 import bookbuzz.core.Book;
 import bookbuzz.core.BookBuzz;
 import bookbuzz.core.BookList;
+import com.fasterxml.jackson.databind.module.SimpleModule;
 
 /**
  * Module for serializing and deserializing Bookbuzz objects.
  */
 public class BookbuzzModule extends SimpleModule {
-
-    // private static final String NAME = "BookbuzzModule";
-    // private static final VersionUtil VERSION_UTIL = new VersionUtil() {};
 
     /**
      * Create a new BookbuzzModule.

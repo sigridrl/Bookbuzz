@@ -7,35 +7,55 @@ This is group 32's IT1901 project. This is a personal bookreview-app for organiz
 
 Maven is used for building and running the project.
 
+### Building the project
+
 To build, run the following command from the `/bookbuzz` directory. This will run all tests and quality checks.
 
 ```bash
 mvn clean install
 ```
 
-To start the app, run the following command from the `/bookbuzz/ui` directory.
+### Running the project
+
+#### Locally
+
+To start the app locally, run the following command from the `/bookbuzz/ui` directory.
 
 ```bash
-mvn javafx: run
+mvn javafx:run
 ```
 
-To see the test coverage report, run the following command from the `/bookbuzz/` directory, and open the `/bookbuzz/{module}/target/site/jacoco/index.html` file.
+#### Remotely
+
+To start the app remotely, run first the following command from the `/bookbuzz/springboot` directory
 
 ```bash
-mvn clean install
-```
-
-{module} is the module you want the coverage report for.
-
-To run the spring boot server, run the following commands in the root directory:
-
-```bash
-mvn clean compile
-cd springboot
 mvn spring-boot:run
 ```
 
 [See the OpenAPI documentation](http://localhost:8080/swagger-ui/index.html)
+
+Then, in a new terminal, run the following command from the `/bookbuzz/ui` directory
+
+```bash
+mvn javafx:run -Premote
+```
+
+### Test coverage report
+
+To see the test coverage report open the `/bookbuzz/{module}/target/site/jacoco/index.html` file, where {module} is the module you want the coverage report for.
+
+### Shippable
+
+To download the app in you computer, run the following commands from the `/bookbuzz/ui` directory
+
+```bash
+mvn javafx:jlink
+mvn jpackage:jpackage
+```
+
+Then run the `/bookbuzz/ui/target/dist/BookBuzzApp-1.0.0.exe` file for windows. For IOS, the file is a different file-type.
+
 
 ## Use of Artificial Intelligence
 

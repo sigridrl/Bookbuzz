@@ -1,5 +1,7 @@
 package bookbuzz.persistence;
 
+import bookbuzz.core.BookBuzz;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -8,13 +10,8 @@ import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-// import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import bookbuzz.core.BookBuzz;
 
 /**
  * A class to read and write BookBuzz objects to and from JSON.
@@ -39,16 +36,15 @@ public class BookbuzzPersistence {
         projectDir = projectDir.substring(0, projectDir.length() - 3);
         this.path = Paths.get(projectDir, "persistence", "src", "main", "resources", "bookbuzz", "persistence",
                 "Bookbuzz.json");
-        // System.out.println(path);
     }
 
     /**
      * Reads a BookBuzz object from a Reader.
-     * 
-     * @param reader
+     *
+     * @param reader reader
      * @return BookBuzz object, that has been deserialized from the JSOn content
-     *         read from the Reader.
-     * @throws IOException
+     *         read from the Reader
+     * @throws IOException throws exception
      */
     public BookBuzz readBookbuzz(Reader reader) throws IOException {
         return mapper.readValue(reader, BookBuzz.class);
@@ -56,10 +52,10 @@ public class BookbuzzPersistence {
 
     /**
      * Writes a BookBuzz object to a Writer.
-     * 
-     * @param bookbuzz
-     * @param writer
-     * @throws IOException
+     *
+     * @param bookbuzz bookbuzz to write
+     * @param writer writer
+     * @throws IOException throws exception
      */
     public void writeBookbuzz(BookBuzz bookbuzz, Writer writer) throws IOException {
         mapper.writerWithDefaultPrettyPrinter().writeValue(writer, bookbuzz);
@@ -67,14 +63,11 @@ public class BookbuzzPersistence {
 
     /**
      * Loads a BookBuzz object from the Bookbuzz.json file.
-     * 
-     * @return BookBuzz object, that has been loaded from the file.
-     * @throws IOException
+     *
+     * @return BookBuzz object, that has been loaded from the file
+     * @throws IOException throws exception
      */
     public BookBuzz loadBookbuzz() throws IOException {
-        // try (Reader reader = new FileReader(path.toFile(), StandardCharsets.UTF_8)) {
-        // return readBookbuzz(reader);
-        // }
         try (Reader reader = new InputStreamReader(new FileInputStream(path.toFile()), StandardCharsets.UTF_8)) {
             return mapper.readValue(reader, BookBuzz.class);
         }
@@ -82,14 +75,11 @@ public class BookbuzzPersistence {
 
     /**
      * Saves a BookBuzz object to the Bookbuzz.json file.
-     * 
-     * @param bookbuzz, the BookBuzz object to save.
-     * @throws IOException
+     *
+     * @param bookbuzz the BookBuzz object to save
+     * @throws IOException throws exception
      */
     public void saveBookbuzz(BookBuzz bookbuzz) throws IOException {
-        // try (Writer writer = new FileWriter(path.toFile(), StandardCharsets.UTF_8)) {
-        // writeBookbuzz(bookbuzz, writer);
-        // }
         try (Writer writer = new OutputStreamWriter(new FileOutputStream(path.toFile()), StandardCharsets.UTF_8)) {
             mapper.writeValue(writer, bookbuzz);
 
@@ -101,18 +91,38 @@ public class BookbuzzPersistence {
         }
     }
 
+    /**
+     * Get the mapper.
+     *
+     * @return mapper
+     */
     public ObjectMapper getMapper() {
         return mapper;
     }
 
+    /**
+     * Set a mapper.
+     *
+     * @param mapper mapper to set
+     */
     public void setMapper(ObjectMapper mapper) {
         this.mapper = mapper;
     }
 
+    /**
+     * Get the file-path.
+     *
+     * @return file-path
+     */
     public Path getPath() {
         return path;
     }
 
+    /**
+     * Set the file-path.
+     *
+     * @param path the path to set
+     */
     public void setPath(Path path) {
         this.path = path;
     }
