@@ -30,7 +30,7 @@ The Core module is responsible for the internal logic of the Bookbuzz applicatio
 
 ---
 ### _**Class Diagram**_:
-
+![Class Diagram for Core Module](/docs/release3/diagrams/resources/classDiagramCore.png)
 
 ---
 The module has its own pom.xml file, which handles building the module with its necessary dependencies and plugins. This includes tools like JaCoCo for test coverage, Checkstyle for code quality, and Spotbugs for identifying potential issues in the code.
