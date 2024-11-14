@@ -31,9 +31,9 @@ _**Implemented HTTP-requests:**_
 
 
 ### _**Tests**_:
-* [BookbuzzApplicationTest] - Tests the REST API using HTTP request with MockMvc.
+* [BookbuzzApplicationTest](src/test/java/bookbuzz/springboot/BookbuzzApplicationTest.java) - Tests the REST API using HTTP request with MockMvc.
 
-* [BookbuzzServiceTest] - Tests the `BookbuzzService` class.
+* [BookbuzzServiceTest](src/test/java/bookbuzz/springboot/BookbuzzServiceTest.java) - Tests the `BookbuzzService` class.
 
 ---
 ## Testing the REST API
