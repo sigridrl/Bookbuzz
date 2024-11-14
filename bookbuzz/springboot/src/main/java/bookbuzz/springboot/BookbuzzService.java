@@ -1,37 +1,33 @@
 package bookbuzz.springboot;
 
+import bookbuzz.core.Book;
+import bookbuzz.core.BookBuzz;
+import bookbuzz.ui.LocalAccess;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-
 import org.springframework.stereotype.Service;
 
-import bookbuzz.core.Book;
-import bookbuzz.core.BookBuzz;
-import bookbuzz.ui.LocalAccess;
-
 /**
- * The springboot service
+ * The springboot service.
  */
 @Service
 public class BookbuzzService {
 
     private LocalAccess access;
-    private final static Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
+    private static final Path FILE_PATH = Paths.get(System.getProperty("user.home"), "bookbuzzServer.json");
 
     /**
      * Initializes the BookBuzz service with a provided LocalAccess instance.
-     *
-     * @param access The LocalAccess instance to use for persistence
      */
     public BookbuzzService() {
         this.access = new LocalAccess(FILE_PATH);
     }
 
     /**
-     * Getter for the BookBuzz-field
-     * 
+     * Getter for the BookBuzz-field.
+     *
      * @return the saved BookBuzz
      */
     public BookBuzz getBookbuzz() {
@@ -39,8 +35,8 @@ public class BookbuzzService {
     }
 
     /**
-     * Add a book to the wishlist
-     * 
+     * Add a book to the wishlist.
+     *
      * @param book the book to be added
      * @return true if the book was added, else false
      */
@@ -50,8 +46,8 @@ public class BookbuzzService {
 
     /**
      * Add a book to the list of reviewed books. If the book is in the wishlist
-     * it will be moved to the reviewed books list
-     * 
+     * it will be moved to the reviewed books list.
+     *
      * @param book the book to be added
      * @return true if the book was added or moved, else false
      */
@@ -60,8 +56,8 @@ public class BookbuzzService {
     }
 
     /**
-     * Find the books with the given title
-     * 
+     * Find the books with the given title.
+     *
      * @param title the title to find
      * @return a list of books with the given title
      */
@@ -70,8 +66,8 @@ public class BookbuzzService {
     }
 
     /**
-     * Find the books with the given author
-     * 
+     * Find the books with the given author.
+     *
      * @param author the author to find
      * @return a list of the books with the given author
      */
@@ -80,18 +76,18 @@ public class BookbuzzService {
     }
 
     /**
-     * Saves the current state of the BookBuzz to the save file
-     * 
-     * @throws IOException
+     * Saves the current state of the BookBuzz to the save file.
+     *
+     * @throws IOException throws IOException
      */
     public void saveBookbuzz() throws IOException {
         access.saveBookbuzz();
     }
 
     /**
-     * Gets the saved BookBuzz from the save file
-     * 
-     * @throws IOException
+     * Gets the saved BookBuzz from the save file.
+     *
+     * @throws IOException throws IOexception
      */
     public BookBuzz loadBookbuzz() throws IOException {
         return access.loadBookbuzz();
