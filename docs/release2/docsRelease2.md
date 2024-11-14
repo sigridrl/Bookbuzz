@@ -10,6 +10,8 @@ In addition, we have focused on improving our commit messages to make the code h
 
 We have also actively used pair programming, which has proven to be valuable for enhancing code quality, knowledge sharing, and problem-solving. By working closely together in this way, we have been able to address issues in real-time and accelerate progress toward our shared goals.
 
+[< Return to release 3](/docs/release3/docsRelease3.md#workflow)
+
 ## Code quality
 
 We have used multiple strategies to ensure good code quality.

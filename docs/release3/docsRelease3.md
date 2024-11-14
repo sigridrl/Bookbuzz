@@ -12,74 +12,63 @@ With the REST API, users can now run the BookBuzz app remotely through a server 
 
 ## Workflow
 
-For release 3:
+For release 3 we have countinued building on the mesures made for good work flow from [release 2](../release2/docsRelease2.md#workflow).
 
-### Commits
+We have continued to meet frequently, and in addition to our previous approach of working toward each deadline, we have introduced an introductory segment to every meeting. This includes updates on each team member's current progress and a summary of developments since the last meeting to keep the entire team informed.
 
-### Clear team practices
+We have implementet strong practices when it comes to issues and commit messages. We have created a clear template for our team to follow when writing commit messages. Using meaningful commit messages makes it easier for anyone in the team to work on the project by tracing changes, understand code and identify improvements over time. This helps maintain a sustainable development process where updates are efficiently tracked and coordinated. 
 
-To further enhance the projects logevity, we have implementet strong practices when it comes to issues and commit messages. Using meaningful commit messages makes it easier for anyone in the team to work on the project by tracing changes, understand code and identify improvements over time. This helps maintain a sustainable development process where updates are efficiently tracked and coordinated. 
-
-### Pair programing
-
-## Code quality
-
-We have used multiple strategies to ensure good code quality.
-
-### Pair-programming
-
-In addition to achieving a good workflow, pair-programming also helped achieve better code quality. Pair-programming naturally starts discussions about the code we are
-makes us think more about what we are writing.
-
-### Testing
-
-To make sure the code does what we intended it to, we have written tests. For testing we use JUnit 5 and TestFX.
-
-### Tools for checking codequality
-
-In addition to our own tests, we use a few plugins to ensure our code is up to more general standars.'
-
-#### JaCoCo
-
-JaCoCo is used for checking how much of the code our tests cover. It helps us see if we have blindspots, and what we might want to take a second look at.
-
-#### Spotbugs
-
-Spotbugs is used for spotting bugs we migth overlook. Simple things like a field that is never initialized, or an endless loop, is easily spotted, and saves us time.
-
-#### CheckStyle
-
-Checkstyle is used to evalutate the code itself. We use the google-standard, with a few minor costumizations. This helps us keep the code tidy, and more easliy readble.
+We have expanded our use of pair-programing. We have used pair-programming even more frequently for this deadline, which has helpt each team member get a complete overview of the whole project whilst also getting to contribute as a co-author. 
 
 ## New classes
 
-Legg til nye classer for release 3.
+### UI
 
-## Release 3: project structure
+* `BookbuzzAccess`
+  * This is an interface for access to the persistence and core layers. Interface to make switching between running the app remote or local easily.
+* `LocalAccess`
+  * Talks directly with core and persistence. 
+* `RemoteAccess`
+  * talks to the springboot server. 
+* `BookbuzzRemoteApp`
+  * Application-class for remote running. Starts and runs the app.
 
-Here is a diagram of our project structure for release 3:
+### Springboot
+
+* `SpringbootApplication`
+  * Application for springboot server. Starts the server.
+* `BookbuzzService`
+  * Service class for springboot. 
+* `BookbuzzSpringController`
+  * Controller for springboot.
 
 
 ## Release 3: user interface
 
+We have significantly improved the user interface compared to previous releases.
 Here is our user interface for release 3:
-![alt text](uiRelease3Review.png)
-![alt text](uiRelease3Wishlist.png)
-![alt text](uiRelease3Find.png)
+<p align="center">
+    <img src="uiRelease3Review.png" alt="Release3 Review" width="301"/>
+    <img src="uiRelease3Wishlist.png" alt="Release3 WishList" width="303"/>
+    <img src="uiRelease3Find.png" alt="Release3 Find" width="302"/>
+</p>
 
 
 ## Release 3: package diagram
 
-Here is our package diagram for release 3:
+Here is our package diagram, illustrating the dependencies between classes within modules to other modules.
+![alt text](diagrams/resources/packageDiagram.png)
 
 
 ## Release 3: Class diagrams
 
-## Release 3: possible secuense diagram
+Here is our diagram for interacting classes for main scene, illustrating all the interacting classes when the app starts and the main scene shows:
 
-## Release 3: REST- format
+![alt text](diagrams/resources/classDiagram.png)
 
-Legg all informasjon her eller lag en egen README.md fil som vi linker til her.
+## All diagrams
+
+[Here](./diagrams/allDiagramsRelease3.md) is a overview of all diagrams made for release 3.
 
 ---
 [< Return to gr2432](../../readme.md#release-documentation)

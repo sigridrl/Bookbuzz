@@ -31,3 +31,5 @@
 ## UI class diagram 
 
 ![alt text](resources/classDiagramUI.png)
+
+[< Return to release 3](/docs/release3/docsRelease3.md#all-diagrams)
