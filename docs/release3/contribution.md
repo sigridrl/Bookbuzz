@@ -1,13 +1,19 @@
 # Contribution
 
-Dokumentere hvert medlems bidrag i et avsnitt - maks 200 ord per medlem.
+In this section, we list each member's contributions. We’d like to start by saying that we worked together as a team, often in the same place, switching up who we paired with to share knowledge and stay updated. Everyone has given input on changes before they were made, so we all feel connected to every part of the project. 
 
-Throughout our project, we have worked consistently as a team. Each member has contributed to various aspects of the project, and below is an overview of each individual’s contributions.
+#### Sigrid Ludvigsen
 
-## Maia Austigard
+Sigrid worked primarily on the UI and design, focusing on the frontend throughout this release. She and Tess brainstormed a lot together on design ideas and functionality as we expanded the app, making sure the interface was visually consistent and easy to use. Sigrid also took responsibility for organizing our meetings and booking group rooms, which kept us all on schedule and organized. Additionally, she spent significant time creating various diagrams that were essential for understanding and presenting our project structure and workflows. Alongside her design work, she contributed to testing, documentation, and final adjustments. By testing parts she hadn’t directly coded, Sigrid gained a solid understanding of the overall project. Her contributions in design, organization, and documentation were critical to the team’s success.
 
-## Karya Vindstad
+#### Tess Landmark
 
-## Tess Landmark
+Tess also focused on UI and design, dedicating her efforts to the frontend and working closely with Sigrid to ensure the interface was user-friendly and consistent. They brainstormed together on expanding the app’s functionality, which helped streamline our ideas for the UI. Tess also took charge of managing our to-do lists between meetings, helping us all stay on task and aware of our next steps. Throughout the project, she worked extensively on creating diagrams to visualize project elements, which improved our understanding of complex parts of the app. Tess contributed to testing, documentation, and final touches as well, testing parts outside her own code to build a broader view of the project. Her work in design, documentation, and organization helped keep the project cohesive and on track.
 
-## Sigrid Ludvigsen
+#### Karya Vindstad
+
+Karya focused on the backend, working with Spring Boot and persistence to make sure the data handling and backend functions were reliable. She and Maia set up the shippable product using jpackage and tested it on both macOS and Windows, ensuring it worked smoothly across systems. Karya also put a lot of effort into creating README files for each module, describing the purpose of classes, tests, and dependencies, making it easier for others to navigate the code. Additionally, she was actively involved in writing tests, documentation, and applying finishing touches, and she wrote tests for parts she didn’t code herself to get a better view of the project. Her backend contributions and thorough documentation improved the project’s structure and usability for everyone on the team.
+
+#### Maia Austigard
+
+Maia also concentrated on the backend, working with Spring Boot and persistence to ensure the backend was stable and efficient. She dove deep into setting up and refining our pom.xml files, making sure dependencies were in order, which streamlined the build process. She also set up the project’s pipeline, ensuring a smoother workflow for the whole team. Together with Karya, she worked on setting up the shippable product using jpackage and tested it on both macOS and Windows to guarantee cross-platform compatibility. Maia also contributed to testing, documentation, and final tweaks, writing tests for parts beyond her work to understand the project more fully. Her backend work, knowledge of pom.xml files, and work on the pipeline were essential for a successful project release.
